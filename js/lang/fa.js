@@ -1,7 +1,7 @@
 // فارسی – aus de.js übersetzt (15.10.2026). Ladensprache, kurz. / زبان مغازه، جمله‌های کوتاه.
 export default {
   // Euro-Zähler (übersetzt 27.10.2026)
-  nutzen: {"start":"از اولین ثبت دورریز","titel":"صرفه‌جویی در هفته","laueft": (ab) => `اندازه‌گیری از ${ab}`,"stufe":{"bisNull":"تا صفر","bisZiel":"تا هدف","ueberZiel":"بالای هدف"},"ohneKosten":"هزینه‌ها کم است","art":{"muell":"دورریز","preis":"قیمت","lager":"انبار","papier":"کاغذبازی","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"دوباره اندازه بگیر","rundgangOffen":"دور چک را ادامه بده","rundgang":"دور چک سرما","putzen":"نظافت","sicherung":"پشتیبان بگیر","abschluss":"بستن روز","selbst":"دستورت را وارد کن","einkauf":"قیمت‌های خرید را وارد کن","rezepte":"دستورها را وزن کن"}},
+  nutzen: {"start":"از اولین ثبت دورریز","titel":"صرفه‌جویی در هفته","laueft": (ab) => `اندازه‌گیری از ${ab}`,"stufe":{"bisNull":"تا سود","bisZiel":"تا هدف","ueberZiel":"بالای هدف"},"ohneKosten":"هزینه‌ها کم است","art":{"muell":"دورریز","preis":"قیمت","lager":"انبار","papier":"کاغذبازی","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"دوباره اندازه بگیر","rundgangOffen":"دور چک را ادامه بده","rundgang":"دور چک سرما","putzen":"نظافت","sicherung":"پشتیبان بگیر","abschluss":"بستن روز","selbst":"دستورت را وارد کن","einkauf":"قیمت‌های خرید را وارد کن","rezepte":"دستورها را وزن کن"}},
   app: { name: "GastroCash", entwurf: "نسخه‌ی آزمایشی" },
 
   allgemein: {
@@ -630,18 +630,18 @@ export default {
     nachweis: "فهرست برای بازرسی", nachweisTitel: "مدرک نظافت", nachweisHinweis: "۳۰ روز گذشته. اداره‌ها توصیه می‌کنند فهرست‌ها دست‌کم ۱۲ ماه نگه داشته شوند.", nachweisLeer: "هنوز چیزی تیک نخورده.", drucken: "چاپ یا ذخیره به‌صورت PDF",
     geraete: { grill_spiess: "دستگاه دونر", fritteuse: "سرخ‌کن", pizzaofen: "فر پیتزا", saladette: "یخچال سالاد (Saladette)", kuehlschrank: "یخچال", tiefkuehler: "فریزر", abzug: "هود", schneidemaschine: "دستگاه اسلایس", eismaschine: "دستگاه بستنی", kaffeemaschine: "دستگاه قهوه", wc_gaeste: "دستشویی مشتری", lager: "انبار", muell: "جای زباله" } },
   cockpit: {
-    bisNullFehlen: "تا صفر مانده", ueberNull: "بالای صفر در ماه", zielOhneKosten: "هزینه‌های ثابتت را وارد کن، بعد اپ هدف ماهانه‌ات را حساب می‌کند.", zielErreicht: "ماه پوشش داده شد. هر چه بالاتر از این است برای خودت می‌ماند.", zielSatz: "این‌قدر فروش این ماه هنوز لازم داری تا همه‌ی هزینه‌ها پوشش داده شود.", umsatzImMonat: "فروش ماه", vonZiel: (z) => `از هدف ${z}`, zielKurz: "هدف", wareHeute: "هزینه‌ی جنس امروز", muellHeute: "دورریز امروز",
-    zielStufe: { bisNull: () => "تا صفر مانده", bisZiel: (g) => `تا هدف مانده (+ ${g} % سود)`, ueberZiel: () => "بالای هدف در ماه" }, zielSatzStufe: { bisNull: () => "این‌قدر فروش کم است تا هزینه‌هایت تا امروز پوشش داده شود. بعد از آن سود هدفت می‌آید.", bisZiel: (g) => `هزینه‌هایت تا امروز پوشش داده شده. حالا هدفت مهم است: ${g} % سود از فروش ماه.`, ueberZiel: () => "هزینه‌ها پوشش داده شد، سود هدف رسید. هر چه بالاتر است برای خودت می‌ماند." }, nullKurz: "صفر",
+    bisNullFehlen: "تا سود مانده", ueberNull: "بالای خط سود در ماه", zielOhneKosten: "هزینه‌های ثابتت را وارد کن، بعد اپ هدف ماهانه‌ات را حساب می‌کند.", zielErreicht: "ماه پوشش داده شد. هر چه بالاتر از این است برای خودت می‌ماند.", zielSatz: "این‌قدر فروش این ماه هنوز لازم داری تا همه‌ی هزینه‌ها پوشش داده شود.", umsatzImMonat: "فروش ماه", vonZiel: (z) => `از هدف ${z}`, zielKurz: "هدف", wareHeute: "هزینه‌ی جنس امروز", muellHeute: "دورریز امروز",
+    zielStufe: { bisNull: () => "تا سود مانده", bisZiel: (g) => `تا هدف مانده (+ ${g} % سود)`, ueberZiel: () => "بالای هدف در ماه" }, zielSatzStufe: { bisNull: () => "این‌قدر فروش کم است تا هزینه‌های این ماهت پوشش داده شود. از آنجا به بعد سود می‌کنی.", bisZiel: (g) => `هزینه‌هایت تا امروز پوشش داده شده. حالا هدفت مهم است: ${g} % سود از فروش ماه.`, ueberZiel: () => "هزینه‌ها پوشش داده شد، سود هدف رسید. هر چه بالاتر است برای خودت می‌ماند." }, nullKurz: "سود از",
     tempoGut: (d) => `طبق برنامه: با این سرعت در ${d} می‌رسی.`, tempoKnapp: (b) => `با این سرعت کافی نیست. لازم: ${b} در روز.`,
     sprueche: ["سطل زباله گرسنه نیست. لازم نیست سیرش کنیم.", "کمتر ببُر، کمتر دور بریز، کمتر غر بزن.", "آماده‌سازی خوب سطل زباله را بیکار می‌کند.", "بعضی باقی‌مانده‌ها گران‌تر از آن‌اند که به نظر می‌رسند.", "یک نگاه به سطل زباله می‌ارزد. هرچند منظره‌ی قشنگی نیست.", "آخرین کاهو هم یک برنامه لازم دارد.", "اول ببین چقدر لازم است. بعد آماده کن.", "کمتر در سطل، بیشتر در مغازه می‌ماند.", "بشقاب پر خوب است. پرس مشخص بهتر است.", "ترازو دشمن نیست. فقط بهانه سرش نمی‌شود.", "یک قاشق اضافه کوچک به نظر می‌رسد. خرید آن را حس می‌کند.", "پرس‌های یکسان پشت پیشخوان آرامش می‌آورند.", "هزینه‌ی جنس از دستی که ملاقه را می‌گیرد شروع می‌شود.", "یک پرس خوب لازم نیست خیلی بزرگ باشد.", "قیمت درست است اگر بعد از فروش چیزی بماند.", "خرید گران‌تر شد؟ پس قیمت یک نگاه دوباره لازم دارد.", "منو می‌تواند قدیمی باشد. قیمت‌ها بهتر است نه.", "حس دل طعم خوبی می‌دهد. ولی قیمت را بهتر است حساب کنی.", "یک تیم خوب می‌فهمد کی کسی کمی نفس لازم دارد.", "یک حرف خوب خرجی ندارد. ولی در یاد می‌ماند.", "بعضی‌ها برای غذا می‌آیند. برای شماست که برمی‌گردند.", "بعد از کار، اینکه چه کسی کمک کرد هم حساب است.", "آخرین سفارش رفت. حالا می‌توانی بنشینی.", "هر روز خوب پیش نمی‌رود. خمیر هم همیشه نه.", "امروز بار زیادی برداشتی. فقط جعبه‌ی نوشابه نبود.", "مغازه کوچک است. کار پشتش نه.", "امروز شلوغ بود. ولی مغازه هنوز سرپاست.", "گاهی تعطیلی کار بهترین چیز منوست.", "هیچ کس همه‌ی جزئیات را نمی‌بیند. تو می‌بینی. این معلوم است.", "فردا ادامه می‌دهیم. حالا اول کفش‌ها را دربیاور."],
     umsatzWoche: "فروش هفته", zurVorwoche: (p) => `${p} % نسبت به هفته‌ی قبل`, umsatzLeer: "اولین فروش روزانه را ثبت کن", tonneWoche: "سطل زباله‌ی هفته", tonneLeer: "هنوز چیزی دور ریخته نشده", wareneinsatz: "هزینه‌ی جنس", karteFehlt: "منو نیست", genauerAbwiegen: "اگر وزن کنی دقیق‌تر می‌شود", ziel: (p) => `هدف ${p} %`, einrichten: "راه‌اندازی", branchenMeldung: (n) => `${n} دستور پخت با عددهای بازار به‌روز شد. عددهای خودت می‌مانند.`,
-    bisNull: (m) => `تا صفر در ${m} مانده`,
+    bisNull: (m) => `تا سود در ${m} مانده`,
     verdient: (m) => `درآمد در ${m}`,
-    nullErreicht: "به صفر رسیدی",
+    nullErreicht: "از اینجا سود",
     nullErreichtText: "از امروز برای خودت کار می‌کنی. همه‌ی هزینه‌های ماه درآمده.",
     seitArbeitest: (d) => `از ${d} برای خودت کار می‌کنی`,
-    nullAm: (d) => `صفر احتمالاً در ${d}`,
-    reichtNicht: "با این سرعت این ماه به صفر نمی‌رسی.",
+    nullAm: (d) => `سود احتمالاً از ${d}`,
+    reichtNicht: "با این سرعت این ماه به سود نمی‌رسی.",
     keinUmsatz: "اولین فروش روزانه‌ات را وارد کن، بعد شمارنده راه می‌افتد.",
     unvollstaendig: "هزینه‌ها ناقص است – شمارنده فقط با چیزی که وارد شده حساب می‌کند.",
     kalkulatorischSatz: "همه‌ی مبلغ‌ها حساب‌شده‌اند، نه موجودی حساب.",
@@ -678,9 +678,9 @@ export default {
     tueren: { karte: "منو", kosten: "هزینه‌ها", laeden: "مغازه‌ها", belege: "رسیدها", listen: "لیست‌ها" },
     tagAbschliessen: "بستن روز",
     tagAbgeschlossen: (z) => `روز بسته شد ساعت ${z}`,
-    bandKnapp: (b) => `پیش می‌رود، ولی لب مرز: هنوز ${b} فروش تا صفر.`,
+    bandKnapp: (b) => `پیش می‌رود، ولی لب مرز: هنوز ${b} فروش تا سود.`,
     bandRot: "این‌طوری که پیش می‌رود، ماه در ضرر می‌ماند. به قیمت‌ها و سطل زباله نگاه کن.",
-    bandGruen: "بالای صفر. از الان سود می‌کنی.",
+    bandGruen: "هزینه‌ها پوشش داده شد. از اینجا سود.",
     entwurfKurz: "آزمایشی",
   },
 
@@ -696,17 +696,17 @@ export default {
     unter: (m, a, b) => `${m} · روز کاری ${a} از ${b}`,
     strecke: "مسیر تو در این ماه",
     heute: "امروز",
-    null: "صفر",
+    null: "سود",
     jederTag: (u, d) => `هر روز با ${u} فروش، ${d} جلوتر می‌روی.`,
     legendeStrecke: "قرمز: هزینه‌ی ثابت باز. زرد: لب مرز. سبز: سود.",
     wennSoWeiter: "اگر همین‌طور ادامه پیدا کند",
-    nullAm: "صفر در",
+    nullAm: "سود از",
     nieDiesenMonat: "نه در این ماه",
     monatsende: "آخر ماه احتمالاً",
     tagesschnitt: "میانگین روزانه تا حالا (بعد از جنس)",
-    noetig: "لازم در روز تا صفر",
+    noetig: "لازم در روز تا سود",
     tageskosten: "هزینه برای هر روز کاری",
-    nochKeinSchnitt: "بعد از اولین فروش روزانه، اینجا می‌بینی کی به صفر می‌رسی.",
+    nochKeinSchnitt: "بعد از اولین فروش روزانه، اینجا می‌بینی از کی سود می‌کنی.",
     gestern: "دیروز این‌طور بود",
     naeher: (b) => `امروز ${b} نزدیک‌تر.`,
     weiterWeg: (b) => `امروز ${b} دورتر.`,
@@ -742,7 +742,7 @@ export default {
   },
 
   lieferTag: { davon: "از این مقدار، پیک", provision: "کمیسیون", zuViel: "پیک بیشتر از کل فروش است." },
-  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "بررسی کن: دستمزد، ساعت یا تعداد نفرات خیلی زیاد است.", umsatzLeer: "اول فروش را وارد کن.", heute: "کارکنان امروز", zusammen: "روی هم", pers: "نفر", kompaktKosten: (s, b) => `${s} ناخالص/ساعت · برایت ≈ ${b} خرج دارد`, satzErst: "ناخالص · فقط بار اول", satzAendern: "ناخالص · از امروز", satzFehlt: "دستمزد ساعتی هنوز نیست.", normalFrage: "امروز برای تیمت یک روز معمولی است؟", normalJa: "خوب. از حالا نقطهٔ صفر هر روز با این دستمزدها حساب می‌شود. برای همین حالا بیشتر کم است.", normalNein: "خوب. امروز حساب می‌شود، ولی با آن برای بعد حساب نمی‌کنم.", abwFrage: "این ماه کسی از پرسنل بیمار یا مرخصی بود؟", abwWer: "چند روز؟ حقوقشان را باز هم می‌دهی.", tage: "روز", modell: { stunde: "ساعتی", monat: "ثابت ماهانه" }, monatBrutto: "ناخالص (Brutto) ماهانه", monatHinweis: "هر ماه هزینه‌ی ثابت حساب می‌شود. دیگر هر روز پرسیده نمی‌شود.", frage: "امروز پرسنل بودند؟", wer: "چه کسی بود؟ ساعت‌ها را تنظیم کن.", std: "ساعت", satz: "ناخالص (Brutto) ساعتی", summe: (b) => `امروز برایت هزینه دارد: ${b}`, brutto: (b) => `${b} ناخالص، به‌علاوه‌ی سهم کارفرما`, art: { angestellt: "استخدامی", minijob: "Minijob" }, summeOffen: "دستمزد و نوع هنوز وارد نشده", weitere: "یک نفر دیگر", person: (n) => `پرسنل ${n}`, fertig: "تمام" },
+  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "بررسی کن: دستمزد، ساعت یا تعداد نفرات خیلی زیاد است.", umsatzLeer: "اول فروش را وارد کن.", heute: "کارکنان امروز", zusammen: "روی هم", pers: "نفر", kompaktKosten: (s, b) => `${s} ناخالص/ساعت · برایت ≈ ${b} خرج دارد`, satzErst: "ناخالص · فقط بار اول", satzAendern: "ناخالص · از امروز", satzFehlt: "دستمزد ساعتی هنوز نیست.", normalFrage: "امروز برای تیمت یک روز معمولی است؟", normalJa: "خوب. از حالا هر روز با این دستمزدها حساب می‌کنم. برای همین تا سود فروش بیشتری کم است.", normalNein: "خوب. امروز حساب می‌شود، ولی با آن برای بعد حساب نمی‌کنم.", abwFrage: "این ماه کسی از پرسنل بیمار یا مرخصی بود؟", abwWer: "چند روز؟ حقوقشان را باز هم می‌دهی.", tage: "روز", modell: { stunde: "ساعتی", monat: "ثابت ماهانه" }, monatBrutto: "ناخالص (Brutto) ماهانه", monatHinweis: "هر ماه هزینه‌ی ثابت حساب می‌شود. دیگر هر روز پرسیده نمی‌شود.", frage: "امروز پرسنل بودند؟", wer: "چه کسی بود؟ ساعت‌ها را تنظیم کن.", std: "ساعت", satz: "ناخالص (Brutto) ساعتی", summe: (b) => `امروز برایت هزینه دارد: ${b}`, brutto: (b) => `${b} ناخالص، به‌علاوه‌ی سهم کارفرما`, art: { angestellt: "استخدامی", minijob: "Minijob" }, summeOffen: "دستمزد و نوع هنوز وارد نشده", weitere: "یک نفر دیگر", person: (n) => `پرسنل ${n}`, fertig: "تمام" },
   muell: { personalEintragen: "ثبت غذای پرسنل",
     zeki: { ausgegeben: "امروز چه چیزی مهمان کردی؟", start: "امروز چه چیزی دور ریخته شد؟", weiter: "چیز دیگری هم دور ریخته شد؟", personal: "تیمت چه خورد؟", bruch: "چه چیزی شکست یا خراب شد؟" },
     grund: { ausgegeben: "مهمانی", roh: "کالا", personal: "پرسنل", bruch: "خرابی" }, nichtsGefunden: "چیزی پیدا نشد. جور دیگری بنویس یا «وزن سطل» را بزن.",
@@ -846,8 +846,8 @@ export default {
     knopf: "بستن روز",
     geschafft: "روز تمام شد",
     zaehlerHeute: "شمارنده‌ی امروز",
-    naeher: (b, n) => n === null ? `${b} نزدیک‌تر به صفر.` : `${b} نزدیک‌تر به صفر. ${n}`,
-    weiterWeg: (b) => `${b} دورتر از صفر. فردا دوباره.`,
+    naeher: (b, n) => n === null ? `${b} نزدیک‌تر به سود.` : `${b} نزدیک‌تر به سود. ${n}`,
+    weiterWeg: (b) => `${b} دورتر از سود. فردا دوباره.`,
     nochTage: (n) => `اگر همین‌طور بماند، ${n} روز کاری دیگر تا آنجا.`,
     umsatzNetto: "فروش خالص",
     bleibt: "از این بعد از جنس می‌ماند",
@@ -1061,9 +1061,9 @@ export default {
   // Inventur (Punkt 3, Baris 15.10.: A1 + A2, Ergebnis A–E mit Erklärung)
   // Rundgang mit Zeki (Entwurf 26.10.2026)
   rundgang: {
-    kurz: { k1: `This is your number for today: sales still missing to break even.`, k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
-    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "This is your number: how much you still need today to break even.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
-    schritte: { ziel: "این هدف توست: این‌قدر فروش تا صفر کم داری.", kacheln: "اینجا وارد می‌کنی: فروش، دورریز، سرمایش، نظافت.", jetzt: "اینجا می‌بینی الان نوبت چیست. فقط رویش بزن.", leiste: "پایین صفحه بین بخش‌ها جابه‌جا می‌شوی.", menue: "دفترت در منو است: غذاها، هزینه‌ها، پوشه‌ها.", zeki: "و من همیشه همین بالا هستم. روی من بزن." },
+    kurz: { k1: "عدد این ماهت: این‌قدر فروش تا سود کم داری.", k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
+    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "این عدد توست: این ماه این‌قدر تا سود کم داری.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
+    schritte: { ziel: "عدد تو: این ماه این‌قدر فروش تا سود کم داری.", kacheln: "اینجا وارد می‌کنی: فروش، دورریز، سرمایش، نظافت.", jetzt: "اینجا می‌بینی الان نوبت چیست. فقط رویش بزن.", leiste: "پایین صفحه بین بخش‌ها جابه‌جا می‌شوی.", menue: "دفترت در منو است: غذاها، هزینه‌ها، پوشه‌ها.", zeki: "و من همیشه همین بالا هستم. روی من بزن." },
     fertigFrage: "رئیس، همه‌چیز روشن شد؟", ja: "بله، روشن است", nochmal: "دوباره نشان بده", frage: "یک سؤال دارم", fragenTitel: "سؤال‌های رایج:", fragePlatzhalter: "یا سؤالت را بنویس …", abschicken: "فرستادن سؤال", danke: "ممنون، رئیس. سؤالت را یادداشت کردم.", schliessen: "تمام",
   },
   // Schloss: Code + Face ID (Entwurf 27.10.2026)
@@ -1151,7 +1151,7 @@ export default {
     pin: { titel: "رمز دفتر", neu: "رمز تازه انتخاب کن", nochmal: "یک بار دیگر", falsch: "رمز اشتباه", ungleich: "یکی نیست. دوباره انتخاب کن.", gesetzt: "رمز دفتر ذخیره شد", entfernt: "رمز دفتر برداشته شد", setzen: "تعیین رمز دفتر", aendern: "تغییر رمز دفتر", entfernen: "برداشتن رمز", ohne: "بدون رمز هر کسی وارد دفتر می‌شود.", mit: "دفتر با رمز محافظت می‌شود.", loeschen: "پاک کردن رقم", testphase: "مرحله‌ی آزمایشی: بدون کد. همه وارد دفتر و حالت کارکنان می‌شوند. قبل از آزمایش بزرگ کد را دوباره روشن کن.", testphaseAn: "مرحله‌ی آزمایشی بدون کد را روشن کن", testphaseAus: "کد را دوباره روشن کن" },
     hilfeText: {
       allgemein: "نوار پایین تو را به هر چیزی که در مغازه لازم داری می‌برد. حساب‌ها، تنظیمات و فهرست‌ها در دفتر هستند.",
-      start: "روز در یک نگاه. عدد بزرگ نشان می‌دهد تا صفر چقدر فروش کم است. قرمز یعنی: همین حالا رسیدگی کن. اگر «≈» جلوی عدد باشد، تخمین است (کالا یا دستمزد خودت) – توضیح در دفتر زیر «ماه و شمارنده». بدون قیمت خرید، برنامه با {richtsatz_wareneinsatz_pct|fa}٪ هزینه کالا حساب می‌کند (اغذیه‌فروشی: {richtsatz_wareneinsatz_min_pct|fa}–{richtsatz_wareneinsatz_max_pct|fa}٪، جداول BMF ۲۰۲۵).",
+      start: "روز در یک نگاه. عدد بزرگ نشان می‌دهد این ماه تا سود چقدر فروش کم است. قرمز یعنی: همین حالا رسیدگی کن. اگر «≈» جلوی عدد باشد، تخمین است (کالا یا دستمزد خودت) – توضیح در دفتر زیر «ماه و شمارنده». بدون قیمت خرید، برنامه با {richtsatz_wareneinsatz_pct|fa}٪ هزینه کالا حساب می‌کند (اغذیه‌فروشی: {richtsatz_wareneinsatz_min_pct|fa}–{richtsatz_wareneinsatz_max_pct|fa}٪، جداول BMF ۲۰۲۵).",
       muell: "روی کالایی که دور ریخته می‌شود بزن. بلافاصله بعد می‌توانی برگردانی. فهرست‌ها و مبلغ‌ها در دفتر هستند.",
       kuehl: "هر جای سرمایش را اندازه بگیر و عدد را وارد کن. اگر خیلی بالاست، بنویس چه می‌کنی و بعداً دوباره اندازه بگیر.",
       putzplan: "چیزهایی را که امروز تمیز شد تیک بزن. تیک بزن، فهرست به‌روز است. برنامه را در دفتر تغییر می‌دهی.",
@@ -1162,10 +1162,10 @@ export default {
       buero: "همهٔ حساب‌ها، فهرست‌ها و تنظیمات اینجاست. پوشه‌ها را به بازرس، مشاور مالیاتی یا حسابدار می‌دهی." } },
   menueReferenz: { hinweis: "مواد از منو. مقدارها، زمان آماده‌سازی و دستور کامل را چک کن." }, // 26.10.2026
   heute: { introGruss: "سلام، رئیس!", rezeptErinnerung: { frage: "رئیس، دستور پخت‌هایت را وارد کرده‌ای؟", knopf: "دستور را وارد کن", stand: (n, g) => `${n} از ${g} غذا دستور تو را دارند.` }, bewegung: (b) => `از دیروز ${b}`,
-    nullKurz: "صفر در", zielKurz: "هدف",
-    zielLinie: "صفر + سود هدف",
-    stufe: { bisNull: "تا صفر کم است", bisZiel: "تا هدف", ueberZiel: "بالای هدف" },
-    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Needed to reach zero", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
+    nullKurz: "سود از", zielKurz: "هدف",
+    zielLinie: "خط سود و سود هدف",
+    stufe: { bisNull: "تا سود کم است", bisZiel: "تا هدف", ueberZiel: "بالای هدف" },
+    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "هزینه‌ها پوشش داده می‌شود در", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
     fehlt: { miete: "اجاره را وارد کن", personal: "دستمزدها را وارد کن" }, tempoGut: (d) => `طبق برنامه · ${d}`, tempoKnapp: (b) => `${b} / روز لازم است`, ohneKosten: "هزینه‌های ثابت وارد نشده",
     kachel: { umsatz: "فروش امروز", muell: "دورریز امروز", kuehlung: "سرمایش", putzen: "نظافت" },
     ok: "OK", offenN: (n) => `${n} باز`, jetztDran: "همین حالا",
@@ -1461,7 +1461,7 @@ export default {
     punkte: (n) => `${n} واحد`,
     trend: { hoch: (p) => `+${p} ٪ نسبت به دورهٔ قبل`, runter: (p) => `−${p} ٪ نسبت به دورهٔ قبل`, gleich: "مثل دورهٔ قبل", hochNeu: "جدید، قبلاً چیزی نبود", keine: "دورهٔ قبل ندارد" },
     satz: { belehrung: (l, n) => `${l}: ${n} آموزش بهداشت موعدش رسیده`, kuehlAbw: (l, n) => `${l}: ${n} انحراف سرمایش باز`, kuehl: (l, n) => `${l}: ${n} دور سرمایش ثبت نشده`, putz: (l, n) => `${l}: ${n} روز نظافت ثبت نشده`,
-      wareUeber: (l, p, b) => `${l}: هزینهٔ مواد ${p} واحد بالاتر از ${b}`, minus: (l, e) => `${l}: ${e} تا صفر`, umsatzFehlt: (l, n) => `${l}: ${n} روز بدون ثبت فروش`, bestellen: (l, n) => `${l}: امروز ${n} کالا سفارش بده`,
+      wareUeber: (l, p, b) => `${l}: هزینهٔ مواد ${p} واحد بالاتر از ${b}`, minus: (l, e) => `${l}: ${e} تا سود`, umsatzFehlt: (l, n) => `${l}: ${n} روز بدون ثبت فروش`, bestellen: (l, n) => `${l}: امروز ${n} کالا سفارش بده`,
       inventurFehlt: (l) => `${l}: هنوز انبارگردانی ندارد`, umsatzKeiner: (l) => `${l}: در این دوره فروش ندارد`, gut: "همهٔ مغازه‌ها: چیزی باز نیست" },
     vergleich: "مقایسه", vergleichAb: "مقایسه از دو مغازه", keineLaeden: "مغازه‌ای با داده نیست", bericht: "گزارش مالک", datei: "Malek", drucken: "چاپ گزارش", csv: "CSV", geteilt: "گزارش به اشتراک گذاشته شد",
     dok: { zahlKopf: (k) => `${k} (number)`, zahlen: "شاخص‌ها به تفکیک مغازه", hinweis: "≈ = تخمینی (قیمت راهنما، مقدار راهنما یا تخمین). «ندارد» = داده‌ای در دوره نیست. فقط مغازه‌های روی این گوشی، اعداد از ثبت‌های برنامه.",

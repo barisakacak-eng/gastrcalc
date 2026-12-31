@@ -7,7 +7,7 @@ const cap = (s) => { const t = String(s ?? ""); return t.charAt(0).toUpperCase()
 
 export default {
   // Euro-Zähler (übersetzt 27.10.2026)
-  nutzen: {"start":"Nga regjistrimi i parë i mbeturinave","titel":"Kursim në javë","laueft": (ab) => `Matja që nga ${ab}`,"stufe":{"bisNull":"Deri në zero","bisZiel":"Drejt objektivit","ueberZiel":"Mbi objektiv"},"ohneKosten":"Mungojnë kostot","art":{"muell":"Mbeturina","preis":"Çmimi","lager":"Magazina","papier":"Letrat","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Mat përsëri","rundgangOffen":"Vazhdo raundin","rundgang":"Raundi i ftohjes","putzen":"Pastrim","sicherung":"Bëj kopje","abschluss":"Mbyll ditën","selbst":"Shkruaj recetën tënde","einkauf":"Shkruaj çmimet e blerjes","rezepte":"Peso recetat"}},
+  nutzen: {"start":"Nga regjistrimi i parë i mbeturinave","titel":"Kursim në javë","laueft": (ab) => `Matja që nga ${ab}`,"stufe":{"bisNull":"Deri te fitimi","bisZiel":"Drejt objektivit","ueberZiel":"Mbi objektiv"},"ohneKosten":"Mungojnë kostot","art":{"muell":"Mbeturina","preis":"Çmimi","lager":"Magazina","papier":"Letrat","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Mat përsëri","rundgangOffen":"Vazhdo raundin","rundgang":"Raundi i ftohjes","putzen":"Pastrim","sicherung":"Bëj kopje","abschluss":"Mbyll ditën","selbst":"Shkruaj recetën tënde","einkauf":"Shkruaj çmimet e blerjes","rezepte":"Peso recetat"}},
   app: { name: "GastroCash", entwurf: "Version prove" },
 
   allgemein: {
@@ -636,18 +636,18 @@ export default {
     nachweis: "Lista për kontrollin", nachweisTitel: "Prova e pastrimit", nachweisHinweis: "30 ditët e fundit. Zyrat këshillojnë t'i ruash listat të paktën 12 muaj.", nachweisLeer: "Ende asgjë e shënuar.", drucken: "Printo ose ruaje si PDF",
     geraete: { grill_spiess: "Skara e döner-it", fritteuse: "Friteza", pizzaofen: "Furra e picës", saladette: "Saladeta", kuehlschrank: "Frigoriferi", tiefkuehler: "Ngrirësi", abzug: "Aspiratori", schneidemaschine: "Makina e prerjes", eismaschine: "Makina e akullores", kaffeemaschine: "Makina e kafesë", wc_gaeste: "Tualeti i mysafirëve", lager: "Magazina", muell: "Vendi i mbeturinave" } },
   cockpit: {
-    bisNullFehlen: "Deri në zero mungojnë", ueberNull: "Mbi zero këtë muaj", zielOhneKosten: "Shkruaj shpenzimet fikse, pastaj aplikacioni llogarit objektivin tënd mujor.", zielErreicht: "Muaji është mbuluar. Gjithçka mbi këtë të mbetet ty.", zielSatz: "Kaq xhiro të duhet ende këtë muaj, që të mbulohen të gjitha shpenzimet.", umsatzImMonat: "Xhiroja e muajit", vonZiel: (z) => `nga objektivi ${z}`, zielKurz: "Objektivi", wareHeute: "Malli sot", muellHeute: "Mbeturinat sot",
-    zielStufe: { bisNull: () => "Deri në zero mungojnë", bisZiel: (g) => `Deri te objektivi mungojnë (+ ${g} % fitim)`, ueberZiel: () => "Mbi objektivin këtë muaj" }, zielSatzStufe: { bisNull: () => "Kaq xhiro mungon që të mbulohen shpenzimet deri sot. Pastaj vjen fitimi yt i synuar.", bisZiel: (g) => `Shpenzimet deri sot janë mbuluar. Tani vlen objektivi yt: ${g} % fitim nga xhiroja e muajit.`, ueberZiel: () => "Shpenzimet të mbuluara, fitimi i synuar u arrit. Gjithçka mbi këtë të mbetet ty." }, nullKurz: "Zero",
+    bisNullFehlen: "Mungon deri te fitimi", ueberNull: "Mbi pragun e fitimit këtë muaj", zielOhneKosten: "Shkruaj shpenzimet fikse, pastaj aplikacioni llogarit objektivin tënd mujor.", zielErreicht: "Muaji është mbuluar. Gjithçka mbi këtë të mbetet ty.", zielSatz: "Kaq xhiro të duhet ende këtë muaj, që të mbulohen të gjitha shpenzimet.", umsatzImMonat: "Xhiroja e muajit", vonZiel: (z) => `nga objektivi ${z}`, zielKurz: "Objektivi", wareHeute: "Malli sot", muellHeute: "Mbeturinat sot",
+    zielStufe: { bisNull: () => "Mungon deri te fitimi", bisZiel: (g) => `Deri te objektivi mungojnë (+ ${g} % fitim)`, ueberZiel: () => "Mbi objektivin këtë muaj" }, zielSatzStufe: { bisNull: () => "Kaq xhiro mungon që të mbulohen shpenzimet e këtij muaji. Prej aty ke fitim.", bisZiel: (g) => `Shpenzimet deri sot janë mbuluar. Tani vlen objektivi yt: ${g} % fitim nga xhiroja e muajit.`, ueberZiel: () => "Shpenzimet të mbuluara, fitimi i synuar u arrit. Gjithçka mbi këtë të mbetet ty." }, nullKurz: "Fitim nga",
     tempoGut: (d) => `Sipas planit: me këtë ritëm e arrin më ${d}.`, tempoKnapp: (b) => `Me këtë ritëm nuk mjafton. Duhen: ${b} në ditë.`,
     sprueche: ["Koshi nuk ka uri. Nuk kemi pse ta ushqejmë.", "Më pak prerje, më pak hedhje, më pak sharje.", "Përgatitja e mirë e lë koshin pa punë.", "Disa mbetje kushtojnë më shumë se sa duken.", "Një sy te mbeturinat ia vlen. Pamja e bukur është tjetër gjë.", "Edhe koka e fundit e sallatës meriton një plan.", "Së pari shiko sa duhet. Pastaj përgatit.", "Më pak në kosh, më shumë mbetet në lokal.", "Një pjatë e plotë është mirë. Një porcion i qartë është më mirë.", "Peshorja nuk është kundërshtar. Thjesht nuk njeh justifikime.", "Një lugë më shumë duket pak. Blerja e ndien.", "Porcionet e njëjta sjellin qetësi pas banakut.", "Kostoja e mallit fillon edhe te dora mbi garuzhdë.", "Një porcion i mirë nuk ka pse të jetë gjigant.", "Një çmim është në rregull kur pas shitjes mbetet diçka.", "Blerja më e shtrenjtë? Atëherë çmimi do edhe një shikim.", "Menyja mund të jetë e vjetër. Çmimet më mirë jo.", "Ndjenja i jep shije. Çmimet më mirë llogariti sërish.", "Një ekip i mirë e vë re kur dikujt i duhet pak frymë.", "Një fjalë e mirë nuk kushton asgjë. Por mbahet mend.", "Disa vijnë për ushqimin. Kthehen për ju.", "Pas punës vlen edhe kush ka ndihmuar.", "Porosia e fundit doli. Tani mund të ulesh.", "Jo çdo ditë shkon vaj. As brumi jo gjithmonë.", "Sot ke mbajtur shumë mbi shpinë. Jo vetëm arka pijesh.", "Lokali është i vogël. Puna pas tij jo.", "Sot ishte zhurmë. Por lokali qëndron ende.", "Ndonjëherë mbyllja e ditës është gjëja më e mirë në meny.", "Askush nuk sheh çdo detaj. Ti po. Kjo duket.", "Nesër vazhdojmë. Tani hiq këpucët."],
     umsatzWoche: "Xhiroja e javës", zurVorwoche: (p) => `${p} % ndaj javës së kaluar`, umsatzLeer: "Shëno xhiron e parë ditore", tonneWoche: "Koshi i javës", tonneLeer: "Ende asgjë e hedhur", wareneinsatz: "Kostoja e mallit", karteFehlt: "Mungon menyja", genauerAbwiegen: "Bëhet më e saktë kur peshon", ziel: (p) => `Objektivi ${p} %`, einrichten: "rregullo", branchenMeldung: (n) => `${n === 1 ? "1 recetë u përditësua" : n + " receta u përditësuan"} me vlerat e degës. Vlerat e tua mbeten.`,
-    bisNull: (m) => `${m}: deri në zero mungojnë`,
+    bisNull: (m) => `Mungon deri te fitimi (${m})`,
     verdient: (m) => `${m}: fituar`,
-    nullErreicht: "Zero u arrit",
+    nullErreicht: "Nga këtu fitim",
     nullErreichtText: "Që sot punon për veten. Të gjitha shpenzimet e muajit janë brenda.",
     seitArbeitest: (d) => `Që më ${d} punon për veten`,
-    nullAm: (d) => `Zero pritet më ${d}`,
-    reichtNicht: "Me këtë ritëm këtë muaj nuk arrin deri në zero.",
+    nullAm: (d) => `Fitimi pritet nga ${d}`,
+    reichtNicht: "Me këtë ritëm këtë muaj nuk arrin te fitimi.",
     keinUmsatz: "Shëno xhiron e parë ditore, pastaj numëruesi fillon.",
     unvollstaendig: "Shpenzimet jo të plota – numëruesi llogarit vetëm me atë që është shënuar.",
     kalkulatorischSatz: "Të gjitha shumat janë të llogaritura, jo gjendje e llogarisë.",
@@ -684,9 +684,9 @@ export default {
     tueren: { karte: "Menyja", kosten: "Shpenzimet", laeden: "Lokalet", belege: "Faturat", listen: "Listat" },
     tagAbschliessen: "Mbyll ditën",
     tagAbgeschlossen: (z) => `Dita u mbyll në orën ${z}`,
-    bandKnapp: (b) => `Po ecën, por ngushtë: edhe ${b} xhiro deri në zero.`,
+    bandKnapp: (b) => `Po ecën, por ngushtë: edhe ${b} xhiro deri te fitimi.`,
     bandRot: "Siç po shkon, muaji mbetet në minus. Shiko çmimet dhe koshin.",
-    bandGruen: "Mbi zero. Tani po fiton.",
+    bandGruen: "Shpenzimet u mbuluan. Nga këtu fitim.",
     entwurfKurz: "Provë",
   },
 
@@ -702,17 +702,17 @@ export default {
     unter: (m, a, b) => `${m} · dita e punës ${a} nga ${b}`,
     strecke: "Rruga jote nëpër muaj",
     heute: "sot",
-    null: "zero",
+    null: "fitim",
     jederTag: (u, d) => `Çdo ditë me ${u} xhiro të çon ${d} përpara.`,
     legendeStrecke: "E kuqe: shpenzimet fikse të pambuluara. E verdhë: ngushtë. E gjelbër: fituar.",
     wennSoWeiter: "Nëse vazhdon kështu",
-    nullAm: "Zero më",
+    nullAm: "Fitim nga",
     nieDiesenMonat: "jo këtë muaj",
     monatsende: "Fundi i muajit, me gjasë",
     tagesschnitt: "Mesatarja ditore deri tani (pas mallit)",
-    noetig: "Duhen në ditë deri në zero",
+    noetig: "Duhen në ditë deri te fitimi",
     tageskosten: "Shpenzime për ditë pune",
-    nochKeinSchnitt: "Pas xhiros së parë ditore, këtu del kur arrin zero.",
+    nochKeinSchnitt: "Pas xhiros së parë ditore këtu shkruan nga kur ke fitim.",
     gestern: "Kështu ishte dje",
     naeher: (b) => `Sot ${b} më afër.`,
     weiterWeg: (b) => `Sot ${b} më larg.`,
@@ -748,7 +748,7 @@ export default {
   },
 
   lieferTag: { davon: "prej tyre dërgesa", provision: "Komision", zuViel: "Dërgesa është më shumë se totali." },
-  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Kontrollo: paga, orët ose personat janë shumë të larta.", umsatzLeer: "Fillimisht shkruaj xhiron.", heute: "Punonjësit sot", zusammen: "gjithsej", pers: "veta", kompaktKosten: (s, b) => `${s} bruto/orë · të kushton ≈ ${b}`, satzErst: "bruto · vetëm herën e parë", satzAendern: "bruto · vlen nga sot", satzFehlt: "Mungon paga për orë.", normalFrage: "A është kjo ditë normale për ekipin tënd?", normalJa: "Mirë. Tani e tutje zero llogaritet çdo ditë me këto paga. Prandaj tani mungon më shumë.", normalNein: "Mirë. Sot llogaritet, por nuk e përdor për më tej.", abwFrage: "A pati punëtorë të sëmurë apo me pushim këtë muaj?", abwWer: "Sa ditë? Ti i paguan gjithsesi.", tage: "ditë", modell: { stunde: "Me orë", monat: "Fikse në muaj" }, monatBrutto: "Bruto në muaj", monatHinweis: "Llogaritet çdo muaj si kosto fikse. Nuk pyetet më çdo ditë.", frage: "A pati punëtorë sot?", wer: "Kush ishte? Vendos orët.", std: "orë", satz: "Bruto për orë", summe: (b) => `Të kushton sot: ${b}`, brutto: (b) => `${b} bruto, plus pjesa e punëdhënësit`, art: { angestellt: "Me kontratë", minijob: "Minijob" }, summeOffen: "Mungojnë paga dhe lloji", weitere: "një person tjetër", person: (n) => `Punëtor ${n}`, fertig: "Gati" },
+  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Kontrollo: paga, orët ose personat janë shumë të larta.", umsatzLeer: "Fillimisht shkruaj xhiron.", heute: "Punonjësit sot", zusammen: "gjithsej", pers: "veta", kompaktKosten: (s, b) => `${s} bruto/orë · të kushton ≈ ${b}`, satzErst: "bruto · vetëm herën e parë", satzAendern: "bruto · vlen nga sot", satzFehlt: "Mungon paga për orë.", normalFrage: "A është kjo ditë normale për ekipin tënd?", normalJa: "Mirë. Tani e tutje llogaris çdo ditë me këto paga. Prandaj mungon më shumë xhiro deri te fitimi.", normalNein: "Mirë. Sot llogaritet, por nuk e përdor për më tej.", abwFrage: "A pati punëtorë të sëmurë apo me pushim këtë muaj?", abwWer: "Sa ditë? Ti i paguan gjithsesi.", tage: "ditë", modell: { stunde: "Me orë", monat: "Fikse në muaj" }, monatBrutto: "Bruto në muaj", monatHinweis: "Llogaritet çdo muaj si kosto fikse. Nuk pyetet më çdo ditë.", frage: "A pati punëtorë sot?", wer: "Kush ishte? Vendos orët.", std: "orë", satz: "Bruto për orë", summe: (b) => `Të kushton sot: ${b}`, brutto: (b) => `${b} bruto, plus pjesa e punëdhënësit`, art: { angestellt: "Me kontratë", minijob: "Minijob" }, summeOffen: "Mungojnë paga dhe lloji", weitere: "një person tjetër", person: (n) => `Punëtor ${n}`, fertig: "Gati" },
   muell: { personalEintragen: "Shëno ushqimin e stafit",
     zeki: { ausgegeben: "Çfarë qerase sot?", start: "Çfarë u hodh sot?", weiter: "U hodh edhe diçka tjetër?", personal: "Çfarë hëngri ekipi yt?", bruch: "Çfarë u thye ose u prish?" },
     grund: { ausgegeben: "Qerasje", roh: "Mall", personal: "Stafi", bruch: "Thyerje" }, nichtsGefunden: "Nuk u gjet asgjë. Shkruaje ndryshe ose zgjidh “Peshova koshin”.",
@@ -852,8 +852,8 @@ export default {
     knopf: "Mbyll ditën",
     geschafft: "Dita mbaroi",
     zaehlerHeute: "Numëruesi sot",
-    naeher: (b, n) => n === null ? `${b} më afër zeros.` : `${b} më afër zeros. ${n}`,
-    weiterWeg: (b) => `${b} më larg zeros. Nesër përsëri.`,
+    naeher: (b, n) => n === null ? `${b} më afër fitimit.` : `${b} më afër fitimit. ${n}`,
+    weiterWeg: (b) => `${b} më larg fitimit. Nesër përsëri.`,
     nochTage: (n) => n === 1 ? "Edhe 1 ditë pune deri atëherë, nëse vazhdon kështu." : `Edhe ${n} ditë pune deri atëherë, nëse vazhdon kështu.`,
     umsatzNetto: "Xhiroja neto",
     bleibt: "prej saj mbetet pas mallit",
@@ -1067,9 +1067,9 @@ export default {
   // Inventari (Inventur, Punkt 3, Baris 15.10.: A1 + A2, Ergebnis A–E mit Erklärung)
   // Rundgang mit Zeki (Entwurf 26.10.2026)
   rundgang: {
-    kurz: { k1: `This is your number for today: sales still missing to break even.`, k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
-    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "This is your number: how much you still need today to break even.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
-    schritte: { ziel: "Ky është qëllimi yt: kaq qarkullim mungon deri në zero.", kacheln: "Këtu shënon: qarkullimin, mbeturinat, ftohjen, pastrimin.", jetzt: "Këtu shkruhet çfarë duhet bërë tani. Thjesht prek.", leiste: "Poshtë kalon nga një seksion në tjetrin.", menue: "Te menuja është zyra jote: gatimet, kostot, dosjet.", zeki: "Dhe unë jam gjithmonë këtu lart. Më prek." },
+    kurz: { k1: "Numri yt për këtë muaj: kaq xhiro mungon deri te fitimi.", k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
+    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "Ky është numri yt: kaq mungon këtë muaj deri te fitimi.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
+    schritte: { ziel: "Numri yt: kaq xhiro mungon këtë muaj deri te fitimi.", kacheln: "Këtu shënon: qarkullimin, mbeturinat, ftohjen, pastrimin.", jetzt: "Këtu shkruhet çfarë duhet bërë tani. Thjesht prek.", leiste: "Poshtë kalon nga një seksion në tjetrin.", menue: "Te menuja është zyra jote: gatimet, kostot, dosjet.", zeki: "Dhe unë jam gjithmonë këtu lart. Më prek." },
     fertigFrage: "Shef, u kuptua gjithçka?", ja: "Po, gjithçka e qartë", nochmal: "Ma trego përsëri", frage: "Kam një pyetje", fragenTitel: "Këtë e pyesin shumë:", fragePlatzhalter: "Ose shkruaj pyetjen tënde …", abschicken: "Dërgo pyetjen", danke: "Faleminderit, shef. Po e mbaj mend pyetjen.", schliessen: "Gati",
   },
   // Schloss: Code + Face ID (Entwurf 27.10.2026)
@@ -1157,7 +1157,7 @@ export default {
     pin: { titel: "Kodi i zyrës", neu: "Zgjidh një kod të ri", nochmal: "Edhe një herë", falsch: "Kod i gabuar", ungleich: "Nuk përputhet. Zgjidh përsëri.", gesetzt: "Kodi i zyrës u ruajt", entfernt: "Kodi i zyrës u hoq", setzen: "Vendos kodin e zyrës", aendern: "Ndrysho kodin e zyrës", entfernen: "Hiq kodin", ohne: "Pa kod, kushdo hyn në zyrë.", mit: "Zyra është e mbrojtur me kod.", loeschen: "Fshi shifrën", testphase: "Fazë prove: pa kod. Të gjithë hyjnë në zyrë dhe në modalitetin e stafit. Ndize përsëri kodin para pilotit të madh.", testphaseAn: "Ndiz fazën e provës pa kod", testphaseAus: "Ndize përsëri kodin" },
     hilfeText: {
       allgemein: "Shiriti poshtë të çon te gjithçka që të duhet në lokal. Llogaritë, rregullimet dhe listat janë në zyrë.",
-      start: "Dita me një shikim. Numri i madh tregon sa xhiro mungon ende deri në zero. E kuqe do të thotë: merru tani. „≈“ përpara do të thotë vlerësim (mall ose paga jote) – shpjegimi në zyrë te „Muaji dhe numëruesi“. Pa çmime blerjeje aplikacioni llogarit {richtsatz_wareneinsatz_pct} % mall (lokale të vogla: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, tabelat BMF 2025).",
+      start: "Dita me një shikim. Numri i madh tregon sa xhiro mungon ende këtë muaj deri te fitimi. E kuqe do të thotë: merru tani. „≈“ përpara do të thotë vlerësim (mall ose paga jote) – shpjegimi në zyrë te „Muaji dhe numëruesi“. Pa çmime blerjeje aplikacioni llogarit {richtsatz_wareneinsatz_pct} % mall (lokale të vogla: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, tabelat BMF 2025).",
       muell: "Prek mallin që hidhet. Mund ta anulosh menjëherë pas. Listat dhe shumat janë në zyrë.",
       kuehl: "Mat çdo vend ftohjeje dhe shkruaj vlerën. Nëse është shumë e lartë, shëno çfarë bën dhe mat përsëri më vonë.",
       putzplan: "Shëno çfarë u pastrua sot. Shëno dhe lista është e përditësuar. Planin e ndryshon në zyrë.",
@@ -1168,10 +1168,10 @@ export default {
       buero: "Këtu janë të gjitha llogaritë, listat dhe rregullimet. Dosjet ua jep inspektimit, këshilltarit tatimor ose kontabilistit." } },
   menueReferenz: { hinweis: "Përbërësit nga menuja. Kontrollo sasitë, kohën e përgatitjes dhe recetën e plotë." }, // 26.10.2026
   heute: { introGruss: "Përshëndetje, shef!", rezeptErinnerung: { frage: "Shef, i ke futur recetat e tua?", knopf: "Fut recetën", stand: (n, g) => `${n} nga ${g} gatime kanë recetën tënde.` }, bewegung: (b) => `që dje ${b}`,
-    nullKurz: "Zero te", zielKurz: "Synimi",
-    zielLinie: "zero + fitimi i synuar",
-    stufe: { bisNull: "Deri në zero mungojnë", bisZiel: "Deri te objektivi", ueberZiel: "Mbi objektivin" },
-    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Needed to reach zero", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
+    nullKurz: "Fitim nga", zielKurz: "Synimi",
+    zielLinie: "pragu i fitimit dhe fitimi i synuar",
+    stufe: { bisNull: "Mungon deri te fitimi", bisZiel: "Deri te objektivi", ueberZiel: "Mbi objektivin" },
+    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Shpenzimet mbulohen me", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
     fehlt: { miete: "Shkruaj qiranë", personal: "Shkruaj rrogat" }, tempoGut: (d) => `Sipas planit · ${d}`, tempoKnapp: (b) => `Duhen ${b} / ditë`, ohneKosten: "Mungojnë shpenzimet fikse",
     kachel: { umsatz: "Xhiroja sot", muell: "Mbeturina sot", kuehlung: "Ftohja", putzen: "Pastrimi" },
     ok: "OK", offenN: (n) => `${n} të hapura`, jetztDran: "Tani",
@@ -1467,7 +1467,7 @@ export default {
     punkte: (n) => n === "1" ? "1 pikë" : `${n} pikë`,
     trend: { hoch: (p) => `+${p} % ndaj periudhës së mëparshme`, runter: (p) => `−${p} % ndaj periudhës së mëparshme`, gleich: "si periudha e mëparshme", hochNeu: "e re, më parë asgjë", keine: "pa periudhë të mëparshme" },
     satz: { belehrung: (l, n) => `${l}: ${n} ${n === 1 ? "trajnim për t'u bërë" : "trajnime për t'u bërë"}`, kuehlAbw: (l, n) => `${l}: ${n} ${n === 1 ? "devijim ftohjeje i hapur" : "devijime ftohjeje të hapura"}`, kuehl: (l, n) => `${l}: ${n === 1 ? "mungon 1 kontroll ftohjeje" : `mungojnë ${n} kontrolle ftohjeje`}`, putz: (l, n) => `${l}: ${n === 1 ? "mungon 1 ditë pastrimi" : `mungojnë ${n} ditë pastrimi`}`,
-      wareUeber: (l, p, b) => `${l}: kosto e mallit ${p} pikë mbi ${b}`, minus: (l, e) => `${l}: ${e} deri në zero`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "ditë" : "ditë"} pa regjistrim xhiroje`, bestellen: (l, n) => `${l}: porosit ${n} ${n === 1 ? "mall" : "mallra"} sot`,
+      wareUeber: (l, p, b) => `${l}: kosto e mallit ${p} pikë mbi ${b}`, minus: (l, e) => `${l}: ${e} deri te fitimi`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "ditë" : "ditë"} pa regjistrim xhiroje`, bestellen: (l, n) => `${l}: porosit ${n} ${n === 1 ? "mall" : "mallra"} sot`,
       inventurFehlt: (l) => `${l}: ende pa inventar`, umsatzKeiner: (l) => `${l}: pa xhiro në periudhë`, gut: "Të gjitha lokalet: asgjë e hapur" },
     vergleich: "Krahasim", vergleichAb: "Krahasimi nga dy lokale", keineLaeden: "Asnjë lokal me të dhëna", bericht: "Raporti i pronarit", datei: "Pronari", drucken: "Printo raportin", csv: "CSV", geteilt: "Raporti u nda",
     dok: { zahlKopf: (k) => `${k} (number)`, zahlen: "Shifra për lokal", hinweis: "≈ = i vlerësuar (çmime orientuese, vlerë orientuese ose vlerësim). „mungon“ = pa të dhëna në periudhë. Vetëm lokalet në këtë telefon, shifra nga regjistrimet e aplikacionit.",

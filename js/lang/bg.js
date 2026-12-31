@@ -7,7 +7,7 @@ const br = (n, eden, mnogo) => Number(n) === 1 ? `1 ${eden}` : `${n} ${mnogo}`;
 
 export default {
   // Euro-Zähler (übersetzt 27.10.2026)
-  nutzen: {"start":"От първото въвеждане на отпадъци","titel":"Спестено седмично","laueft": (ab) => `Мерене от ${ab}`,"stufe":{"bisNull":"До нулата","bisZiel":"Към целта","ueberZiel":"Над целта"},"ohneKosten":"Липсват разходи","art":{"muell":"Отпадъци","preis":"Цена","lager":"Склад","papier":"Документи","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Измери пак","rundgangOffen":"Продължи обиколката","rundgang":"Обиколка за охлаждане","putzen":"Почистване","sicherung":"Направи копие","abschluss":"Приключи деня","selbst":"Въведи рецептата си","einkauf":"Въведи покупните цени","rezepte":"Претегли рецептите"}},
+  nutzen: {"start":"От първото въвеждане на отпадъци","titel":"Спестено седмично","laueft": (ab) => `Мерене от ${ab}`,"stufe":{"bisNull":"До печалба","bisZiel":"Към целта","ueberZiel":"Над целта"},"ohneKosten":"Липсват разходи","art":{"muell":"Отпадъци","preis":"Цена","lager":"Склад","papier":"Документи","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Измери пак","rundgangOffen":"Продължи обиколката","rundgang":"Обиколка за охлаждане","putzen":"Почистване","sicherung":"Направи копие","abschluss":"Приключи деня","selbst":"Въведи рецептата си","einkauf":"Въведи покупните цени","rezepte":"Претегли рецептите"}},
   app: { name: "GastroCash", entwurf: "Тестова версия" },
 
   allgemein: {
@@ -636,18 +636,18 @@ export default {
     nachweis: "Списък за проверката", nachweisTitel: "Доказателство за почистване", nachweisHinweis: "Последните 30 дни. Службите препоръчват списъците да се пазят поне 12 месеца.", nachweisLeer: "Още нищо не е отметнато.", drucken: "Принтирай или запази като PDF",
     geraete: { grill_spiess: "Грил за дюнер", fritteuse: "Фритюрник", pizzaofen: "Пещ за пица", saladette: "Саладета", kuehlschrank: "Хладилник", tiefkuehler: "Фризер", abzug: "Аспирация", schneidemaschine: "Колбасорезачка", eismaschine: "Машина за сладолед", kaffeemaschine: "Кафемашина", wc_gaeste: "Тоалетна за гости", lager: "Склад", muell: "Място за боклука" } },
   cockpit: {
-    bisNullFehlen: "До нулата липсват", ueberNull: "Над нулата за месеца", zielOhneKosten: "Въведи постоянните си разходи и приложението ще сметне целта ти за месеца.", zielErreicht: "Месецът е покрит. Всичко отгоре остава за теб.", zielSatz: "Толкова оборот ти трябва още този месец, за да са покрити всички разходи.", umsatzImMonat: "Оборот за месеца", vonZiel: (z) => `от целта ${z}`, zielKurz: "Цел", wareHeute: "Разход за стока днес", muellHeute: "Боклук днес",
-    zielStufe: { bisNull: () => "До нулата липсват", bisZiel: (g) => `До целта липсват (+ ${g} % печалба)`, ueberZiel: () => "Над целта за месеца" }, zielSatzStufe: { bisNull: () => "Толкова оборот липсва, за да са покрити разходите ти до днес. После идва целевата ти печалба.", bisZiel: (g) => `Разходите ти до днес са покрити. Сега важи целта: ${g} % печалба от оборота за месеца.`, ueberZiel: () => "Разходите са покрити, целевата печалба е стигната. Всичко отгоре остава за теб." }, nullKurz: "Нула",
+    bisNullFehlen: "До печалба липсват", ueberNull: "Над прага на печалба за месеца", zielOhneKosten: "Въведи постоянните си разходи и приложението ще сметне целта ти за месеца.", zielErreicht: "Месецът е покрит. Всичко отгоре остава за теб.", zielSatz: "Толкова оборот ти трябва още този месец, за да са покрити всички разходи.", umsatzImMonat: "Оборот за месеца", vonZiel: (z) => `от целта ${z}`, zielKurz: "Цел", wareHeute: "Разход за стока днес", muellHeute: "Боклук днес",
+    zielStufe: { bisNull: () => "До печалба липсват", bisZiel: (g) => `До целта липсват (+ ${g} % печалба)`, ueberZiel: () => "Над целта за месеца" }, zielSatzStufe: { bisNull: () => "Толкова оборот липсва, за да са покрити разходите ти за този месец. Оттам нататък печелиш.", bisZiel: (g) => `Разходите ти до днес са покрити. Сега важи целта: ${g} % печалба от оборота за месеца.`, ueberZiel: () => "Разходите са покрити, целевата печалба е стигната. Всичко отгоре остава за теб." }, nullKurz: "Печалба от",
     tempoGut: (d) => `По план: с това темпо стигаш на ${d}.`, tempoKnapp: (b) => `С това темпо не стига. Трябват: ${b} на ден.`,
     sprueche: ["Кофата не е гладна. Не е нужно да я храним.", "По-малко рязане, по-малко изхвърляне, по-малко псуване.", "Добрата подготовка оставя кофата без работа.", "Някои остатъци струват повече, отколкото изглеждат.", "Струва си да погледнеш в кофата. Макар че гледката не е от най-хубавите.", "И последната маруля заслужава план.", "Първо виж колко трябва. После приготвяй.", "По-малко в кофата – повече остава в заведението.", "Пълната чиния е хубаво нещо. Точната порция е по-добро.", "Кантарът не ти е враг. Просто не знае за извинения.", "Една лъжица отгоре звучи малко. Покупките го усещат.", "Еднаквите порции носят спокойствие зад щанда.", "Разходът за стока започва и от ръката на черпака.", "Добрата порция не трябва да е огромна.", "Цената е добра, ако след продажбата нещо остава.", "Стоката поскъпна? Тогава цената заслужава втори поглед.", "Менюто може да е старо. Цените – по-добре не.", "Усетът подправя добре. Цените обаче е по-добре да се сметнат.", "Добрият екип усеща, когато някой има нужда да си поеме въздух.", "Добрата дума нищо не струва. Но се помни.", "Някои идват заради храната. Връщат се заради вас.", "След работа се брои и кой е помагал.", "Последната поръчка излезе. Сега можеш да седнеш.", "Не всеки ден върви гладко. И тестото не винаги.", "Днес носи много. Не само каси с напитки.", "Заведението е малко. Работата зад него – не.", "Днес беше шумно. Но заведението още стои.", "Понякога краят на смяната е най-хубавото в менюто.", "Никой не вижда всеки детайл. Ти – да. И си личи.", "Утре продължаваме. Сега първо обувките долу."],
     umsatzWoche: "Оборот седмица", zurVorwoche: (p) => `${p} % спрямо миналата седмица`, umsatzLeer: "Въведи първия оборот за деня", tonneWoche: "Кофа седмица", tonneLeer: "Още нищо не е изхвърлено", wareneinsatz: "Разход за стока", karteFehlt: "Липсва меню", genauerAbwiegen: "Става по-точно, ако претеглиш", ziel: (p) => `Цел ${p} %`, einrichten: "настрой", branchenMeldung: (n) => `${br(n, "рецепта е обновена", "рецепти са обновени")} със стойности от бранша. Твоите собствени стойности остават.`,
-    bisNull: (m) => `До нулата липсват (${m})`,
+    bisNull: (m) => `До печалба липсват (${m})`,
     verdient: (m) => `Изкарано (${m})`,
-    nullErreicht: "Нулата е стигната",
+    nullErreicht: "Оттук печалба",
     nullErreichtText: "От днес работиш за себе си. Всички разходи за месеца са вътре.",
     seitArbeitest: (d) => `От ${d} работиш за себе си`,
-    nullAm: (d) => `Нула вероятно на ${d}`,
-    reichtNicht: "С това темпо този месец не стигаш до нулата.",
+    nullAm: (d) => `Печалба вероятно от ${d}`,
+    reichtNicht: "С това темпо този месец не стигаш до печалба.",
     keinUmsatz: "Въведи първия си оборот за деня и броячът тръгва.",
     unvollstaendig: "Разходите са непълни – броячът смята само с въведеното.",
     kalkulatorischSatz: "Всички суми са сметнати, не са наличност по сметка.",
@@ -684,9 +684,9 @@ export default {
     tueren: { karte: "Меню", kosten: "Разходи", laeden: "Заведения", belege: "Бележки", listen: "Списъци" },
     tagAbschliessen: "Приключи деня",
     tagAbgeschlossen: (z) => `Денят е приключен в ${z} ч.`,
-    bandKnapp: (b) => `Върви, но на ръба: още ${b} оборот до нулата.`,
+    bandKnapp: (b) => `Върви, но на ръба: още ${b} оборот до печалба.`,
     bandRot: "Ако продължава така, месецът остава на минус. Виж цените и кофата.",
-    bandGruen: "Над нулата. От сега печелиш.",
+    bandGruen: "Разходите са покрити. Оттук печалба.",
     entwurfKurz: "Тест",
   },
 
@@ -702,17 +702,17 @@ export default {
     unter: (m, a, b) => `${m} · работен ден ${a} от ${b}`,
     strecke: "Твоят път през месеца",
     heute: "днес",
-    null: "нула",
+    null: "печалба",
     jederTag: (u, d) => `Всеки ден с ${u} оборот те придвижва с ${d}.`,
     legendeStrecke: "Червено: постоянните разходи са отворени. Жълто: на ръба. Зелено: изкарано.",
     wennSoWeiter: "Ако продължава така",
-    nullAm: "Нула на",
+    nullAm: "Печалба от",
     nieDiesenMonat: "не този месец",
     monatsende: "Краят на месеца вероятно",
     tagesschnitt: "Средно на ден досега (след стоката)",
-    noetig: "Нужно на ден до нулата",
+    noetig: "Нужно на ден до печалба",
     tageskosten: "Разходи на работен ден",
-    nochKeinSchnitt: "След първия оборот за деня тук ще пише кога стигаш нулата.",
+    nochKeinSchnitt: "След първия оборот за деня тук ще пише откога си на печалба.",
     gestern: "Така беше вчера",
     naeher: (b) => `Днес с ${b} по-близо.`,
     weiterWeg: (b) => `Днес с ${b} по-далеч.`,
@@ -748,7 +748,7 @@ export default {
   },
 
   lieferTag: { davon: "от тях доставка", provision: "Комисиона", zuViel: "Доставката е повече от оборота." },
-  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Провери: заплата, часове или хора са твърде много.", umsatzLeer: "Първо въведи оборота.", heute: "Персонал днес", zusammen: "общо", pers: "души", kompaktKosten: (s, b) => `${s} бруто/ч · струва ти ≈ ${b}`, satzErst: "бруто · само първия път", satzAendern: "бруто · важи от днес", satzFehlt: "Липсва заплата на час.", normalFrage: "Това нормален ден ли е за екипа ти?", normalJa: "Добре. Отсега нулата се смята всеки ден с тези заплати. Затова сега липсва повече.", normalNein: "Добре. Днес се брои, но няма да смятам с него напред.", abwFrage: "Имаше ли болни или в отпуск служители този месец?", abwWer: "Колко дни? Пак им плащаш.", tage: "дни", modell: { stunde: "На час", monat: "Фиксирано на месец" }, monatBrutto: "Бруто на месец", monatHinweis: "Брои се всеки месец като постоянен разход. Вече не се пита всеки ден.", frage: "Имаше ли служители днес?", wer: "Кой беше? Настрой часовете.", std: "ч.", satz: "Бруто на час", summe: (b) => `Струва ти днес: ${b}`, brutto: (b) => `${b} бруто, плюс частта на работодателя`, art: { angestellt: "На трудов договор", minijob: "Minijob" }, summeOffen: "Липсват заплата и вид", weitere: "още един човек", person: (n) => `Служител ${n}`, fertig: "Готово" },
+  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Провери: заплата, часове или хора са твърде много.", umsatzLeer: "Първо въведи оборота.", heute: "Персонал днес", zusammen: "общо", pers: "души", kompaktKosten: (s, b) => `${s} бруто/ч · струва ти ≈ ${b}`, satzErst: "бруто · само първия път", satzAendern: "бруто · важи от днес", satzFehlt: "Липсва заплата на час.", normalFrage: "Това нормален ден ли е за екипа ти?", normalJa: "Добре. Отсега смятам всеки ден с тези заплати. Затова до печалба липсва повече оборот.", normalNein: "Добре. Днес се брои, но няма да смятам с него напред.", abwFrage: "Имаше ли болни или в отпуск служители този месец?", abwWer: "Колко дни? Пак им плащаш.", tage: "дни", modell: { stunde: "На час", monat: "Фиксирано на месец" }, monatBrutto: "Бруто на месец", monatHinweis: "Брои се всеки месец като постоянен разход. Вече не се пита всеки ден.", frage: "Имаше ли служители днес?", wer: "Кой беше? Настрой часовете.", std: "ч.", satz: "Бруто на час", summe: (b) => `Струва ти днес: ${b}`, brutto: (b) => `${b} бруто, плюс частта на работодателя`, art: { angestellt: "На трудов договор", minijob: "Minijob" }, summeOffen: "Липсват заплата и вид", weitere: "още един човек", person: (n) => `Служител ${n}`, fertig: "Готово" },
   muell: { personalEintragen: "Запиши храна за персонала",
     zeki: { ausgegeben: "Какво почерпи днес?", start: "Какво се изхвърли днес?", weiter: "Още нещо за изхвърляне?", personal: "Какво яде екипът ти?", bruch: "Какво се счупи?" },
     grund: { ausgegeben: "Почерпка", roh: "Стока", personal: "Персонал", bruch: "Счупено" }, nichtsGefunden: "Нищо не е намерено. Напиши го иначе или избери „Претеглена кофа“.",
@@ -852,8 +852,8 @@ export default {
     knopf: "Приключи деня",
     geschafft: "Денят е отметнат",
     zaehlerHeute: "Брояч днес",
-    naeher: (b, n) => n === null ? `С ${b} по-близо до нулата.` : `С ${b} по-близо до нулата. ${n}`,
-    weiterWeg: (b) => `С ${b} по-далеч от нулата. Утре пак.`,
+    naeher: (b, n) => n === null ? `С ${b} по-близо до печалба.` : `С ${b} по-близо до печалба. ${n}`,
+    weiterWeg: (b) => `С ${b} по-далеч от печалба. Утре пак.`,
     nochTage: (n) => n === 1 ? "Още 1 работен ден дотам, ако остане така." : `Още ${n} работни дни дотам, ако остане така.`,
     umsatzNetto: "Нетен оборот",
     bleibt: "от него остава след стоката",
@@ -1067,9 +1067,9 @@ export default {
   // Ревизия (точка 3)
   // Rundgang mit Zeki (Entwurf 26.10.2026)
   rundgang: {
-    kurz: { k1: `This is your number for today: sales still missing to break even.`, k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
-    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "This is your number: how much you still need today to break even.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
-    schritte: { ziel: "Това е целта ти: толкова оборот липсва до нулата.", kacheln: "Тук въвеждаш: оборот, брак, хладилници, чистене.", jetzt: "Тук пише какво е наред сега. Просто натисни.", leiste: "Долу превключваш между разделите.", menue: "В менюто е офисът ти: ястия, разходи, папки.", zeki: "А аз съм винаги тук горе. Натисни ме." },
+    kurz: { k1: "Твоето число за този месец: толкова оборот липсва до печалба.", k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
+    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "Това е твоето число: толкова липсва този месец до печалба.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
+    schritte: { ziel: "Твоето число: толкова оборот липсва този месец до печалба.", kacheln: "Тук въвеждаш: оборот, брак, хладилници, чистене.", jetzt: "Тук пише какво е наред сега. Просто натисни.", leiste: "Долу превключваш между разделите.", menue: "В менюто е офисът ти: ястия, разходи, папки.", zeki: "А аз съм винаги тук горе. Натисни ме." },
     fertigFrage: "Шефе, всичко ли е ясно?", ja: "Да, ясно е", nochmal: "Покажи пак", frage: "Имам въпрос", fragenTitel: "Често питат:", fragePlatzhalter: "Или напиши въпроса си …", abschicken: "Изпрати въпроса", danke: "Благодаря, шефе. Запомних въпроса.", schliessen: "Готово",
   },
   // Schloss: Code + Face ID (Entwurf 27.10.2026)
@@ -1157,7 +1157,7 @@ export default {
     pin: { titel: "Код за офиса", neu: "Избери нов код", nochmal: "Още веднъж", falsch: "Грешен код", ungleich: "Не съвпада. Избери отново.", gesetzt: "Кодът за офиса е запазен", entfernt: "Кодът за офиса е премахнат", setzen: "Задай код за офиса", aendern: "Смени кода за офиса", entfernen: "Премахни кода", ohne: "Без код всеки влиза в офиса.", mit: "Офисът е защитен с код.", loeschen: "Изтрий цифра", testphase: "Тестова фаза: без код. Всеки влиза в офиса и в режим персонал. Включи кода отново преди големия пилот.", testphaseAn: "Включи тестова фаза без код", testphaseAus: "Включи кода отново" },
     hilfeText: {
       allgemein: "Лентата долу води до всичко, което ти трябва в обекта. Сметки, настройки и списъци има в офиса.",
-      start: "Денят с един поглед. Голямото число показва колко оборот още липсва до нулата. Червено значи: погрижи се сега. „≈“ отпред означава оценка (ориентир за стока или твоята заплата) – обяснение в офиса под „Месец и брояч“. Без покупни цени приложението смята с {richtsatz_wareneinsatz_pct} % стока (снекбарове: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, таблици BMF 2025).",
+      start: "Денят с един поглед. Голямото число показва колко оборот още липсва този месец до печалба. Червено значи: погрижи се сега. „≈“ отпред означава оценка (ориентир за стока или твоята заплата) – обяснение в офиса под „Месец и брояч“. Без покупни цени приложението смята с {richtsatz_wareneinsatz_pct} % стока (снекбарове: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, таблици BMF 2025).",
       muell: "Докосни стоката, която се изхвърля. Веднага след това можеш да отмениш. Списъците и сумите са в офиса.",
       kuehl: "Измери всяко хладилно място и въведи стойността. Ако е твърде висока, запиши какво правиш и измери пак по-късно.",
       putzplan: "Отметни какво е почистено днес. Отметни и списъкът е актуален. Плана променяш в офиса.",
@@ -1168,10 +1168,10 @@ export default {
       buero: "Тук са всички сметки, списъци и настройки. Папките даваш на инспекцията, данъчния съветник или счетоводителя." } },
   menueReferenz: { hinweis: "Съставки от менюто. Провери количествата, времето за приготвяне и цялата рецепта." }, // 26.10.2026
   heute: { introGruss: "Здравей, шефе!", rezeptErinnerung: { frage: "Шефе, въведе ли вече рецептите си?", knopf: "Въведи рецепта", stand: (n, g) => `${n} от ${g} ястия имат твоя рецепта.` }, bewegung: (b) => `от вчера ${b}`,
-    nullKurz: "Нула при", zielKurz: "Цел",
-    zielLinie: "нула + целева печалба",
-    stufe: { bisNull: "До нулата липсват", bisZiel: "До целта", ueberZiel: "Над целта" },
-    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Needed to reach zero", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
+    nullKurz: "Печалба от", zielKurz: "Цел",
+    zielLinie: "праг на печалба и целева печалба",
+    stufe: { bisNull: "До печалба липсват", bisZiel: "До целта", ueberZiel: "Над целта" },
+    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Разходите са покрити при", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
     fehlt: { miete: "Въведи наема", personal: "Въведи заплатите" }, tempoGut: (d) => `По план · ${d}`, tempoKnapp: (b) => `Трябват ${b} / ден`, ohneKosten: "Липсват постоянни разходи",
     kachel: { umsatz: "Оборот днес", muell: "Отпадъци днес", kuehlung: "Охлаждане", putzen: "Почистване" },
     ok: "OK", offenN: (n) => `${n} отворени`, jetztDran: "Сега",
@@ -1467,7 +1467,7 @@ export default {
     punkte: (n) => n === "1" ? "1 пункт" : `${n} пункта`,
     trend: { hoch: (p) => `+${p} % спрямо предходния период`, runter: (p) => `−${p} % спрямо предходния период`, gleich: "като предходния период", hochNeu: "ново, преди нищо", keine: "няма предходен период" },
     satz: { belehrung: (l, n) => `${l}: ${n} ${n === 1 ? "инструктаж предстои" : "инструктажа предстоят"}`, kuehlAbw: (l, n) => `${l}: ${n} ${n === 1 ? "отклонение в охлаждането отворено" : "отклонения в охлаждането отворени"}`, kuehl: (l, n) => `${l}: ${n} ${n === 1 ? "обиколка на охлаждането липсва" : "обиколки на охлаждането липсват"}`, putz: (l, n) => `${l}: ${n} ${n === 1 ? "ден почистване липсва" : "дни почистване липсват"}`,
-      wareUeber: (l, p, b) => `${l}: разход за стока ${p} пункта над ${b}`, minus: (l, e) => `${l}: ${e} до нула`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "ден" : "дни"} без въведен оборот`, bestellen: (l, n) => `${l}: поръчай ${n} ${n === 1 ? "стока" : "стоки"} днес`,
+      wareUeber: (l, p, b) => `${l}: разход за стока ${p} пункта над ${b}`, minus: (l, e) => `${l}: ${e} до печалба`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "ден" : "дни"} без въведен оборот`, bestellen: (l, n) => `${l}: поръчай ${n} ${n === 1 ? "стока" : "стоки"} днес`,
       inventurFehlt: (l) => `${l}: още няма инвентаризация`, umsatzKeiner: (l) => `${l}: няма оборот в периода`, gut: "Всички обекти: нищо отворено" },
     vergleich: "Сравнение", vergleichAb: "Сравнение от два обекта", keineLaeden: "Няма обект с данни", bericht: "Отчет за собственика", datei: "Sobstvenik", drucken: "Печат на отчета", csv: "CSV", geteilt: "Отчетът е споделен",
     dok: { zahlKopf: (k) => `${k} (number)`, zahlen: "Показатели по обекти", hinweis: "≈ = оценка (ориентировъчни цени, ориентир или оценка). „липсва“ = няма данни в периода. Само обекти на този телефон, числата са от записите в приложението.",

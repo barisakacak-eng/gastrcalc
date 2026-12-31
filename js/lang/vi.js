@@ -2,7 +2,7 @@
 // Vietnamesisch – aus de.js übersetzt (15.10.2026). Ladensprache, kurz, Anrede: Chef = „sếp“, App/Zeki = „em“; Personal-Texte neutral.
 export default {
   // Euro-Zähler (übersetzt 27.10.2026)
-  nutzen: {"start":"Từ lần ghi rác đầu tiên","titel":"Tiết kiệm mỗi tuần","laueft": (ab) => `Đang đo từ ${ab}`,"stufe":{"bisNull":"Đến hòa vốn","bisZiel":"Đến mục tiêu","ueberZiel":"Trên mục tiêu"},"ohneKosten":"Thiếu chi phí","art":{"muell":"Rác","preis":"Giá","lager":"Kho","papier":"Giấy tờ","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Đo lại","rundgangOffen":"Tiếp tục vòng đo","rundgang":"Vòng đo lạnh","putzen":"Dọn dẹp","sicherung":"Sao lưu","abschluss":"Chốt ngày","selbst":"Nhập công thức của sếp","einkauf":"Nhập giá mua","rezepte":"Cân công thức"}},
+  nutzen: {"start":"Từ lần ghi rác đầu tiên","titel":"Tiết kiệm mỗi tuần","laueft": (ab) => `Đang đo từ ${ab}`,"stufe":{"bisNull":"Đến lúc có lời","bisZiel":"Đến mục tiêu","ueberZiel":"Trên mục tiêu"},"ohneKosten":"Thiếu chi phí","art":{"muell":"Rác","preis":"Giá","lager":"Kho","papier":"Giấy tờ","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Đo lại","rundgangOffen":"Tiếp tục vòng đo","rundgang":"Vòng đo lạnh","putzen":"Dọn dẹp","sicherung":"Sao lưu","abschluss":"Chốt ngày","selbst":"Nhập công thức của sếp","einkauf":"Nhập giá mua","rezepte":"Cân công thức"}},
   app: { name: "GastroCash", entwurf: "Bản dùng thử" },
 
   allgemein: {
@@ -631,18 +631,18 @@ export default {
     nachweis: "Danh sách cho kiểm tra", nachweisTitel: "Sổ ghi vệ sinh", nachweisHinweis: "30 ngày gần nhất. Cơ quan khuyên giữ danh sách ít nhất 12 tháng.", nachweisLeer: "Chưa đánh dấu gì.", drucken: "In hoặc lưu dạng PDF",
     geraete: { grill_spiess: "Lò nướng döner", fritteuse: "Nồi chiên", pizzaofen: "Lò pizza", saladette: "Tủ salad", kuehlschrank: "Tủ lạnh", tiefkuehler: "Tủ đông", abzug: "Máy hút khói", schneidemaschine: "Máy thái", eismaschine: "Máy làm kem", kaffeemaschine: "Máy pha cà phê", wc_gaeste: "Nhà vệ sinh khách", lager: "Kho", muell: "Chỗ để rác" } },
   cockpit: {
-    bisNullFehlen: "Còn thiếu để hòa vốn", ueberNull: "Đã qua hòa vốn tháng này", zielOhneKosten: "Điền chi phí cố định, app sẽ tính mục tiêu tháng cho sếp.", zielErreicht: "Tháng này đã đủ chi phí. Phần dư là của sếp.", zielSatz: "Tháng này sếp còn cần chừng này doanh thu để đủ trả hết chi phí.", umsatzImMonat: "Doanh thu tháng", vonZiel: (z) => `trên mục tiêu ${z}`, zielKurz: "Mục tiêu", wareHeute: "Tiền nguyên liệu hôm nay", muellHeute: "Rác hôm nay",
-    zielStufe: { bisNull: () => "Còn thiếu để hòa vốn", bisZiel: (g) => `Còn thiếu để đạt mục tiêu (+ ${g} % lời)`, ueberZiel: () => "Đã vượt mục tiêu tháng này" }, zielSatzStufe: { bisNull: () => "Còn thiếu chừng này doanh thu để đủ chi phí tính đến hôm nay. Sau đó mới đến phần lời mục tiêu.", bisZiel: (g) => `Chi phí tính đến hôm nay đã đủ. Giờ tính mục tiêu: lời ${g} % trên doanh thu tháng.`, ueberZiel: () => "Đủ chi phí, đã đạt lời mục tiêu. Phần dư là của sếp." }, nullKurz: "Hòa vốn",
+    bisNullFehlen: "Còn thiếu để có lời", ueberNull: "Trên mức có lời trong tháng", zielOhneKosten: "Điền chi phí cố định, app sẽ tính mục tiêu tháng cho sếp.", zielErreicht: "Tháng này đã đủ chi phí. Phần dư là của sếp.", zielSatz: "Tháng này sếp còn cần chừng này doanh thu để đủ trả hết chi phí.", umsatzImMonat: "Doanh thu tháng", vonZiel: (z) => `trên mục tiêu ${z}`, zielKurz: "Mục tiêu", wareHeute: "Tiền nguyên liệu hôm nay", muellHeute: "Rác hôm nay",
+    zielStufe: { bisNull: () => "Còn thiếu để có lời", bisZiel: (g) => `Còn thiếu để đạt mục tiêu (+ ${g} % lời)`, ueberZiel: () => "Đã vượt mục tiêu tháng này" }, zielSatzStufe: { bisNull: () => "Còn thiếu chừng này doanh thu để đủ chi phí tháng này. Từ đó trở đi là có lời.", bisZiel: (g) => `Chi phí tính đến hôm nay đã đủ. Giờ tính mục tiêu: lời ${g} % trên doanh thu tháng.`, ueberZiel: () => "Đủ chi phí, đã đạt lời mục tiêu. Phần dư là của sếp." }, nullKurz: "Có lời từ",
     tempoGut: (d) => `Đúng hướng: với tốc độ này sẽ đạt vào ngày ${d}.`, tempoKnapp: (b) => `Với tốc độ này thì không đủ. Cần: ${b} mỗi ngày.`,
     sprueche: ["Xô rác không biết đói. Mình không cần cho nó ăn.", "Cắt ít đi, bỏ ít đi, chửi ít đi.", "Chuẩn bị tốt thì xô rác thất nghiệp.", "Có những đồ thừa đắt hơn mình tưởng.", "Nhìn vào thùng rác cũng đáng. Dù cảnh không đẹp lắm.", "Đến cây xà lách cuối cùng cũng đáng có kế hoạch.", "Xem cần bao nhiêu trước. Rồi mới chuẩn bị.", "Xô rác ít đi, quán giữ được nhiều hơn.", "Đĩa đầy là tốt. Phần ăn rõ ràng còn tốt hơn.", "Cái cân không phải kẻ thù. Chỉ là nó không nghe lý do.", "Thêm một muỗng nghe thì nhỏ. Tiền mua hàng thì thấy rõ.", "Phần ăn đều tay thì sau quầy yên ổn.", "Tiền nguyên liệu bắt đầu từ bàn tay cầm muỗng.", "Phần ăn ngon không cần phải to.", "Giá đúng là khi bán xong vẫn còn lại chút gì.", "Hàng mua lên giá? Vậy giá bán cần xem lại.", "Thực đơn cũ cũng được. Giá cũ thì đừng.", "Cảm tính nêm nếm thì giỏi. Giá thì nên tính lại.", "Nhóm tốt là biết khi ai đó cần thở một chút.", "Một lời tử tế không tốn gì. Nhưng người ta nhớ.", "Có người đến vì món ăn. Họ quay lại là vì người trong quán.", "Sau giờ đóng cửa, cũng nhớ ai đã phụ một tay.", "Đơn cuối đã ra. Giờ sếp được ngồi rồi.", "Không phải ngày nào cũng suôn sẻ. Bột cũng vậy.", "Hôm nay sếp gánh nhiều lắm. Không chỉ là mấy két nước.", "Quán thì nhỏ. Công việc phía sau thì không.", "Hôm nay ồn ào thật. Nhưng quán vẫn đứng vững.", "Có khi giờ đóng cửa là món ngon nhất trong thực đơn.", "Không ai thấy hết từng chi tiết. Sếp thì thấy. Và người ta nhận ra.", "Mai làm tiếp. Giờ cởi giày ra đã."],
     umsatzWoche: "Doanh thu tuần", zurVorwoche: (p) => `${p} % so với tuần trước`, umsatzLeer: "Ghi doanh thu ngày đầu tiên", tonneWoche: "Rác tuần", tonneLeer: "Chưa bỏ gì đi", wareneinsatz: "Tiền nguyên liệu", karteFehlt: "Chưa có thực đơn", genauerAbwiegen: "Cân thử thì chính xác hơn", ziel: (p) => `Mục tiêu ${p} %`, einrichten: "thiết lập", branchenMeldung: (n) => `Đã cập nhật ${n} công thức bằng số của ngành. Số của sếp vẫn giữ nguyên.`,
-    bisNull: (m) => `Còn thiếu để hòa vốn trong ${m}`,
+    bisNull: (m) => `Còn thiếu để có lời trong ${m}`,
     verdient: (m) => `Đã kiếm được trong ${m}`,
-    nullErreicht: "Đã hòa vốn",
+    nullErreicht: "Từ đây có lời",
     nullErreichtText: "Từ hôm nay sếp làm cho chính mình. Mọi chi phí của tháng đã đủ.",
     seitArbeitest: (d) => `Từ ngày ${d} sếp làm cho chính mình`,
-    nullAm: (d) => `Dự kiến hòa vốn ngày ${d}`,
-    reichtNicht: "Với tốc độ này, tháng này không hòa vốn được.",
+    nullAm: (d) => `Dự kiến có lời từ ngày ${d}`,
+    reichtNicht: "Với tốc độ này tháng này chưa có lời.",
     keinUmsatz: "Ghi doanh thu ngày đầu tiên, bộ đếm sẽ bắt đầu chạy.",
     unvollstaendig: "Chi phí chưa đủ – bộ đếm chỉ tính những gì đã điền.",
     kalkulatorischSatz: "Mọi số tiền đều là số tính toán, không phải số dư tài khoản.",
@@ -679,9 +679,9 @@ export default {
     tueren: { karte: "Thực đơn", kosten: "Chi phí", laeden: "Các quán", belege: "Hóa đơn", listen: "Danh sách" },
     tagAbschliessen: "Chốt ngày",
     tagAbgeschlossen: (z) => `Đã chốt ngày lúc ${z}`,
-    bandKnapp: (b) => `Đang chạy, nhưng sát: còn ${b} doanh thu nữa mới hòa vốn.`,
+    bandKnapp: (b) => `Đang chạy, nhưng sát: còn ${b} doanh thu nữa mới có lời.`,
     bandRot: "Cứ như thế này thì tháng này lỗ. Xem lại giá và thùng rác.",
-    bandGruen: "Đã qua hòa vốn. Từ giờ là sếp có lời.",
+    bandGruen: "Đã đủ chi phí. Từ đây có lời.",
     entwurfKurz: "Thử",
   },
 
@@ -697,17 +697,17 @@ export default {
     unter: (m, a, b) => `${m} · ngày mở cửa ${a}/${b}`,
     strecke: "Hành trình của sếp trong tháng",
     heute: "hôm nay",
-    null: "hòa vốn",
+    null: "có lời",
     jederTag: (u, d) => `Mỗi ngày có ${u} doanh thu giúp sếp tiến thêm ${d}.`,
     legendeStrecke: "Đỏ: chưa đủ chi phí cố định. Vàng: sát. Xanh: đã có lời.",
     wennSoWeiter: "Nếu cứ tiếp tục thế này",
-    nullAm: "Hòa vốn ngày",
+    nullAm: "Có lời từ ngày",
     nieDiesenMonat: "không phải tháng này",
     monatsende: "Dự kiến cuối tháng",
     tagesschnitt: "Trung bình mỗi ngày đến giờ (sau nguyên liệu)",
-    noetig: "Cần mỗi ngày để hòa vốn",
+    noetig: "Cần mỗi ngày để có lời",
     tageskosten: "Chi phí mỗi ngày mở cửa",
-    nochKeinSchnitt: "Sau doanh thu ngày đầu tiên, ở đây sẽ hiện khi nào sếp hòa vốn.",
+    nochKeinSchnitt: "Sau doanh thu ngày đầu tiên, ở đây sẽ hiện khi nào bắt đầu có lời.",
     gestern: "Hôm qua như thế này",
     naeher: (b) => `Hôm nay gần thêm ${b}.`,
     weiterWeg: (b) => `Hôm nay xa thêm ${b}.`,
@@ -743,7 +743,7 @@ export default {
   },
 
   lieferTag: { davon: "trong đó giao hàng", provision: "Hoa hồng", zuViel: "Giao hàng nhiều hơn tổng doanh thu." },
-  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Sếp kiểm tra lại: lương, giờ hoặc số người quá cao.", umsatzLeer: "Sếp nhập doanh thu trước nhé.", heute: "Nhân viên hôm nay", zusammen: "tổng cộng", pers: "người", kompaktKosten: (s, b) => `${s} lương gộp/giờ · tốn ≈ ${b}`, satzErst: "lương gộp · chỉ lần đầu", satzAendern: "lương gộp · áp dụng từ hôm nay", satzFehlt: "Còn thiếu lương theo giờ.", normalFrage: "Hôm nay có phải ngày bình thường của đội không, sếp?", normalJa: "Dạ. Từ giờ điểm hòa vốn tính lương này mỗi ngày. Vì vậy giờ còn thiếu nhiều hơn.", normalNein: "Dạ. Hôm nay vẫn tính, nhưng em không dùng để tính tiếp.", abwFrage: "Tháng này có nhân viên nào ốm hay nghỉ phép không?", abwWer: "Bao nhiêu ngày? Sếp vẫn phải trả lương.", tage: "ngày", modell: { stunde: "Theo giờ", monat: "Cố định theo tháng" }, monatBrutto: "Lương gộp mỗi tháng", monatHinweis: "Tính mỗi tháng là chi phí cố định. Không hỏi hằng ngày nữa.", frage: "Hôm nay có nhân viên không?", wer: "Ai đã làm? Chỉnh số giờ.", std: "giờ", satz: "Lương gộp mỗi giờ", summe: (b) => `Hôm nay sếp tốn: ${b}`, brutto: (b) => `${b} lương gộp, cộng phần chủ phải đóng`, art: { angestellt: "Chính thức", minijob: "Minijob" }, summeOffen: "Còn thiếu lương và loại", weitere: "thêm người", person: (n) => `Nhân viên ${n}`, fertig: "Xong" },
+  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Sếp kiểm tra lại: lương, giờ hoặc số người quá cao.", umsatzLeer: "Sếp nhập doanh thu trước nhé.", heute: "Nhân viên hôm nay", zusammen: "tổng cộng", pers: "người", kompaktKosten: (s, b) => `${s} lương gộp/giờ · tốn ≈ ${b}`, satzErst: "lương gộp · chỉ lần đầu", satzAendern: "lương gộp · áp dụng từ hôm nay", satzFehlt: "Còn thiếu lương theo giờ.", normalFrage: "Hôm nay có phải ngày bình thường của đội không, sếp?", normalJa: "Được. Từ giờ tôi tính mỗi ngày với mức lương này. Vì vậy còn thiếu nhiều doanh thu hơn mới có lời.", normalNein: "Dạ. Hôm nay vẫn tính, nhưng em không dùng để tính tiếp.", abwFrage: "Tháng này có nhân viên nào ốm hay nghỉ phép không?", abwWer: "Bao nhiêu ngày? Sếp vẫn phải trả lương.", tage: "ngày", modell: { stunde: "Theo giờ", monat: "Cố định theo tháng" }, monatBrutto: "Lương gộp mỗi tháng", monatHinweis: "Tính mỗi tháng là chi phí cố định. Không hỏi hằng ngày nữa.", frage: "Hôm nay có nhân viên không?", wer: "Ai đã làm? Chỉnh số giờ.", std: "giờ", satz: "Lương gộp mỗi giờ", summe: (b) => `Hôm nay sếp tốn: ${b}`, brutto: (b) => `${b} lương gộp, cộng phần chủ phải đóng`, art: { angestellt: "Chính thức", minijob: "Minijob" }, summeOffen: "Còn thiếu lương và loại", weitere: "thêm người", person: (n) => `Nhân viên ${n}`, fertig: "Xong" },
   muell: { personalEintragen: "Ghi bữa ăn nhân viên",
     zeki: { ausgegeben: "Hôm nay sếp mời khách món gì?", start: "Hôm nay bỏ đi những gì?", weiter: "Còn gì bỏ đi nữa không?", personal: "Nhân viên đã ăn gì?", bruch: "Cái gì bị vỡ hay hỏng?" },
     grund: { ausgegeben: "Mời khách", roh: "Hàng", personal: "Nhân viên", bruch: "Hỏng" }, nichtsGefunden: "Không tìm thấy. Viết cách khác hoặc chọn “Cân xô rác”.",
@@ -847,8 +847,8 @@ export default {
     knopf: "Chốt ngày",
     geschafft: "Xong một ngày",
     zaehlerHeute: "Bộ đếm hôm nay",
-    naeher: (b, n) => n === null ? `Gần hòa vốn thêm ${b}.` : `Gần hòa vốn thêm ${b}. ${n}`,
-    weiterWeg: (b) => `Xa hòa vốn thêm ${b}. Mai làm lại.`,
+    naeher: (b, n) => n === null ? `Gần có lời thêm ${b}.` : `Gần có lời thêm ${b}. ${n}`,
+    weiterWeg: (b) => `Xa mức có lời thêm ${b}. Mai tiếp tục.`,
     nochTage: (n) => `Còn ${n} ngày mở cửa nữa, nếu cứ như vậy.`,
     umsatzNetto: "Doanh thu chưa thuế",
     bleibt: "còn lại sau nguyên liệu",
@@ -1061,9 +1061,9 @@ export default {
   },
   // Rundgang mit Zeki (Entwurf 26.10.2026)
   rundgang: {
-    kurz: { k1: `This is your number for today: sales still missing to break even.`, k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
-    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "This is your number: how much you still need today to break even.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
-    schritte: { ziel: "Đây là mục tiêu của sếp: còn thiếu bấy nhiêu doanh thu để hòa vốn.", kacheln: "Sếp nhập ở đây: doanh thu, đồ bỏ, làm lạnh, dọn dẹp.", jetzt: "Đây là việc cần làm bây giờ. Sếp chỉ cần bấm.", leiste: "Bên dưới sếp chuyển giữa các mục.", menue: "Văn phòng nằm trong menu: món ăn, chi phí, thư mục.", zeki: "Còn em luôn ở trên này. Sếp bấm vào em nhé." },
+    kurz: { k1: "Con số của tháng này: còn thiếu chừng này doanh thu để có lời.", k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
+    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "Đây là con số của sếp: tháng này còn thiếu chừng này để có lời.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
+    schritte: { ziel: "Con số của sếp: tháng này còn thiếu chừng này doanh thu để có lời.", kacheln: "Sếp nhập ở đây: doanh thu, đồ bỏ, làm lạnh, dọn dẹp.", jetzt: "Đây là việc cần làm bây giờ. Sếp chỉ cần bấm.", leiste: "Bên dưới sếp chuyển giữa các mục.", menue: "Văn phòng nằm trong menu: món ăn, chi phí, thư mục.", zeki: "Còn em luôn ở trên này. Sếp bấm vào em nhé." },
     fertigFrage: "Sếp hiểu hết chưa?", ja: "Rồi, rõ rồi", nochmal: "Cho xem lại", frage: "Hỏi thêm", fragenTitel: "Nhiều người hỏi:", fragePlatzhalter: "Hoặc sếp viết câu hỏi …", abschicken: "Gửi câu hỏi", danke: "Cảm ơn sếp. Em ghi nhớ câu hỏi rồi.", schliessen: "Xong",
   },
   // Schloss: Code + Face ID (Entwurf 27.10.2026)
@@ -1152,7 +1152,7 @@ export default {
     pin: { titel: "Mã văn phòng", neu: "Chọn mã mới", nochmal: "Nhập lại lần nữa", falsch: "Sai mã", ungleich: "Không khớp. Hãy chọn lại.", gesetzt: "Đã lưu mã văn phòng", entfernt: "Đã xóa mã văn phòng", setzen: "Đặt mã văn phòng", aendern: "Đổi mã văn phòng", entfernen: "Xóa mã", ohne: "Không có mã thì ai cũng vào được văn phòng.", mit: "Văn phòng được bảo vệ bằng mã.", loeschen: "Xóa chữ số", testphase: "Giai đoạn thử: không có mã. Ai cũng vào được văn phòng và chế độ nhân viên. Bật lại mã trước đợt thử lớn.", testphaseAn: "Bật giai đoạn thử không mã", testphaseAus: "Bật lại mã" },
     hilfeText: {
       allgemein: "Thanh bên dưới dẫn đến mọi thứ cần trong quán. Tính toán, cài đặt và danh sách nằm ở văn phòng.",
-      start: "Cả ngày trong một cái nhìn. Con số lớn cho biết còn thiếu bao nhiêu doanh thu để hòa vốn. Màu đỏ nghĩa là: xử lý ngay. Có „≈“ phía trước nghĩa là số ước tính (nguyên liệu hoặc lương của sếp) – giải thích trong văn phòng, mục „Tháng và bộ đếm“. Chưa có giá mua thì ứng dụng tính {richtsatz_wareneinsatz_pct} % nguyên liệu (quán ăn nhanh: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, bảng BMF 2025).",
+      start: "Cả ngày trong một cái nhìn. Con số lớn cho biết tháng này còn thiếu bao nhiêu doanh thu để có lời. Màu đỏ nghĩa là: xử lý ngay. Có „≈“ phía trước nghĩa là số ước tính (nguyên liệu hoặc lương của sếp) – giải thích trong văn phòng, mục „Tháng và bộ đếm“. Chưa có giá mua thì ứng dụng tính {richtsatz_wareneinsatz_pct} % nguyên liệu (quán ăn nhanh: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, bảng BMF 2025).",
       muell: "Chạm vào món bị bỏ đi. Có thể hoàn tác ngay sau đó. Danh sách và số tiền nằm ở văn phòng.",
       kuehl: "Đo từng chỗ làm lạnh và nhập giá trị. Nếu quá cao, ghi lại đã làm gì và đo lại sau.",
       putzplan: "Đánh dấu những gì đã dọn hôm nay. Đánh dấu là danh sách được cập nhật. Kế hoạch đổi ở văn phòng.",
@@ -1163,10 +1163,10 @@ export default {
       buero: "Mọi tính toán, danh sách và cài đặt nằm ở đây. Các bộ hồ sơ sếp đưa cho cơ quan kiểm tra, cố vấn thuế hoặc kế toán." } },
   menueReferenz: { hinweis: "Nguyên liệu lấy từ thực đơn. Kiểm tra số lượng, thời gian chuẩn bị và toàn bộ công thức." }, // 26.10.2026
   heute: { introGruss: "Chào sếp!", rezeptErinnerung: { frage: "Sếp đã nhập công thức của mình chưa?", knopf: "Nhập công thức", stand: (n, g) => `${n}/${g} món có công thức của sếp.` }, bewegung: (b) => `từ hôm qua ${b}`,
-    nullKurz: "Hòa vốn", zielKurz: "Mục tiêu",
-    zielLinie: "hòa vốn + lãi mục tiêu",
-    stufe: { bisNull: "Còn thiếu để hòa vốn", bisZiel: "Đến mục tiêu", ueberZiel: "Vượt mục tiêu" },
-    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Needed to reach zero", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
+    nullKurz: "Có lời từ", zielKurz: "Mục tiêu",
+    zielLinie: "mức có lời và lãi mục tiêu",
+    stufe: { bisNull: "Còn thiếu để có lời", bisZiel: "Đến mục tiêu", ueberZiel: "Vượt mục tiêu" },
+    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Đủ chi phí ở mức", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
     fehlt: { miete: "Điền tiền thuê", personal: "Điền tiền lương" }, tempoGut: (d) => `Đúng kế hoạch · ${d}`, tempoKnapp: (b) => `Cần ${b} / ngày`, ohneKosten: "Thiếu chi phí cố định",
     kachel: { umsatz: "Doanh thu hôm nay", muell: "Rác hôm nay", kuehlung: "Làm lạnh", putzen: "Dọn dẹp" },
     ok: "OK", offenN: (n) => `${n} chưa xong`, jetztDran: "Làm ngay",
@@ -1462,7 +1462,7 @@ export default {
     punkte: (n) => `${n} điểm`,
     trend: { hoch: (p) => `+${p} % so với kỳ trước`, runter: (p) => `−${p} % so với kỳ trước`, gleich: "như kỳ trước", hochNeu: "mới, trước đó không có", keine: "không có kỳ trước" },
     satz: { belehrung: (l, n) => `${l}: ${n} buổi tập huấn đến hạn`, kuehlAbw: (l, n) => `${l}: ${n} sai lệch nhiệt độ còn mở`, kuehl: (l, n) => `${l}: thiếu ${n} lượt kiểm tra lạnh`, putz: (l, n) => `${l}: thiếu ${n} ngày vệ sinh`,
-      wareUeber: (l, p, b) => `${l}: chi phí nguyên liệu cao hơn ${b} ${p} điểm`, minus: (l, e) => `${l}: còn ${e} đến hòa vốn`, umsatzFehlt: (l, n) => `${l}: ${n} ngày chưa nhập doanh thu`, bestellen: (l, n) => `${l}: đặt ${n} mặt hàng hôm nay`,
+      wareUeber: (l, p, b) => `${l}: chi phí nguyên liệu cao hơn ${b} ${p} điểm`, minus: (l, e) => `${l}: còn ${e} để có lời`, umsatzFehlt: (l, n) => `${l}: ${n} ngày chưa nhập doanh thu`, bestellen: (l, n) => `${l}: đặt ${n} mặt hàng hôm nay`,
       inventurFehlt: (l) => `${l}: chưa kiểm kho`, umsatzKeiner: (l) => `${l}: không có doanh thu trong kỳ`, gut: "Tất cả cửa hàng: không có gì còn mở" },
     vergleich: "So sánh", vergleichAb: "So sánh từ hai cửa hàng", keineLaeden: "Không có cửa hàng nào có dữ liệu", bericht: "Báo cáo chủ", datei: "Chu", drucken: "In báo cáo", csv: "CSV", geteilt: "Đã chia sẻ báo cáo",
     dok: { zahlKopf: (k) => `${k} (number)`, zahlen: "Chỉ số theo cửa hàng", hinweis: "≈ = ước tính (giá tham khảo, giá trị tham khảo hoặc ước tính). „thiếu“ = không có dữ liệu trong kỳ. Chỉ các cửa hàng trên điện thoại này, số liệu từ các mục nhập trong ứng dụng.",

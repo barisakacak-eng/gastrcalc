@@ -8,7 +8,7 @@ const nr = (n, unu, multe) => Number(n) === 1 ? `1 ${unu}` : `${n} ${de(n)}${mul
 
 export default {
   // Euro-Zähler (übersetzt 27.10.2026)
-  nutzen: {"start":"De la prima intrare de gunoi","titel":"Economisit pe săptămână","laueft": (ab) => `Măsurare din ${ab}`,"stufe":{"bisNull":"Până la zero","bisZiel":"Spre obiectiv","ueberZiel":"Peste obiectiv"},"ohneKosten":"Lipsesc costurile","art":{"muell":"Gunoi","preis":"Preț","lager":"Stoc","papier":"Hârtii","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Măsoară din nou","rundgangOffen":"Continuă runda","rundgang":"Runda de frig","putzen":"Curățenie","sicherung":"Fă o copie","abschluss":"Închide ziua","selbst":"Scrie rețeta ta","einkauf":"Scrie prețurile de achiziție","rezepte":"Cântărește rețetele"}},
+  nutzen: {"start":"De la prima intrare de gunoi","titel":"Economisit pe săptămână","laueft": (ab) => `Măsurare din ${ab}`,"stufe":{"bisNull":"Până la profit","bisZiel":"Spre obiectiv","ueberZiel":"Peste obiectiv"},"ohneKosten":"Lipsesc costurile","art":{"muell":"Gunoi","preis":"Preț","lager":"Stoc","papier":"Hârtii","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Măsoară din nou","rundgangOffen":"Continuă runda","rundgang":"Runda de frig","putzen":"Curățenie","sicherung":"Fă o copie","abschluss":"Închide ziua","selbst":"Scrie rețeta ta","einkauf":"Scrie prețurile de achiziție","rezepte":"Cântărește rețetele"}},
   app: { name: "GastroCash", entwurf: "Versiune de test" },
 
   allgemein: {
@@ -637,18 +637,18 @@ export default {
     nachweis: "Listă pentru control", nachweisTitel: "Dovada curățeniei", nachweisHinweis: "Ultimele 30 de zile. Autoritățile recomandă păstrarea listelor cel puțin 12 luni.", nachweisLeer: "Încă nimic bifat.", drucken: "Tipărește sau salvează ca PDF",
     geraete: { grill_spiess: "Grill de döner", fritteuse: "Friteuză", pizzaofen: "Cuptor de pizza", saladette: "Saladetă", kuehlschrank: "Frigider", tiefkuehler: "Congelator", abzug: "Hotă", schneidemaschine: "Feliator", eismaschine: "Mașină de înghețată", kaffeemaschine: "Espressor", wc_gaeste: "WC clienți", lager: "Depozit", muell: "Locul pentru gunoi" } },
   cockpit: {
-    bisNullFehlen: "Mai lipsește până la zero", ueberNull: "Peste zero pe lună", zielOhneKosten: "Trece costurile fixe și aplicația îți calculează obiectivul lunii.", zielErreicht: "Luna e acoperită. Tot ce e peste îți rămâne ție.", zielSatz: "Atâtea încasări îți mai trebuie luna asta ca să acoperi toate costurile.", umsatzImMonat: "Încasări pe lună", vonZiel: (z) => `din obiectivul de ${z}`, zielKurz: "Obiectiv", wareHeute: "Costul mărfii azi", muellHeute: "Gunoi azi",
-    zielStufe: { bisNull: () => "Mai lipsește până la zero", bisZiel: (g) => `Mai lipsește până la obiectiv (+ ${g} % profit)`, ueberZiel: () => "Peste obiectiv pe lună" }, zielSatzStufe: { bisNull: () => "Atâtea încasări lipsesc ca să-ți acoperi costurile până azi. După asta vine profitul tău țintă.", bisZiel: (g) => `Costurile tale până azi sunt acoperite. Acum contează obiectivul: ${g} % profit din încasările lunii.`, ueberZiel: () => "Costuri acoperite, profit țintă atins. Tot ce e peste îți rămâne ție." }, nullKurz: "Zero",
+    bisNullFehlen: "Lipsesc până la profit", ueberNull: "Peste pragul de profit luna aceasta", zielOhneKosten: "Trece costurile fixe și aplicația îți calculează obiectivul lunii.", zielErreicht: "Luna e acoperită. Tot ce e peste îți rămâne ție.", zielSatz: "Atâtea încasări îți mai trebuie luna asta ca să acoperi toate costurile.", umsatzImMonat: "Încasări pe lună", vonZiel: (z) => `din obiectivul de ${z}`, zielKurz: "Obiectiv", wareHeute: "Costul mărfii azi", muellHeute: "Gunoi azi",
+    zielStufe: { bisNull: () => "Lipsesc până la profit", bisZiel: (g) => `Mai lipsește până la obiectiv (+ ${g} % profit)`, ueberZiel: () => "Peste obiectiv pe lună" }, zielSatzStufe: { bisNull: () => "Atâtea încasări lipsesc ca să-ți acoperi costurile din luna aceasta. De acolo încolo ai profit.", bisZiel: (g) => `Costurile tale până azi sunt acoperite. Acum contează obiectivul: ${g} % profit din încasările lunii.`, ueberZiel: () => "Costuri acoperite, profit țintă atins. Tot ce e peste îți rămâne ție." }, nullKurz: "Profit de la",
     tempoGut: (d) => `După plan: în ritmul ăsta ajungi pe ${d}.`, tempoKnapp: (b) => `În ritmul ăsta nu ajunge. Ar trebui: ${b} pe zi.`,
     sprueche: ["Gunoiul nu e flămând. Nu trebuie să-l hrănim.", "Tai mai puțin, arunci mai puțin, înjuri mai puțin.", "O pregătire bună lasă gunoiul fără treabă.", "Unele resturi costă mai mult decât par.", "Merită să te uiți în gunoi. Chiar dacă priveliștea nu e cea mai frumoasă.", "Și ultima salată merită un plan.", "Întâi vezi cât trebuie. Apoi pregătești.", "Mai puțin la gunoi, mai mult rămâne în local.", "O farfurie plină e bună. O porție corectă e și mai bună.", "Cântarul nu e dușmanul tău. Doar că nu știe de scuze.", "O lingură în plus sună puțin. Cumpărăturile o simt.", "Porțiile egale aduc liniște după tejghea.", "Costul mărfii începe și la mâna de pe polonic.", "O porție bună nu trebuie să fie uriașă.", "Un preț e bun dacă după vânzare mai rămâne ceva.", "Marfa s-a scumpit? Atunci prețul merită o a doua privire.", "Meniul poate fi vechi. Prețurile mai bine nu.", "Instinctul condimentează bine. Prețurile mai bine le socotești.", "O echipă bună vede când cineva are nevoie de o pauză.", "O vorbă bună nu costă nimic. Dar rămâne.", "Unii vin pentru mâncare. Se întorc pentru voi.", "După program contează și cine a pus mâna.", "Ultima comandă a ieșit. Acum poți să stai jos.", "Nu fiecare zi merge ca pe roate. Nici aluatul nu iese mereu.", "Ai dus mult azi. Nu doar baxuri de băuturi.", "Localul e mic. Munca din spate nu.", "Azi a fost gălăgie. Dar localul încă stă în picioare.", "Uneori sfârșitul programului e cel mai bun lucru din meniu.", "Nimeni nu vede fiecare detaliu. Tu da. Și se vede.", "Mâine mergem mai departe. Acum, întâi jos pantofii."],
     umsatzWoche: "Încasări săptămână", zurVorwoche: (p) => `${p} % față de săptămâna trecută`, umsatzLeer: "Trece prima încasare a zilei", tonneWoche: "Gunoi săptămână", tonneLeer: "Încă nimic aruncat", wareneinsatz: "Costul mărfii", karteFehlt: "Lipsește meniul", genauerAbwiegen: "Devine mai exact dacă cântărești", ziel: (p) => `Obiectiv ${p} %`, einrichten: "configurează", branchenMeldung: (n) => `${nr(n, "rețetă actualizată", "rețete actualizate")} cu valori din branșă. Valorile tale rămân.`,
-    bisNull: (m) => `Mai lipsește până la zero (${m})`,
+    bisNull: (m) => `Lipsesc până la profit (${m})`,
     verdient: (m) => `Câștigat (${m})`,
-    nullErreicht: "Zero atins",
+    nullErreicht: "De aici profit",
     nullErreichtText: "De azi lucrezi pentru tine. Toate costurile lunii sunt acoperite.",
     seitArbeitest: (d) => `Din ${d} lucrezi pentru tine`,
-    nullAm: (d) => `Zero probabil pe ${d}`,
-    reichtNicht: "În ritmul ăsta luna asta nu ajungi la zero.",
+    nullAm: (d) => `Profit probabil din ${d}`,
+    reichtNicht: "În ritmul acesta nu ajungi la profit luna aceasta.",
     keinUmsatz: "Trece prima încasare a zilei și contorul pornește.",
     unvollstaendig: "Costuri incomplete – contorul calculează doar cu ce e trecut.",
     kalkulatorischSatz: "Toate sumele sunt calculate, nu e soldul contului.",
@@ -685,9 +685,9 @@ export default {
     tueren: { karte: "Meniu", kosten: "Costuri", laeden: "Localuri", belege: "Bonuri", listen: "Liste" },
     tagAbschliessen: "Închide ziua",
     tagAbgeschlossen: (z) => `Zi închisă la ${z}`,
-    bandKnapp: (b) => `Merge, dar la limită: mai trebuie ${b} încasări până la zero.`,
+    bandKnapp: (b) => `Merge, dar la limită: mai trebuie ${b} încasări până la profit.`,
     bandRot: "Dacă merge tot așa, luna rămâne pe minus. Uită-te la prețuri și la gunoi.",
-    bandGruen: "Peste zero. De acum câștigi.",
+    bandGruen: "Costuri acoperite. De aici profit.",
     entwurfKurz: "Test",
   },
 
@@ -703,17 +703,17 @@ export default {
     unter: (m, a, b) => `${m} · ziua deschisă ${a} din ${b}`,
     strecke: "Drumul tău prin lună",
     heute: "azi",
-    null: "zero",
+    null: "profit",
     jederTag: (u, d) => `Fiecare zi cu ${u} încasări te duce cu ${d} mai departe.`,
     legendeStrecke: "Roșu: costuri fixe deschise. Galben: la limită. Verde: câștigat.",
     wennSoWeiter: "Dacă merge tot așa",
-    nullAm: "Zero pe",
+    nullAm: "Profit din",
     nieDiesenMonat: "nu în luna asta",
     monatsende: "Sfârșitul lunii probabil",
     tagesschnitt: "Media pe zi până acum (după marfă)",
-    noetig: "Necesar pe zi până la zero",
+    noetig: "Necesar pe zi până la profit",
     tageskosten: "Costuri pe zi deschisă",
-    nochKeinSchnitt: "După prima încasare a zilei vezi aici când ajungi la zero.",
+    nochKeinSchnitt: "După primele încasări ale zilei vezi aici de când ai profit.",
     gestern: "Așa arăta ieri",
     naeher: (b) => `Azi cu ${b} mai aproape.`,
     weiterWeg: (b) => `Azi cu ${b} mai departe.`,
@@ -749,7 +749,7 @@ export default {
   },
 
   lieferTag: { davon: "din care livrări", provision: "Comision", zuViel: "Livrările depășesc totalul." },
-  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Verifică: salariul, orele sau persoanele sunt prea mari.", umsatzLeer: "Întâi trece încasarea.", heute: "Personal azi", zusammen: "în total", pers: "pers.", kompaktKosten: (s, b) => `${s} brut/oră · te costă ≈ ${b}`, satzErst: "brut · doar prima dată", satzAendern: "brut · valabil de azi", satzFehlt: "Lipsește salariul pe oră.", normalFrage: "Este o zi normală pentru echipa ta?", normalJa: "Bine. De acum, pragul zero include aceste salarii în fiecare zi. De aceea acum lipsește mai mult.", normalNein: "Bine. Azi contează, dar nu calculez mai departe cu ea.", abwFrage: "Au fost angajați bolnavi sau în concediu luna asta?", abwWer: "Câte zile? Tot îi plătești.", tage: "zile", modell: { stunde: "Pe oră", monat: "Fix pe lună" }, monatBrutto: "Brut pe lună", monatHinweis: "Intră în fiecare lună la costuri fixe. Nu mai e întrebat zilnic.", frage: "Au fost angajați azi?", wer: "Cine a fost? Setează orele.", std: "ore", satz: "Brut pe oră", summe: (b) => `Te costă azi: ${b}`, brutto: (b) => `${b} brut, plus partea angajatorului`, art: { angestellt: "Angajat", minijob: "Minijob" }, summeOffen: "Lipsesc salariul și tipul", weitere: "încă o persoană", person: (n) => `Angajat ${n}`, fertig: "Gata" },
+  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Verifică: salariul, orele sau persoanele sunt prea mari.", umsatzLeer: "Întâi trece încasarea.", heute: "Personal azi", zusammen: "în total", pers: "pers.", kompaktKosten: (s, b) => `${s} brut/oră · te costă ≈ ${b}`, satzErst: "brut · doar prima dată", satzAendern: "brut · valabil de azi", satzFehlt: "Lipsește salariul pe oră.", normalFrage: "Este o zi normală pentru echipa ta?", normalJa: "Bine. De acum calculez în fiecare zi cu aceste salarii. De aceea lipsesc mai multe încasări până la profit.", normalNein: "Bine. Azi contează, dar nu calculez mai departe cu ea.", abwFrage: "Au fost angajați bolnavi sau în concediu luna asta?", abwWer: "Câte zile? Tot îi plătești.", tage: "zile", modell: { stunde: "Pe oră", monat: "Fix pe lună" }, monatBrutto: "Brut pe lună", monatHinweis: "Intră în fiecare lună la costuri fixe. Nu mai e întrebat zilnic.", frage: "Au fost angajați azi?", wer: "Cine a fost? Setează orele.", std: "ore", satz: "Brut pe oră", summe: (b) => `Te costă azi: ${b}`, brutto: (b) => `${b} brut, plus partea angajatorului`, art: { angestellt: "Angajat", minijob: "Minijob" }, summeOffen: "Lipsesc salariul și tipul", weitere: "încă o persoană", person: (n) => `Angajat ${n}`, fertig: "Gata" },
   muell: { personalEintragen: "Notează masa personalului",
     zeki: { ausgegeben: "Ce ai oferit azi?", start: "Ce s-a aruncat azi?", weiter: "S-a mai aruncat ceva?", personal: "Ce a mâncat echipa ta?", bruch: "Ce s-a spart sau stricat?" },
     grund: { ausgegeben: "Oferit", roh: "Marfă", personal: "Personal", bruch: "Spart" }, nichtsGefunden: "N-am găsit nimic. Scrie altfel sau alege „Găleată cântărită”.",
@@ -853,8 +853,8 @@ export default {
     knopf: "Închide ziua",
     geschafft: "Zi încheiată",
     zaehlerHeute: "Contor azi",
-    naeher: (b, n) => n === null ? `Cu ${b} mai aproape de zero.` : `Cu ${b} mai aproape de zero. ${n}`,
-    weiterWeg: (b) => `Cu ${b} mai departe de zero. Mâine din nou.`,
+    naeher: (b, n) => n === null ? `Cu ${b} mai aproape de profit.` : `Cu ${b} mai aproape de profit. ${n}`,
+    weiterWeg: (b) => `Cu ${b} mai departe de profit. Mâine din nou.`,
     nochTage: (n) => n === 1 ? "Încă 1 zi deschisă până atunci, dacă rămâne așa." : `Încă ${nr(n, "zi deschisă", "zile deschise")} până atunci, dacă rămâne așa.`,
     umsatzNetto: "Încasări nete",
     bleibt: "din care rămâne după marfă",
@@ -1068,9 +1068,9 @@ export default {
   // Inventar (punctul 3)
   // Rundgang mit Zeki (Entwurf 26.10.2026)
   rundgang: {
-    kurz: { k1: `This is your number for today: sales still missing to break even.`, k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
-    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "This is your number: how much you still need today to break even.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
-    schritte: { ziel: "Ăsta e obiectivul tău: atâta vânzare îți lipsește până la zero.", kacheln: "Aici introduci: vânzări, deșeuri, răcire, curățenie.", jetzt: "Aici scrie ce e de făcut acum. Doar apasă.", leiste: "Jos treci de la o secțiune la alta.", menue: "În meniu e biroul tău: preparate, costuri, dosare.", zeki: "Iar eu sunt mereu aici sus. Apasă pe mine." },
+    kurz: { k1: "Cifra ta pentru luna aceasta: atâtea încasări lipsesc până la profit.", k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
+    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "Aceasta e cifra ta: atât lipsește luna aceasta până la profit.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
+    schritte: { ziel: "Cifra ta: atâtea încasări lipsesc luna aceasta până la profit.", kacheln: "Aici introduci: vânzări, deșeuri, răcire, curățenie.", jetzt: "Aici scrie ce e de făcut acum. Doar apasă.", leiste: "Jos treci de la o secțiune la alta.", menue: "În meniu e biroul tău: preparate, costuri, dosare.", zeki: "Iar eu sunt mereu aici sus. Apasă pe mine." },
     fertigFrage: "Șefu', totul clar?", ja: "Da, totul clar", nochmal: "Arată-mi din nou", frage: "Am o întrebare", fragenTitel: "Mulți întreabă asta:", fragePlatzhalter: "Sau scrie-ți întrebarea …", abschicken: "Trimite întrebarea", danke: "Mersi, șefu'. Rețin întrebarea.", schliessen: "Gata",
   },
   // Schloss: Code + Face ID (Entwurf 27.10.2026)
@@ -1158,7 +1158,7 @@ export default {
     pin: { titel: "Cod de birou", neu: "Alege un cod nou", nochmal: "Încă o dată", falsch: "Cod greșit", ungleich: "Nu se potrivește. Alege din nou.", gesetzt: "Codul de birou a fost salvat", entfernt: "Codul de birou a fost șters", setzen: "Setează codul de birou", aendern: "Schimbă codul de birou", entfernen: "Șterge codul", ohne: "Fără cod, oricine intră în birou.", mit: "Biroul este protejat cu un cod.", loeschen: "Șterge cifra", testphase: "Fază de test: fără cod. Toată lumea intră în birou și în modul personal. Pornește codul din nou înainte de pilotul mare.", testphaseAn: "Pornește faza de test fără cod", testphaseAus: "Pornește din nou codul" },
     hilfeText: {
       allgemein: "Bara de jos duce la tot ce îți trebuie în local. Calculele, configurarea și listele sunt în birou.",
-      start: "Ziua dintr-o privire. Numărul mare arată cât încasări mai lipsesc până la zero. Roșu înseamnă: ocupă-te acum. Un „≈” în față înseamnă estimare (marfă sau salariul tău) – explicația la birou, sub „Lună și contor”. Fără prețuri de achiziție aplicația calculează cu {richtsatz_wareneinsatz_pct} % marfă (fast-food: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, tabele BMF 2025).",
+      start: "Ziua dintr-o privire. Numărul mare arată câte încasări mai lipsesc luna aceasta până la profit. Roșu înseamnă: ocupă-te acum. Un „≈” în față înseamnă estimare (marfă sau salariul tău) – explicația la birou, sub „Lună și contor”. Fără prețuri de achiziție aplicația calculează cu {richtsatz_wareneinsatz_pct} % marfă (fast-food: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, tabele BMF 2025).",
       muell: "Atinge marfa care se aruncă. Poți anula imediat după. Listele și sumele sunt în birou.",
       kuehl: "Măsoară fiecare loc de răcire și introdu valoarea. Dacă e prea mare, notează ce faci și măsoară din nou mai târziu.",
       putzplan: "Bifează ce s-a curățat azi. Bifează și lista e la zi. Planul îl schimbi în birou.",
@@ -1169,10 +1169,10 @@ export default {
       buero: "Aici stau toate calculele, listele și setările. Dosarele le dai autorității, consultantului fiscal sau contabilului." } },
   menueReferenz: { hinweis: "Ingrediente din meniu. Verifică cantitățile, timpul de preparare și rețeta completă." }, // 26.10.2026
   heute: { introGruss: "Bună, șefule!", rezeptErinnerung: { frage: "Șefule, ți-ai trecut deja rețetele?", knopf: "Trece rețeta", stand: (n, g) => `${n} din ${g} feluri au rețeta ta.` }, bewegung: (b) => `de ieri ${b}`,
-    nullKurz: "Zero la", zielKurz: "Țintă",
-    zielLinie: "zero + profit țintă",
-    stufe: { bisNull: "Până la zero lipsesc", bisZiel: "Până la țintă", ueberZiel: "Peste țintă" },
-    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Needed to reach zero", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
+    nullKurz: "Profit de la", zielKurz: "Țintă",
+    zielLinie: "prag de profit și profit țintă",
+    stufe: { bisNull: "Lipsesc până la profit", bisZiel: "Până la țintă", ueberZiel: "Peste țintă" },
+    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Costuri acoperite la", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
     fehlt: { miete: "Trece chiria", personal: "Trece salariile" }, tempoGut: (d) => `În plan · ${d}`, tempoKnapp: (b) => `${b} / zi necesar`, ohneKosten: "Lipsesc costurile fixe",
     kachel: { umsatz: "Încasări azi", muell: "Deșeuri azi", kuehlung: "Răcire", putzen: "Curățenie" },
     ok: "OK", offenN: (n) => `${n} deschise`, jetztDran: "Acum",
@@ -1468,7 +1468,7 @@ export default {
     punkte: (n) => n === "1" ? "1 punct" : `${n} puncte`,
     trend: { hoch: (p) => `+${p} % față de perioada anterioară`, runter: (p) => `−${p} % față de perioada anterioară`, gleich: "ca în perioada anterioară", hochNeu: "nou, înainte nimic", keine: "fără perioadă anterioară" },
     satz: { belehrung: (l, n) => `${l}: ${n} ${n === 1 ? "instruire scadentă" : "instruiri scadente"}`, kuehlAbw: (l, n) => `${l}: ${n} ${n === 1 ? "abatere de răcire deschisă" : "abateri de răcire deschise"}`, kuehl: (l, n) => `${l}: ${n === 1 ? "lipsește 1 rond de răcire" : `lipsesc ${n} ronduri de răcire`}`, putz: (l, n) => `${l}: ${n === 1 ? "lipsește 1 zi de curățenie" : `lipsesc ${n} zile de curățenie`}`,
-      wareUeber: (l, p, b) => `${l}: costul mărfii cu ${p} puncte peste ${b}`, minus: (l, e) => `${l}: ${e} până la zero`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "zi" : "zile"} fără încasări înregistrate`, bestellen: (l, n) => `${l}: comandă ${n} ${n === 1 ? "marfă" : "mărfuri"} azi`,
+      wareUeber: (l, p, b) => `${l}: costul mărfii cu ${p} puncte peste ${b}`, minus: (l, e) => `${l}: ${e} până la profit`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "zi" : "zile"} fără încasări înregistrate`, bestellen: (l, n) => `${l}: comandă ${n} ${n === 1 ? "marfă" : "mărfuri"} azi`,
       inventurFehlt: (l) => `${l}: încă fără inventar`, umsatzKeiner: (l) => `${l}: fără încasări în perioadă`, gut: "Toate localurile: nimic deschis" },
     vergleich: "Comparație", vergleichAb: "Comparație de la două localuri", keineLaeden: "Niciun local cu date", bericht: "Raportul proprietarului", datei: "Proprietar", drucken: "Tipărește raportul", csv: "CSV", geteilt: "Raport partajat",
     dok: { zahlKopf: (k) => `${k} (number)`, zahlen: "Cifre pe local", hinweis: "≈ = estimat (prețuri orientative, valoare orientativă sau estimare). „lipsește” = fără date în perioadă. Doar localurile de pe acest telefon, cifre din înregistrările aplicației.",

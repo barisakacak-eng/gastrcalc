@@ -42,7 +42,7 @@ async def run(browser, port, out):
             })""")
             assert info["breite"]<=width,info
             assert info["vor"] and info["nach"],info
-            assert "Bis null fehlen" in info["label"],info
+            assert "Bis zum Gewinn fehlen" in info["label"],info  # 31.12.2026: „Ab hier Gewinn“ statt „null“
             assert not info["nach"].strip().startswith(("−","-")),info # Zahl ist Abstand bis null, kein angeblicher Verlust
             assert info["bilanz"]==5,info
             assert info["tagesvergleich"],info

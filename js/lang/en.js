@@ -1,6 +1,6 @@
 export default {
   // Euro-Zähler – Sanji, DE/TR/EN, 23.10.2026.
-  nutzen: {"start":"Starts with waste","titel":"Saved per week","laueft": (ab) => `Measuring since ${ab}`,"stufe":{"bisNull":"To break-even","bisZiel":"To target","ueberZiel":"Above target"},"ohneKosten":"Costs missing","art":{"muell":"Waste","preis":"Price","lager":"Stock","papier":"Paperwork","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Re-check","rundgangOffen":"Continue round","rundgang":"Temperatures","putzen":"Clean","sicherung":"Back up","abschluss":"Close day","selbst":"Enter batch","einkauf":"Enter purchase prices","rezepte":"Weigh recipes"}},
+  nutzen: {"start":"Starts with waste","titel":"Saved per week","laueft": (ab) => `Measuring since ${ab}`,"stufe":{"bisNull":"To profit","bisZiel":"To target","ueberZiel":"Above target"},"ohneKosten":"Costs missing","art":{"muell":"Waste","preis":"Price","lager":"Stock","papier":"Paperwork","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Re-check","rundgangOffen":"Continue round","rundgang":"Temperatures","putzen":"Clean","sicherung":"Back up","abschluss":"Close day","selbst":"Enter batch","einkauf":"Enter purchase prices","rezepte":"Weigh recipes"}},
   app: { name: "GastroCash", entwurf: "Test version" },
 
   allgemein: {
@@ -630,18 +630,18 @@ export default {
     nachweis: "List for inspections", nachweisTitel: "Cleaning record", nachweisHinweis: "The last 30 days. Authorities advise keeping the lists for at least 12 months.", nachweisLeer: "Nothing ticked yet.", drucken: "Print or save as PDF",
     geraete: { grill_spiess: "Döner grill", fritteuse: "Fryer", pizzaofen: "Pizza oven", saladette: "Saladette", kuehlschrank: "Fridge", tiefkuehler: "Freezer", abzug: "Extractor hood", schneidemaschine: "Slicer", eismaschine: "Ice machine", kaffeemaschine: "Coffee machine", wc_gaeste: "Guest toilet", lager: "Storage", muell: "Bin area" } },
   cockpit: {
-    bisNullFehlen: "Left to break even", ueberNull: "Above break-even this month", zielOhneKosten: "Enter your fixed costs and the app works out your monthly target.", zielErreicht: "The month is covered. Everything above it is yours.", zielSatz: "This much sales you still need this month to cover all costs.", umsatzImMonat: "Sales this month", vonZiel: (z) => `of ${z} target`, zielKurz: "Target", wareHeute: "Cost of goods today", muellHeute: "Waste today",
-    zielStufe: { bisNull: () => "Left to break even", bisZiel: (g) => `Left to your target (+ ${g} % profit)`, ueberZiel: () => "Above target this month" }, zielSatzStufe: { bisNull: () => "Revenue still missing to cover your costs up to today. Then comes your target profit.", bisZiel: (g) => `Your costs up to today are covered. Now your target counts: ${g} % profit on the month's revenue.`, ueberZiel: () => "Costs covered, target profit reached. Everything above is yours." }, nullKurz: "Break-even",
+    bisNullFehlen: "Left until profit", ueberNull: "Above the profit mark this month", zielOhneKosten: "Enter your fixed costs and the app works out your monthly target.", zielErreicht: "The month is covered. Everything above it is yours.", zielSatz: "This much sales you still need this month to cover all costs.", umsatzImMonat: "Sales this month", vonZiel: (z) => `of ${z} target`, zielKurz: "Target", wareHeute: "Cost of goods today", muellHeute: "Waste today",
+    zielStufe: { bisNull: () => "Left until profit", bisZiel: (g) => `Left to your target (+ ${g} % profit)`, ueberZiel: () => "Above target this month" }, zielSatzStufe: { bisNull: () => "Sales still missing until this month's costs are covered. From there you make a profit.", bisZiel: (g) => `Your costs up to today are covered. Now your target counts: ${g} % profit on the month's revenue.`, ueberZiel: () => "Costs covered, target profit reached. Everything above is yours." }, nullKurz: "Profit from",
     tempoGut: (d) => `On track: at your pace reached on ${d}.`, tempoKnapp: (b) => `At your pace it won't be enough. Needed: ${b} a day.`,
     sprueche: ["The bin isn't hungry. No need to feed it.", "Prep less, waste less, swear less.", "Good prep leaves the bin out of work.", "Some leftovers cost more than they look.", "Check the bin sometimes. Not much of a view, though.", "Even the last lettuce deserves a plan.", "Check what's needed before prepping the lot.", "Less in the bin leaves more in the till.", "A full plate is good. A steady portion is better.", "The scale isn't your enemy. No excuses, though.", "One extra spoon seems small. The shopping bill notices.", "Consistent portions make the shift smoother.", "Food costs start with the hand holding the scoop.", "A good portion doesn't have to be huge.", "A price works if something's left after the sale.", "Costs went up? Time to check the price.", "The menu can look old. The prices shouldn't be.", "Gut instinct is great for spice, less so for pricing.", "A good team knows when someone needs a breather.", "A kind word costs nothing and stays with people.", "Some come for the food and return for the people.", "At closing time, remember who pitched in.", "Last order is out. You can sit down now.", "Not every day goes round. Neither does every dough ball.", "You carried a lot today. Not just the drink crates.", "Small shop. Big work behind the counter.", "It was loud today. The shop's still standing.", "Sometimes the best thing on the menu is closing time.", "Not everyone sees the details. You do. It shows.", "Tomorrow comes soon enough. Shoes off for now."], // Sanji 15.10.2026, 30 Sprüche 
     umsatzWoche: "Sales this week", zurVorwoche: (p) => `${p} % vs last week`, umsatzLeer: "Enter your first daily sales", tonneWoche: "Bin this week", tonneLeer: "Nothing thrown away yet", wareneinsatz: "Cost of goods", karteFehlt: "Menu missing", genauerAbwiegen: "Weigh it and it gets more accurate", ziel: (p) => `Target ${p} %`, einrichten: "set up", branchenMeldung: (n) => `${n} recipes updated with industry values. Your own values stay.`, 
-    bisNull: (m) => `Still missing to zero in ${m}`,
+    bisNull: (m) => `Left until profit in ${m}`,
     verdient: (m) => `Earned in ${m}`,
-    nullErreicht: "Zero reached",
+    nullErreicht: "Profit from here",
     nullErreichtText: "From today you are working for yourself. All costs of the month are covered.",
     seitArbeitest: (d) => `Since ${d} you are working for yourself.`,
-    nullAm: (d) => `Zero expected on ${d}.`,
-    reichtNicht: "At this pace you will not reach zero this month.",
+    nullAm: (d) => `Profit expected from ${d}.`,
+    reichtNicht: "At this pace you will not reach profit this month.",
     keinUmsatz: "Enter your first daily takings, then the counter runs.",
     unvollstaendig: "Costs incomplete – the counter only uses what is entered.",
     kalkulatorischSatz: "All amounts are calculated, not a bank balance.",
@@ -678,9 +678,9 @@ export default {
     tueren: { karte: "Menu", kosten: "Costs", laeden: "Shops", belege: "Receipts", listen: "Lists" },
     tagAbschliessen: "Close the day",
     tagAbgeschlossen: (z) => `Day closed at ${z}`,
-    bandKnapp: (b) => `Running, but tight: ${b} more revenue to break even.`,
+    bandKnapp: (b) => `Running, but tight: ${b} more sales until profit.`,
     bandRot: "As it goes, the month stays in the red. Look at prices and the bin.",
-    bandGruen: "Above zero. From now on you earn.",
+    bandGruen: "Costs covered. Profit from here.",
     entwurfKurz: "Test",
   },
 
@@ -696,17 +696,17 @@ export default {
     unter: (m, a, b) => `${m} · opening day ${a} of ${b}`,
     strecke: "Your way through the month",
     heute: "today",
-    null: "zero",
+    null: "profit",
     jederTag: (u, d) => `Every day with ${u} takings gets you ${d} further.`,
     legendeStrecke: "Red: fixed costs open. Yellow: tight. Green: earned.",
     wennSoWeiter: "If it keeps going like this",
-    nullAm: "Zero on",
+    nullAm: "Profit from",
     nieDiesenMonat: "not this month",
     monatsende: "Month end expected",
     tagesschnitt: "Daily average so far (after goods)",
-    noetig: "Needed per day until zero",
+    noetig: "Needed per day until profit",
     tageskosten: "Costs per opening day",
-    nochKeinSchnitt: "After the first daily takings you will see here when you reach zero.",
+    nochKeinSchnitt: "After the first daily takings you will see here when you start making a profit.",
     gestern: "How it looked yesterday",
     naeher: (b) => `Today ${b} closer.`,
     weiterWeg: (b) => `Today ${b} further away.`,
@@ -742,7 +742,7 @@ export default {
   },
 
   lieferTag: { davon: "of which delivery apps", provision: "Commission", zuViel: "Delivery is more than the total." },
-  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Please check: wage, hours or people too high.", umsatzLeer: "Please enter the takings first.", heute: "Staff today", zusammen: "in total", pers: "ppl.", kompaktKosten: (s, b) => `${s} gross/hr · costs you ≈ ${b}`, satzErst: "gross · only the first time", satzAendern: "gross · applies from today", satzFehlt: "Hourly wage is still missing.", normalFrage: "Is this a normal day for your team?", normalJa: "Good. From now on, break-even counts these wages every day. That is why more is missing now.", normalNein: "Good. Today counts, but I won't plan with it.", abwFrage: "Was any staff sick or on leave this month?", abwWer: "How many days? You still pay them.", tage: "days", modell: { stunde: "Per hour", monat: "Fixed per month" }, monatBrutto: "Gross per month", monatHinweis: "Counts as a fixed cost every month. No longer asked daily.", frage: "Was staff here today?", wer: "Who was here? Set the hours.", std: "hrs", satz: "Gross per hour", summe: (b) => `Costs you today: ${b}`, brutto: (b) => `${b} gross, plus employer share`, art: { angestellt: "Employed", minijob: "Minijob" }, summeOffen: "Wage and type still missing", weitere: "another person", person: (n) => `Staff ${n}`, fertig: "Done" },
+  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Please check: wage, hours or people too high.", umsatzLeer: "Please enter the takings first.", heute: "Staff today", zusammen: "in total", pers: "ppl.", kompaktKosten: (s, b) => `${s} gross/hr · costs you ≈ ${b}`, satzErst: "gross · only the first time", satzAendern: "gross · applies from today", satzFehlt: "Hourly wage is still missing.", normalFrage: "Is this a normal day for your team?", normalJa: "Good. From now on I count these wages every day. That is why more sales are missing until profit.", normalNein: "Good. Today counts, but I won't plan with it.", abwFrage: "Was any staff sick or on leave this month?", abwWer: "How many days? You still pay them.", tage: "days", modell: { stunde: "Per hour", monat: "Fixed per month" }, monatBrutto: "Gross per month", monatHinweis: "Counts as a fixed cost every month. No longer asked daily.", frage: "Was staff here today?", wer: "Who was here? Set the hours.", std: "hrs", satz: "Gross per hour", summe: (b) => `Costs you today: ${b}`, brutto: (b) => `${b} gross, plus employer share`, art: { angestellt: "Employed", minijob: "Minijob" }, summeOffen: "Wage and type still missing", weitere: "another person", person: (n) => `Staff ${n}`, fertig: "Done" },
   muell: { personalEintragen: "Log staff meal",
     zeki: { ausgegeben: "What did you give away today?", start: "What got thrown out today?", weiter: "Anything else thrown out?", personal: "What did your team eat?", bruch: "What got broken?" },
     grund: { ausgegeben: "Given away", roh: "Goods", personal: "Staff", bruch: "Breakage" }, nichtsGefunden: "Nothing found. Try another spelling or use “Bucket weighed”.",
@@ -846,8 +846,8 @@ export default {
     knopf: "Close the day",
     geschafft: "Day done",
     zaehlerHeute: "Counter today",
-    naeher: (b, n) => n === null ? `${b} closer to zero.` : `${b} closer to zero. ${n}`,
-    weiterWeg: (b) => `${b} further from zero. Again tomorrow.`,
+    naeher: (b, n) => n === null ? `${b} closer to profit.` : `${b} closer to profit. ${n}`,
+    weiterWeg: (b) => `${b} further from profit. Again tomorrow.`,
     nochTage: (n) => n === 1 ? "1 more opening day until then, if it stays like this." : `${n} more opening days until then, if it stays like this.`,
     umsatzNetto: "Net takings",
     bleibt: "left after goods",
@@ -1061,9 +1061,9 @@ export default {
   // Quick setup 2 (15 Oct 2026)
   // Rundgang mit Zeki (Entwurf 26.10.2026)
   rundgang: {
-    kurz: { k1: `This is your number for today: sales still missing to break even.`, k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
-    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "This is your number: how much you still need today to break even.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026)
-    schritte: { ziel: "This is your goal: how much more you need to sell to break even.", kacheln: "Here you enter: sales, waste, fridges, cleaning.", jetzt: "This shows what's due now. Just tap it.", leiste: "Down here you switch between sections.", menue: "Your office is in the menu: dishes, costs, folders.", zeki: "And I'm always up here. Tap me." },
+    kurz: { k1: "Your number for this month: sales still missing until you make a profit.", k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
+    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "This is your number: how much is still missing this month until profit.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026)
+    schritte: { ziel: "Your number: sales still missing this month until you make a profit.", kacheln: "Here you enter: sales, waste, fridges, cleaning.", jetzt: "This shows what's due now. Just tap it.", leiste: "Down here you switch between sections.", menue: "Your office is in the menu: dishes, costs, folders.", zeki: "And I'm always up here. Tap me." },
     fertigFrage: "Boss, all clear?", ja: "Yes, got it", nochmal: "Show me again", frage: "I have a question", fragenTitel: "People often ask:", fragePlatzhalter: "Or type your question …", abschicken: "Send question", danke: "Thanks, boss. I'll remember your question.", schliessen: "Done",
   },
   // Schloss: Code + Face ID (Entwurf 27.10.2026)
@@ -1151,7 +1151,7 @@ export default {
     pin: { titel: "Office code", neu: "Choose a new code", nochmal: "Once more", falsch: "Wrong code", ungleich: "Doesn't match. Choose again.", gesetzt: "Office code saved", entfernt: "Office code removed", setzen: "Set office code", aendern: "Change office code", entfernen: "Remove code", ohne: "Without a code, anyone can open the office.", mit: "The office is protected by a code.", loeschen: "Delete digit", testphase: "Test phase: no code. Anyone can enter the office and staff mode. Switch back on before the big pilot.", testphaseAn: "Turn on test phase without code", testphaseAus: "Turn the code back on" },
     hilfeText: {
       allgemein: "The bar at the bottom leads to everything you need in the shop. Costs, setup and lists live in the office.",
-      start: "Your day at a glance. The big number shows how much revenue is still missing to break even. Red means: act now. An “≈” in front means the number is an estimate (benchmark for goods or your own wage) – explained in the office under “Month & counter”. Without purchase prices the app uses {richtsatz_wareneinsatz_pct} % cost of goods (snack bars: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, BMF benchmark tables 2025).",
+      start: "Your day at a glance. The big number shows how much revenue is still missing this month until you make a profit. Red means: act now. An “≈” in front means the number is an estimate (benchmark for goods or your own wage) – explained in the office under “Month & counter”. Without purchase prices the app uses {richtsatz_wareneinsatz_pct} % cost of goods (snack bars: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, BMF benchmark tables 2025).",
       muell: "Tap the item that gets thrown away. You can undo right after. Lists and amounts are in the office.",
       kuehl: "Measure each fridge and enter the value. If it is too high, note what you do and measure again later.",
       putzplan: "Tick off what was cleaned today. Tick it off and the list is up to date. Change the plan in the office.",
@@ -1163,10 +1163,10 @@ export default {
   // Developer B (three levels, 15.10.2026): shop "Today" and "Open in the office"
   menueReferenz: { hinweis: "Ingredients from the menu. Check quantities, preparation time and the complete recipe." }, // 26.10.2026
   heute: { introGruss: "Hello, boss!", rezeptErinnerung: { frage: "Boss, have you entered your recipes yet?", knopf: "Enter recipe", stand: (n, g) => `${n} of ${g} ${g === 1 ? "dish" : "dishes"} ${n === 1 ? "has" : "have"} your recipe.` }, bewegung: (b) => `since yesterday ${b}`,
-    nullKurz: "Break-even", zielKurz: "Goal",
-    zielLinie: "zero + target profit",
-    stufe: { bisNull: "Left to break-even", bisZiel: "Left to target", ueberZiel: "Above target" },
-    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Needed to reach zero", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
+    nullKurz: "Profit from", zielKurz: "Goal",
+    zielLinie: "profit mark and target profit",
+    stufe: { bisNull: "Left until profit", bisZiel: "Left to target", ueberZiel: "Above target" },
+    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Costs covered from", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
     fehlt: { miete: "Enter rent", personal: "Enter wages" }, tempoGut: (d) => `On track · ${d}`, tempoKnapp: (b) => `${b} / day needed`, ohneKosten: "Fixed costs missing",
     kachel: { umsatz: "Sales today", muell: "Waste today", kuehlung: "Fridges", putzen: "Cleaning" },
     ok: "OK", offenN: (n) => `${n} open`, jetztDran: "Up next",
@@ -1448,7 +1448,7 @@ export default {
     punkte: (n) => n === "1" ? "1 point" : `${n} points`,
     trend: { hoch: (p) => `+${p} % vs. previous period`, runter: (p) => `−${p} % vs. previous period`, gleich: "same as previous period", hochNeu: "new, nothing before", keine: "no previous period" },
     satz: { belehrung: (l, n) => `${l}: ${n} ${n === 1 ? "briefing" : "briefings"} due`, kuehlAbw: (l, n) => `${l}: ${n} cooling ${n === 1 ? "deviation" : "deviations"} open`, kuehl: (l, n) => `${l}: ${n} cooling ${n === 1 ? "round" : "rounds"} missing`, putz: (l, n) => `${l}: ${n} cleaning ${n === 1 ? "day" : "days"} missing`,
-      wareUeber: (l, p, b) => `${l}: food cost ${p} points above ${b}`, minus: (l, e) => `${l}: ${e} to zero`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "day" : "days"} without sales entry`, bestellen: (l, n) => `${l}: order ${n} ${n === 1 ? "item" : "items"} today`,
+      wareUeber: (l, p, b) => `${l}: food cost ${p} points above ${b}`, minus: (l, e) => `${l}: ${e} until profit`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "day" : "days"} without sales entry`, bestellen: (l, n) => `${l}: order ${n} ${n === 1 ? "item" : "items"} today`,
       inventurFehlt: (l) => `${l}: no stock count yet`, umsatzKeiner: (l) => `${l}: no sales in this period`, gut: "All shops: nothing open" },
     vergleich: "Comparison", vergleichAb: "Comparison needs two shops", keineLaeden: "No shop with data", bericht: "Owner report", datei: "Owner", drucken: "Print report", csv: "CSV", geteilt: "Report shared",
     dok: { zahlKopf: (k) => `${k} (number)`, zahlen: "Figures per shop", hinweis: "≈ = estimated (guide prices, guide value or estimate). “missing” = no data in the period. Only shops on this phone, figures from the app's entries.",

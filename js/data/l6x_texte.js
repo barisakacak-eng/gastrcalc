@@ -4,22 +4,22 @@ const T = {
   de: {
     schichtGleich: "Beginn und Ende sind gleich. Bitte prüfen.",
     verlaufMonat: (monat) => `Stand im ${monat}`,
-    bisNullFehlt: (betrag) => `Bis null fehlen ${betrag}`,
+    bisNullFehlt: (betrag) => `Bis zum Gewinn fehlen ${betrag}`,
   },
   tr: {
     schichtGleich: "Başlangıç ve bitiş aynı. Lütfen kontrol edin.",
     verlaufMonat: (monat) => `${monat} ayı durumu`,
-    bisNullFehlt: (betrag) => `Sıfıra ${betrag} eksik`,
+    bisNullFehlt: (betrag) => `Kâra ${betrag} eksik`,
   },
   ar: {
     schichtGleich: "البداية والنهاية متطابقتان. يرجى المراجعة.",
     verlaufMonat: (monat) => `الوضع في ${monat}`,
-    bisNullFehlt: (betrag) => `ينقص ${betrag} للوصول إلى الصفر`,
+    bisNullFehlt: (betrag) => `ينقص ${betrag} حتى الربح`,
   },
   en: {
     schichtGleich: "Start and end are the same. Please check.",
     verlaufMonat: (monat) => `Position in ${monat}`,
-    bisNullFehlt: (betrag) => `${betrag} short of zero`,
+    bisNullFehlt: (betrag) => `${betrag} left until profit`,
   },
 };
 export function l6x(sprache, key, ...args) { const x = (T[sprache] || T.en)[key] ?? T.en[key]; return x == null ? null : typeof x === "function" ? x(...args) : x; }

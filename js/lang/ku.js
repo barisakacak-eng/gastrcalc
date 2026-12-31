@@ -1,7 +1,7 @@
 // Kurmancî – aus de.js übersetzt (15.10.2026). Ladensprache, kurz. / Zimanê dikanê, hevokên kurt.
 export default {
   // Euro-Zähler (übersetzt 27.10.2026)
-  nutzen: {"start":"Ji yekem tomara zibil","titel":"Hefteyê teserûf","laueft": (ab) => `Pîvan ji ${ab} ve didome`,"stufe":{"bisNull":"Heta sifirê","bisZiel":"Ber bi armancê","ueberZiel":"Ser armancê"},"ohneKosten":"Lêçûn kêm in","art":{"muell":"Çop","preis":"Biha","lager":"Embar","papier":"Kaxez","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Dîsa bipîve","rundgangOffen":"Gera kontrolê bidomîne","rundgang":"Gera sarkirinê","putzen":"Paqij bike","sicherung":"Paşkopî bigire","abschluss":"Rojê bigire","selbst":"Reçeteya xwe binivîse","einkauf":"Bihayên kirînê binivîse","rezepte":"Reçeteyan bikişîne"}},
+  nutzen: {"start":"Ji yekem tomara zibil","titel":"Hefteyê teserûf","laueft": (ab) => `Pîvan ji ${ab} ve didome`,"stufe":{"bisNull":"Heta qezencê","bisZiel":"Ber bi armancê","ueberZiel":"Ser armancê"},"ohneKosten":"Lêçûn kêm in","art":{"muell":"Çop","preis":"Biha","lager":"Embar","papier":"Kaxez","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Dîsa bipîve","rundgangOffen":"Gera kontrolê bidomîne","rundgang":"Gera sarkirinê","putzen":"Paqij bike","sicherung":"Paşkopî bigire","abschluss":"Rojê bigire","selbst":"Reçeteya xwe binivîse","einkauf":"Bihayên kirînê binivîse","rezepte":"Reçeteyan bikişîne"}},
   app: { name: "GastroCash", entwurf: "Guhertoya ceribandinê" },
 
   allgemein: {
@@ -630,18 +630,18 @@ export default {
     nachweis: "Lîste ji bo kontrolê", nachweisTitel: "Delîla paqijiyê", nachweisHinweis: "30 rojên dawî. Dezgeh pêşniyar dikin ku lîste herî kêm 12 mehan bên parastin.", nachweisLeer: "Hîn tiştek nehatiye nîşankirin.", drucken: "Çap bike an wek PDF tomar bike",
     geraete: { grill_spiess: "Grîla dönerê", fritteuse: "Qelînk", pizzaofen: "Firna pizzayê", saladette: "Sarinca salatayê (Saladette)", kuehlschrank: "Sarinc", tiefkuehler: "Cemidok", abzug: "Kişkera dûmanê", schneidemaschine: "Makîneya birînê", eismaschine: "Makîneya dondirmeyê", kaffeemaschine: "Makîneya qehweyê", wc_gaeste: "Tuwaleta mêvanan", lager: "Embar", muell: "Cihê zibil" } },
   cockpit: {
-    bisNullFehlen: "Heta sifirê maye", ueberNull: "Ser sifirê di mehê de", zielOhneKosten: "Lêçûnên xwe yên sabît binivîse, paşê app armanca te ya mehane hesab dike.", zielErreicht: "Meh hate girtin. Her tiştê ser vê ji te re dimîne.", zielSatz: "Ev qas firotin vê mehê hîn pêwîst e da ku hemû lêçûn werin girtin.", umsatzImMonat: "Firotin di mehê de", vonZiel: (z) => `ji armanca ${z}`, zielKurz: "Armanc", wareHeute: "Lêçûna malê îro", muellHeute: "Zibil îro",
-    zielStufe: { bisNull: () => "Heta sifirê maye", bisZiel: (g) => `Heta armancê maye (+ ${g} % qezenc)`, ueberZiel: () => "Ser armancê di mehê de" }, zielSatzStufe: { bisNull: () => "Ev qas firotin kêm e da ku lêçûnên te heta îro werin girtin. Paşê qezenca armancê tê.", bisZiel: (g) => `Lêçûnên te heta îro hatin girtin. Niha armanca te girîng e: ${g} % qezenc ji firotina mehê.`, ueberZiel: () => "Lêçûn hatin girtin, qezenca armancê gihîşt. Her tiştê ser vê ji te re dimîne." }, nullKurz: "Sifir",
+    bisNullFehlen: "Heta qezencê kêm e", ueberNull: "Vê mehê ser xeta qezencê", zielOhneKosten: "Lêçûnên xwe yên sabît binivîse, paşê app armanca te ya mehane hesab dike.", zielErreicht: "Meh hate girtin. Her tiştê ser vê ji te re dimîne.", zielSatz: "Ev qas firotin vê mehê hîn pêwîst e da ku hemû lêçûn werin girtin.", umsatzImMonat: "Firotin di mehê de", vonZiel: (z) => `ji armanca ${z}`, zielKurz: "Armanc", wareHeute: "Lêçûna malê îro", muellHeute: "Zibil îro",
+    zielStufe: { bisNull: () => "Heta qezencê kêm e", bisZiel: (g) => `Heta armancê maye (+ ${g} % qezenc)`, ueberZiel: () => "Ser armancê di mehê de" }, zielSatzStufe: { bisNull: () => "Ev qas firotin kêm e da ku lêçûnên te yên vê mehê werin girtin. Ji wir pê ve tu qezenc dikî.", bisZiel: (g) => `Lêçûnên te heta îro hatin girtin. Niha armanca te girîng e: ${g} % qezenc ji firotina mehê.`, ueberZiel: () => "Lêçûn hatin girtin, qezenca armancê gihîşt. Her tiştê ser vê ji te re dimîne." }, nullKurz: "Qezenc ji",
     tempoGut: (d) => `Li gorî planê: bi vê lezê tu di ${d} de digihîjî.`, tempoKnapp: (b) => `Bi vê lezê têr nake. Pêwîst: ${b} di rojê de.`,
     sprueche: ["Satil ne birçî ye. Ne hewce ye em wî têr bikin.", "Kêmtir bibire, kêmtir bavêje, kêmtir xeber bide.", "Amadekariya baş satil bêkar dike.", "Hin bermahî ji ya ku xuya dikin bihatir in.", "Nêrînek li zibil hêjayî ye. Dîmen ne xweş e, lê bi kêr tê.", "Serê salatayê ya dawî jî planekê heq dike.", "Pêşî binêre çiqas lazim e. Paşê amade bike.", "Kêmtir di satil de, zêdetir di dikanê de dimîne.", "Teyfikek tije baş e. Porsiyoneke zelal baştir e.", "Terazû ne dijmin e. Tenê bahaneyan nas nake.", "Kevçiyek zêde biçûk xuya dike. Kirîn wê hîs dike.", "Porsiyonên wekhev li pişt tezgehê aramiyê tînin.", "Lêçûna malê ji destê li ser kevçîyê mezin jî dest pê dike.", "Porsiyoneke baş ne hewce ye pir mezin be.", "Biha rast e, heke piştî firotinê tiştek bimîne.", "Kirîn biha bû? Wê demê biha nêrîneke duyem dixwaze.", "Menû dikare kevn be. Biha çêtir e ne.", "Hîsa dil tam dide. Lê biha çêtir e were hesabkirin.", "Tîmeke baş dibîne kengî yek hinekî bêhnvedanê dixwaze.", "Gotineke xweş bi pere nîne. Lê di bîrê de dimîne.", "Hin ji bo xwarinê tên. Ji bo we vedigerin.", "Piştî kar, kî alîkarî kir jî tê hesabkirin.", "Sîparîşa dawî derket. Niha tu dikarî rûnî.", "Her roj baş naçe. Hevîr jî ne her car.", "Te îro gelek tişt hilgirt. Ne tenê qutiyên vexwarinê.", "Dikan biçûk e. Karê li pişt wê ne biçûk e.", "Îro deng zêde bû. Lê dikan hîn li ser piyan e.", "Carinan dawiya kar tiştê herî xweş ê menûyê ye.", "Kes her hûrgiliyê nabîne. Tu dibînî. Ev xuya dike.", "Sibê em didomînin. Niha pêşî solên xwe derxe."],
     umsatzWoche: "Firotina hefteyê", zurVorwoche: (p) => `${p} % li gorî hefteya borî`, umsatzLeer: "Firotina rojê ya yekem tomar bike", tonneWoche: "Çopa hefteyê", tonneLeer: "Hîn tiştek nehatiye avêtin", wareneinsatz: "Lêçûna malê", karteFehlt: "Menû tune", genauerAbwiegen: "Heke tu bikişînî rasttir dibe", ziel: (p) => `Armanc ${p} %`, einrichten: "saz bike", branchenMeldung: (n) => `${n} reçete bi nirxên sektorê hatin nûkirin. Nirxên te yên xwe dimînin.`,
-    bisNull: (m) => `Heta sifirê di ${m} de maye`,
+    bisNull: (m) => `Heta qezencê kêm e (${m})`,
     verdient: (m) => `Qezenc di ${m} de`,
-    nullErreicht: "Gihîşt sifirê",
+    nullErreicht: "Ji vir pê ve qezenc",
     nullErreichtText: "Ji îro ve tu ji bo xwe dixebitî. Hemû lêçûnên mehê hatin girtin.",
     seitArbeitest: (d) => `Ji ${d} ve tu ji bo xwe dixebitî`,
-    nullAm: (d) => `Sifir belkî di ${d} de`,
-    reichtNicht: "Bi vê lezê tu vê mehê nagihîjî sifirê.",
+    nullAm: (d) => `Qezenc belkî ji ${d} ve`,
+    reichtNicht: "Bi vê lezê vê mehê tu nagihîjî qezencê.",
     keinUmsatz: "Firotina xwe ya rojê ya yekem binivîse, paşê hejmarker dest pê dike.",
     unvollstaendig: "Lêçûn netemam in – hejmarker tenê bi ya ku hatiye nivîsandin hesab dike.",
     kalkulatorischSatz: "Hemû mîqdar hesabkirî ne, ne bermahiya hesabê bankê.",
@@ -678,9 +678,9 @@ export default {
     tueren: { karte: "Menû", kosten: "Lêçûn", laeden: "Dikan", belege: "Fîş", listen: "Lîste" },
     tagAbschliessen: "Rojê bigire",
     tagAbgeschlossen: (z) => `Roj saet ${z} hate girtin`,
-    bandKnapp: (b) => `Diçe, lê teng e: hîn ${b} firotin heta sifirê.`,
+    bandKnapp: (b) => `Diçe, lê teng e: hîn ${b} firotin heta qezencê.`,
     bandRot: "Bi vî awayî meh di zirarê de dimîne. Li biha û zibil binêre.",
-    bandGruen: "Ser sifirê. Ji niha ve tu qezenc dikî.",
+    bandGruen: "Lêçûn hatin girtin. Ji vir pê ve qezenc.",
     entwurfKurz: "Test",
   },
 
@@ -696,17 +696,17 @@ export default {
     unter: (m, a, b) => `${m} · roja kar ${a} ji ${b}`,
     strecke: "Rêya te di mehê de",
     heute: "îro",
-    null: "sifir",
+    null: "qezenc",
     jederTag: (u, d) => `Her roj bi ${u} firotinê te ${d} pêş de dibe.`,
     legendeStrecke: "Sor: lêçûnên sabît vekirî. Zer: teng. Kesk: qezenc.",
     wennSoWeiter: "Heke wisa bidome",
-    nullAm: "Sifir di",
+    nullAm: "Qezenc ji",
     nieDiesenMonat: "ne di vê mehê de",
     monatsende: "Dawiya mehê belkî",
     tagesschnitt: "Navîna rojê heta niha (piştî malê)",
-    noetig: "Pêwîst her roj heta sifirê",
+    noetig: "Pêwîst her roj heta qezencê",
     tageskosten: "Lêçûn ji bo her roja kar",
-    nochKeinSchnitt: "Piştî firotina rojê ya yekem, li vir xuya dike tu kengî digihîjî sifirê.",
+    nochKeinSchnitt: "Piştî firotina roja yekem li vir tê nivîsîn ku tu kengê dest bi qezencê dikî.",
     gestern: "Duh wisa bû",
     naeher: (b) => `Îro ${b} nêzîktir.`,
     weiterWeg: (b) => `Îro ${b} dûrtir.`,
@@ -742,7 +742,7 @@ export default {
   },
 
   lieferTag: { davon: "ji vê, gihandin", provision: "Komîsyon", zuViel: "Gihandin ji tevahiyê zêdetir e." },
-  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Kontrol bike: mûçe, saet an kes pir zêde ne.", umsatzLeer: "Pêşî firotinê binivîse.", heute: "Karmend îro", zusammen: "bi hev re", pers: "kes", kompaktKosten: (s, b) => `${s} brut/saet · ji te re ≈ ${b}`, satzErst: "brut · tenê cara yekem", satzAendern: "brut · ji îro ve", satzFehlt: "Mûçeya saetê hê tune.", normalFrage: "Ev ji bo tîma te rojeke asayî ye?", normalJa: "Baş e. Ji niha ve sifir her roj bi van mûçeyan tê hesabkirin. Ji ber vê niha bêtir kêm e.", normalNein: "Baş e. Îro tê hesabkirin, lê ez pê re ber bi pêş ve hesab nakim.", abwFrage: "Vê mehê karmend nexweş an di betlaneyê de bûn?", abwWer: "Çend roj? Tu dîsa jî pereyê wan didî.", tage: "roj", modell: { stunde: "Bi saetê", monat: "Mehane sabît" }, monatBrutto: "Brutto mehane", monatHinweis: "Her meh wek mesrefa sabît tê hesibandin. Êdî her roj nayê pirsîn.", frage: "Îro karmend li vir bûn?", wer: "Kî li vir bû? Saetan saz bike.", std: "saet", satz: "Brutto bi saetê", summe: (b) => `Îro ji te re mesref: ${b}`, brutto: (b) => `${b} brutto, û para kardêr jî`, art: { angestellt: "Bi peyman", minijob: "Minijob" }, summeOffen: "Meaş û cure hîn kêm in", weitere: "kesekî din", person: (n) => `Karmend ${n}`, fertig: "Qediya" },
+  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Kontrol bike: mûçe, saet an kes pir zêde ne.", umsatzLeer: "Pêşî firotinê binivîse.", heute: "Karmend îro", zusammen: "bi hev re", pers: "kes", kompaktKosten: (s, b) => `${s} brut/saet · ji te re ≈ ${b}`, satzErst: "brut · tenê cara yekem", satzAendern: "brut · ji îro ve", satzFehlt: "Mûçeya saetê hê tune.", normalFrage: "Ev ji bo tîma te rojeke asayî ye?", normalJa: "Baş e. Ji niha ve ez her roj bi van mûçeyan hesab dikim. Ji ber vê yekê heta qezencê bêtir firotin kêm e.", normalNein: "Baş e. Îro tê hesabkirin, lê ez pê re ber bi pêş ve hesab nakim.", abwFrage: "Vê mehê karmend nexweş an di betlaneyê de bûn?", abwWer: "Çend roj? Tu dîsa jî pereyê wan didî.", tage: "roj", modell: { stunde: "Bi saetê", monat: "Mehane sabît" }, monatBrutto: "Brutto mehane", monatHinweis: "Her meh wek mesrefa sabît tê hesibandin. Êdî her roj nayê pirsîn.", frage: "Îro karmend li vir bûn?", wer: "Kî li vir bû? Saetan saz bike.", std: "saet", satz: "Brutto bi saetê", summe: (b) => `Îro ji te re mesref: ${b}`, brutto: (b) => `${b} brutto, û para kardêr jî`, art: { angestellt: "Bi peyman", minijob: "Minijob" }, summeOffen: "Meaş û cure hîn kêm in", weitere: "kesekî din", person: (n) => `Karmend ${n}`, fertig: "Qediya" },
   muell: { personalEintragen: "Xwarina karmendan binivîse",
     zeki: { ausgegeben: "Te îro çi belaş da?", start: "Îro çi hate avêtin?", weiter: "Tiştekî din jî hate avêtin?", personal: "Tîma te çi xwar?", bruch: "Çi şikest an xera bû?" },
     grund: { ausgegeben: "Mêvandarî", roh: "Mal", personal: "Karmend", bruch: "Şikestî" }, nichtsGefunden: "Tiştek nehat dîtin. Bi awayekî din binivîse an “Satil hate kêşan” hilbijêre.",
@@ -846,8 +846,8 @@ export default {
     knopf: "Rojê bigire",
     geschafft: "Roj qediya",
     zaehlerHeute: "Hejmarker îro",
-    naeher: (b, n) => n === null ? `${b} nêzîktirî sifirê.` : `${b} nêzîktirî sifirê. ${n}`,
-    weiterWeg: (b) => `${b} dûrtir ji sifirê. Sibê dîsa.`,
+    naeher: (b, n) => n === null ? `${b} nêzîktirî qezencê.` : `${b} nêzîktirî qezencê. ${n}`,
+    weiterWeg: (b) => `${b} dûrtirî qezencê. Sibê dîsa.`,
     nochTage: (n) => n === 1 ? "Heke wisa bimîne, heta wê derê 1 roja kar maye." : `Heke wisa bimîne, heta wê derê ${n} rojên kar mane.`,
     umsatzNetto: "Firotina bê bac",
     bleibt: "ji vê piştî malê dimîne",
@@ -1061,9 +1061,9 @@ export default {
   // Inventur (Punkt 3, Baris 15.10.: A1 + A2, Ergebnis A–E mit Erklärung)
   // Rundgang mit Zeki (Entwurf 26.10.2026)
   rundgang: {
-    kurz: { k1: `This is your number for today: sales still missing to break even.`, k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
-    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "This is your number: how much you still need today to break even.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
-    schritte: { ziel: "Armanca te ev e: heta sifirê ewqas firotin kêm e.", kacheln: "Li vir tu dinivîsî: firotin, çop, sarkirin, paqijî.", jetzt: "Li vir çi niha dor e, nivîsandî ye. Tenê lê bitikîne.", leiste: "Li jêr tu di navbera beşan de diguherî.", menue: "Ofîsa te di menuyê de ye: xwarin, lêçûn, peldank.", zeki: "Û ez her tim li vir li jor im. Li min bitikîne." },
+    kurz: { k1: "Hejmara te ya vê mehê: ev qas firotin heta qezencê kêm e.", k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
+    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "Ev hejmara te ye: vê mehê ev qas heta qezencê kêm e.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
+    schritte: { ziel: "Hejmara te: vê mehê ev qas firotin heta qezencê kêm e.", kacheln: "Li vir tu dinivîsî: firotin, çop, sarkirin, paqijî.", jetzt: "Li vir çi niha dor e, nivîsandî ye. Tenê lê bitikîne.", leiste: "Li jêr tu di navbera beşan de diguherî.", menue: "Ofîsa te di menuyê de ye: xwarin, lêçûn, peldank.", zeki: "Û ez her tim li vir li jor im. Li min bitikîne." },
     fertigFrage: "Hosta, te her tişt fêm kir?", ja: "Erê, zelal e", nochmal: "Dîsa nîşan bide", frage: "Pirsek min heye", fragenTitel: "Gelek kes vê dipirsin:", fragePlatzhalter: "An jî pirsa xwe binivîse …", abschicken: "Pirsê bişîne", danke: "Spas, hosta. Ez pirsê di bîra xwe de digirim.", schliessen: "Temam",
   },
   // Schloss: Code + Face ID (Entwurf 27.10.2026)
@@ -1151,7 +1151,7 @@ export default {
     pin: { titel: "Koda ofîsê", neu: "Kodeke nû hilbijêre", nochmal: "Carek din", falsch: "Koda şaş", ungleich: "Ne wekhev e. Ji nû ve hilbijêre.", gesetzt: "Koda ofîsê hat tomarkirin", entfernt: "Koda ofîsê hat rakirin", setzen: "Koda ofîsê diyar bike", aendern: "Koda ofîsê biguherîne", entfernen: "Kodê rake", ohne: "Bê kod her kes dikare bikeve ofîsê.", mit: "Ofîs bi kodekê tê parastin.", loeschen: "Hejmarê jê bibe", testphase: "Qonaxa ceribandinê: bê kod. Her kes dikare bikeve ofîsê û moda karmendan. Berî pîlota mezin kodê dîsa vêxe.", testphaseAn: "Qonaxa ceribandinê bê kod vêxe", testphaseAus: "Kodê dîsa vêxe" },
     hilfeText: {
       allgemein: "Darika jêrîn te dibe her tiştê ku di dikanê de pêwîst e. Hesab, sazkirin û lîste di ofîsê de ne.",
-      start: "Roj bi nêrînekê. Hejmara mezin nîşan dide ka heta sifirê çiqas firotin hîn kêm e. Sor tê wateya: niha lê binêre. Heke „≈“ li pêş be, hejmar texmîn e (mal an mûçeya te) – ravekirin di ofîsê de di bin „Meh û jimêr“ de. Bê bihayên kirînê sepan bi {richtsatz_wareneinsatz_pct} % malê dihesibîne (xwarinxaneyên biçûk: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, tabloyên BMF 2025).",
+      start: "Roj bi nêrînekê. Hejmara mezin nîşan dide ka vê mehê heta qezencê çiqas firotin hîn kêm e. Sor tê wateya: niha lê binêre. Heke „≈“ li pêş be, hejmar texmîn e (mal an mûçeya te) – ravekirin di ofîsê de di bin „Meh û jimêr“ de. Bê bihayên kirînê sepan bi {richtsatz_wareneinsatz_pct} % malê dihesibîne (xwarinxaneyên biçûk: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, tabloyên BMF 2025).",
       muell: "Li ser kelûpelê ku tê avêtin bitikîne. Piştî wê tavilê dikarî paşve bigerînî. Lîste û mîqdar di ofîsê de ne.",
       kuehl: "Her cihê sarkirinê bipîve û nirxê binivîse. Heke pir bilind be, binivîse tu çi dikî û paşê dîsa bipîve.",
       putzplan: "Tiştên ku îro hatin paqijkirin nîşan bike. Nîşan bike, lîste nû ye. Planê li ofîsê diguherînî.",
@@ -1162,10 +1162,10 @@ export default {
       buero: "Hemû hesab, lîste û mîheng li vir in. Dosyeyan didî kontrolê, şêwirmendê bacê an jî hesabdar." } },
   menueReferenz: { hinweis: "Malzemeyên ji menûyê. Mîqdar, dema amadekirinê û reçeteya tevahî kontrol bike." }, // 26.10.2026
   heute: { introGruss: "Silav, şef!", rezeptErinnerung: { frage: "Şef, te reçeteyên xwe nivîsandin?", knopf: "Reçeteyê binivîse", stand: (n, g) => `${n} ji ${g} xwarinan reçeteya te heye.` }, bewegung: (b) => `ji duh ve ${b}`,
-    nullKurz: "Sifir li", zielKurz: "Armanc",
-    zielLinie: "sifir + qezenca armanc",
-    stufe: { bisNull: "Heta sifirê kêm e", bisZiel: "Heta armancê", ueberZiel: "Ser armancê" },
-    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Needed to reach zero", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
+    nullKurz: "Qezenc ji", zielKurz: "Armanc",
+    zielLinie: "xeta qezencê û qezenca armanc",
+    stufe: { bisNull: "Heta qezencê kêm e", bisZiel: "Heta armancê", ueberZiel: "Ser armancê" },
+    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Lêçûn tên girtin bi", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
     fehlt: { miete: "Kirêyê binivîse", personal: "Meaşan binivîse" }, tempoGut: (d) => `Li gorî planê · ${d}`, tempoKnapp: (b) => `${b} / roj pêwîst e`, ohneKosten: "Lêçûnên sabît kêm in",
     kachel: { umsatz: "Firotina îro", muell: "Çopa îro", kuehlung: "Sarkirin", putzen: "Paqijî" },
     ok: "OK", offenN: (n) => `${n} vekirî`, jetztDran: "Niha",
@@ -1461,7 +1461,7 @@ export default {
     punkte: (n) => `${n} xal`,
     trend: { hoch: (p) => `+${p} % li gorî dema berê`, runter: (p) => `−${p} % li gorî dema berê`, gleich: "wek dema berê", hochNeu: "nû, berê tiştek tunebû", keine: "dema berê tune" },
     satz: { belehrung: (l, n) => `${l}: ${n} perwerdeya paqijiyê dema wê hatiye`, kuehlAbw: (l, n) => `${l}: ${n} devjêbûna sarkirinê vekirî`, kuehl: (l, n) => `${l}: ${n} gera sarkirinê kêm e`, putz: (l, n) => `${l}: ${n} roja paqijiyê kêm e`,
-      wareUeber: (l, p, b) => `${l}: mesrefa malê ${p} xal ji ${b} bilindtir`, minus: (l, e) => `${l}: ${e} heta sifir`, umsatzFehlt: (l, n) => `${l}: ${n} roj bê nivîsîna dahatê`, bestellen: (l, n) => `${l}: îro ${n} malan sipariş bike`,
+      wareUeber: (l, p, b) => `${l}: mesrefa malê ${p} xal ji ${b} bilindtir`, minus: (l, e) => `${l}: ${e} heta qezencê`, umsatzFehlt: (l, n) => `${l}: ${n} roj bê nivîsîna dahatê`, bestellen: (l, n) => `${l}: îro ${n} malan sipariş bike`,
       inventurFehlt: (l) => `${l}: hîn hejmartin tune`, umsatzKeiner: (l) => `${l}: di vê demê de dahat tune`, gut: "Hemû dikan: tiştek vekirî nîne" },
     vergleich: "Berawirdkirin", vergleichAb: "Berawirdkirin ji du dikanan", keineLaeden: "Dikaneke bi dane tune", bericht: "Rapora xwediyê", datei: "Xwedi", drucken: "Raporê çap bike", csv: "CSV", geteilt: "Rapor hat parvekirin",
     dok: { zahlKopf: (k) => `${k} (number)`, zahlen: "Hejmar li gorî dikanê", hinweis: "≈ = texmînî (bihayên rêber, nirxa rêber an texmîn). „kêm e“ = di demê de dane tune. Tenê dikanên li ser vê telefonê, hejmar ji tomarên sepanê.",

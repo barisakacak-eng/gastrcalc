@@ -9,7 +9,7 @@ const pl = (n, jedan, dva, pet) => {
 
 export default {
   // Euro-Zähler (übersetzt 27.10.2026)
-  nutzen: {"start":"Od prvog unosa otpada","titel":"Ušteđeno sedmično","laueft": (ab) => `Mjerenje od ${ab}`,"stufe":{"bisNull":"Do nule","bisZiel":"Do cilja","ueberZiel":"Iznad cilja"},"ohneKosten":"Nedostaju troškovi","art":{"muell":"Otpad","preis":"Cijena","lager":"Skladište","papier":"Papiri","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Izmjeri ponovo","rundgangOffen":"Nastavi obilazak","rundgang":"Obilazak hlađenja","putzen":"Čišćenje","sicherung":"Napravi kopiju","abschluss":"Zatvori dan","selbst":"Unesi svoj recept","einkauf":"Unesi nabavne cijene","rezepte":"Izvagaj recepte"}},
+  nutzen: {"start":"Od prvog unosa otpada","titel":"Ušteđeno sedmično","laueft": (ab) => `Mjerenje od ${ab}`,"stufe":{"bisNull":"Do zarade","bisZiel":"Do cilja","ueberZiel":"Iznad cilja"},"ohneKosten":"Nedostaju troškovi","art":{"muell":"Otpad","preis":"Cijena","lager":"Skladište","papier":"Papiri","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Izmjeri ponovo","rundgangOffen":"Nastavi obilazak","rundgang":"Obilazak hlađenja","putzen":"Čišćenje","sicherung":"Napravi kopiju","abschluss":"Zatvori dan","selbst":"Unesi svoj recept","einkauf":"Unesi nabavne cijene","rezepte":"Izvagaj recepte"}},
   app: { name: "GastroCash", entwurf: "Test verzija" },
 
   allgemein: {
@@ -638,18 +638,18 @@ export default {
     nachweis: "Lista za kontrolu", nachweisTitel: "Dokaz o čišćenju", nachweisHinweis: "Zadnjih 30 dana. Službe preporučuju čuvanje lista najmanje 12 mjeseci.", nachweisLeer: "Još ništa štiklirano.", drucken: "Štampaj ili sačuvaj kao PDF",
     geraete: { grill_spiess: "Döner roštilj", fritteuse: "Friteza", pizzaofen: "Peć za pizzu", saladette: "Saladeta", kuehlschrank: "Frižider", tiefkuehler: "Zamrzivač", abzug: "Napa", schneidemaschine: "Mašina za rezanje", eismaschine: "Mašina za sladoled", kaffeemaschine: "Aparat za kafu", wc_gaeste: "WC za goste", lager: "Skladište", muell: "Mjesto za smeće" } },
   cockpit: {
-    bisNullFehlen: "Do nule fali", ueberNull: "Iznad nule u mjesecu", zielOhneKosten: "Upiši svoje fiksne troškove, pa aplikacija računa tvoj mjesečni cilj.", zielErreicht: "Mjesec je pokriven. Sve preko toga ostaje tebi.", zielSatz: "Ovoliko prometa ti još treba ovaj mjesec da svi troškovi budu pokriveni.", umsatzImMonat: "Promet u mjesecu", vonZiel: (z) => `od cilja ${z}`, zielKurz: "Cilj", wareHeute: "Trošak robe danas", muellHeute: "Otpad danas",
-    zielStufe: { bisNull: () => "Do nule fali", bisZiel: (g) => `Do cilja fali (+ ${g} % zarade)`, ueberZiel: () => "Iznad cilja u mjesecu" }, zielSatzStufe: { bisNull: () => "Ovoliko prometa fali da tvoji troškovi do danas budu pokriveni. Poslije toga dolazi tvoja ciljana zarada.", bisZiel: (g) => `Tvoji troškovi do danas su pokriveni. Sad se broji tvoj cilj: ${g} % zarade od mjesečnog prometa.`, ueberZiel: () => "Troškovi pokriveni, ciljana zarada dostignuta. Sve preko toga ostaje tebi." }, nullKurz: "Nula",
+    bisNullFehlen: "Do zarade fali", ueberNull: "Iznad praga zarade u mjesecu", zielOhneKosten: "Upiši svoje fiksne troškove, pa aplikacija računa tvoj mjesečni cilj.", zielErreicht: "Mjesec je pokriven. Sve preko toga ostaje tebi.", zielSatz: "Ovoliko prometa ti još treba ovaj mjesec da svi troškovi budu pokriveni.", umsatzImMonat: "Promet u mjesecu", vonZiel: (z) => `od cilja ${z}`, zielKurz: "Cilj", wareHeute: "Trošak robe danas", muellHeute: "Otpad danas",
+    zielStufe: { bisNull: () => "Do zarade fali", bisZiel: (g) => `Do cilja fali (+ ${g} % zarade)`, ueberZiel: () => "Iznad cilja u mjesecu" }, zielSatzStufe: { bisNull: () => "Ovoliko prometa fali da tvoji troškovi za ovaj mjesec budu pokriveni. Odatle zarađuješ.", bisZiel: (g) => `Tvoji troškovi do danas su pokriveni. Sad se broji tvoj cilj: ${g} % zarade od mjesečnog prometa.`, ueberZiel: () => "Troškovi pokriveni, ciljana zarada dostignuta. Sve preko toga ostaje tebi." }, nullKurz: "Zarada od",
     tempoGut: (d) => `Po planu: ovim tempom stižeš ${d}.`, tempoKnapp: (b) => `Ovim tempom neće biti dovoljno. Treba: ${b} dnevno.`,
     sprueche: ["Kanta nije gladna. Ne moramo je hraniti.", "Manje rezati, manje bacati, manje psovati.", "Dobra priprema ostavi kantu bez posla.", "Neki ostaci koštaju više nego što izgledaju.", "Pogled u kantu se isplati. Lijep pogled je nešto drugo.", "I zadnja glavica salate zaslužuje plan.", "Prvo vidi koliko treba. Onda pripremaj.", "Manje u kanti, više ostaje u lokalu.", "Pun tanjir je dobar. Jasna porcija je bolja.", "Vaga ti nije neprijatelj. Samo ne zna za izgovore.", "Kašika više zvuči malo. Nabavka to osjeti.", "Iste porcije donose mir iza šanka.", "Trošak robe počinje i kod ruke na kutlači.", "Dobra porcija ne mora biti ogromna.", "Cijena je dobra kad poslije prodaje nešto ostane.", "Nabavka skuplja? Onda cijenu treba još jednom pogledati.", "Jelovnik smije biti star. Cijene bolje ne.", "Osjećaj dobro začini. Cijene je bolje preračunati.", "Dobar tim primijeti kad nekom treba malo zraka.", "Lijepa riječ ništa ne košta. A ostane u sjećanju.", "Neki dođu zbog hrane. Vraćaju se zbog vas.", "Poslije posla se broji i ko je zapeo s tobom.", "Zadnja narudžba je izašla. Sad smiješ sjesti.", "Ne ide svaki dan glatko. Ni tijesto uvijek.", "Danas si puno izgurao. Ne samo gajbe s pićem.", "Lokal je mali. Posao iza njega nije.", "Danas je bilo glasno. Ali lokal još stoji.", "Nekad je kraj smjene najbolja stvar na jelovniku.", "Niko ne vidi svaki detalj. Ti vidiš. To se primijeti.", "Sutra idemo dalje. Sad prvo cipele dole."],
     umsatzWoche: "Promet sedmica", zurVorwoche: (p) => `${p} % u odnosu na prošlu sedmicu`, umsatzLeer: "Upiši prvi dnevni promet", tonneWoche: "Kanta sedmica", tonneLeer: "Još ništa bačeno", wareneinsatz: "Trošak robe", karteFehlt: "Fali jelovnik", genauerAbwiegen: "Tačnije je kad izvagaš", ziel: (p) => `Cilj ${p} %`, einrichten: "podesi", branchenMeldung: (n) => `${n} ${pl(n, "recept ažuriran", "recepta ažurirana", "recepata ažurirano")} prosjekom branše. Tvoje vlastite vrijednosti ostaju.`,
-    bisNull: (m) => `Do nule fali (${m})`,
+    bisNull: (m) => `Do zarade fali (${m})`,
     verdient: (m) => `Zarađeno (${m})`,
-    nullErreicht: "Nula dostignuta",
+    nullErreicht: "Odavde zarada",
     nullErreichtText: "Od danas radiš za sebe. Svi troškovi mjeseca su pokriveni.",
     seitArbeitest: (d) => `Od ${d} radiš za sebe`,
-    nullAm: (d) => `Nula vjerovatno ${d}`,
-    reichtNicht: "Ovim tempom ovaj mjesec nećeš stići do nule.",
+    nullAm: (d) => `Zarada vjerovatno od ${d}`,
+    reichtNicht: "Ovim tempom ovaj mjesec nećeš stići do zarade.",
     keinUmsatz: "Upiši svoj prvi dnevni promet, pa brojač kreće.",
     unvollstaendig: "Troškovi nepotpuni – brojač računa samo s onim što je upisano.",
     kalkulatorischSatz: "Svi iznosi su izračunati, nije stanje na računu.",
@@ -686,9 +686,9 @@ export default {
     tueren: { karte: "Jelovnik", kosten: "Troškovi", laeden: "Lokali", belege: "Računi", listen: "Liste" },
     tagAbschliessen: "Zatvori dan",
     tagAbgeschlossen: (z) => `Dan zatvoren u ${z}`,
-    bandKnapp: (b) => `Ide, ali tijesno: još ${b} prometa do nule.`,
+    bandKnapp: (b) => `Ide, ali tijesno: još ${b} prometa do zarade.`,
     bandRot: "Ovako kako ide, mjesec ostaje u minusu. Pogledaj cijene i kantu.",
-    bandGruen: "Iznad nule. Od sad zarađuješ.",
+    bandGruen: "Troškovi pokriveni. Odavde zarada.",
     entwurfKurz: "Test",
   },
 
@@ -704,17 +704,17 @@ export default {
     unter: (m, a, b) => `${m} · radni dan ${a} od ${b}`,
     strecke: "Tvoj put kroz mjesec",
     heute: "danas",
-    null: "nula",
+    null: "zarada",
     jederTag: (u, d) => `Svaki dan sa ${u} prometa te gura ${d} naprijed.`,
     legendeStrecke: "Crveno: fiksni troškovi otvoreni. Žuto: tijesno. Zeleno: zarađeno.",
     wennSoWeiter: "Ako ovako nastavi",
-    nullAm: "Nula",
+    nullAm: "Zarada od",
     nieDiesenMonat: "ne ovaj mjesec",
     monatsende: "Kraj mjeseca vjerovatno",
     tagesschnitt: "Dnevni prosjek dosad (poslije robe)",
-    noetig: "Treba dnevno do nule",
+    noetig: "Treba dnevno do zarade",
     tageskosten: "Troškovi po radnom danu",
-    nochKeinSchnitt: "Poslije prvog dnevnog prometa ovdje piše kad si na nuli.",
+    nochKeinSchnitt: "Poslije prvog dnevnog prometa ovdje piše od kada zarađuješ.",
     gestern: "Ovako je bilo jučer",
     naeher: (b) => `Danas ${b} bliže.`,
     weiterWeg: (b) => `Danas ${b} dalje.`,
@@ -750,7 +750,7 @@ export default {
   },
 
   lieferTag: { davon: "od toga dostava", provision: "Provizija", zuViel: "Dostava je veća od prometa." },
-  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Provjeri: plata, sati ili broj ljudi previsoki.", umsatzLeer: "Prvo upiši promet.", heute: "Radnici danas", zusammen: "ukupno", pers: "osoba", kompaktKosten: (s, b) => `${s} bruto/h · košta te ≈ ${b}`, satzErst: "bruto · samo prvi put", satzAendern: "bruto · važi od danas", satzFehlt: "Nedostaje satnica.", normalFrage: "Je li ovo normalan dan za tvoj tim?", normalJa: "Dobro. Od sada se nula računa svaki dan s ovim platama. Zato sada fali više.", normalNein: "Dobro. Danas se računa, ali s njim ne računam dalje.", abwFrage: "Je li neko od radnika ovaj mjesec bio bolestan ili na godišnjem?", abwWer: "Koliko dana? Ipak ih plaćaš.", tage: "dana", modell: { stunde: "Po satu", monat: "Fiksno mjesečno" }, monatBrutto: "Bruto mjesečno", monatHinweis: "Računa se svaki mjesec kao fiksni trošak. Više se ne pita svaki dan.", frage: "Jesu li danas bili radnici?", wer: "Ko je bio? Podesi sate.", std: "sati", satz: "Bruto po satu", summe: (b) => `Košta te danas: ${b}`, brutto: (b) => `${b} bruto, plus dio poslodavca`, art: { angestellt: "Zaposlen", minijob: "Minijob" }, summeOffen: "Fale plata i vrsta", weitere: "još jedna osoba", person: (n) => `Radnik ${n}`, fertig: "Gotovo" },
+  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Provjeri: plata, sati ili broj ljudi previsoki.", umsatzLeer: "Prvo upiši promet.", heute: "Radnici danas", zusammen: "ukupno", pers: "osoba", kompaktKosten: (s, b) => `${s} bruto/h · košta te ≈ ${b}`, satzErst: "bruto · samo prvi put", satzAendern: "bruto · važi od danas", satzFehlt: "Nedostaje satnica.", normalFrage: "Je li ovo normalan dan za tvoj tim?", normalJa: "Dobro. Od sada računam svaki dan s ovim platama. Zato do zarade fali više prometa.", normalNein: "Dobro. Danas se računa, ali s njim ne računam dalje.", abwFrage: "Je li neko od radnika ovaj mjesec bio bolestan ili na godišnjem?", abwWer: "Koliko dana? Ipak ih plaćaš.", tage: "dana", modell: { stunde: "Po satu", monat: "Fiksno mjesečno" }, monatBrutto: "Bruto mjesečno", monatHinweis: "Računa se svaki mjesec kao fiksni trošak. Više se ne pita svaki dan.", frage: "Jesu li danas bili radnici?", wer: "Ko je bio? Podesi sate.", std: "sati", satz: "Bruto po satu", summe: (b) => `Košta te danas: ${b}`, brutto: (b) => `${b} bruto, plus dio poslodavca`, art: { angestellt: "Zaposlen", minijob: "Minijob" }, summeOffen: "Fale plata i vrsta", weitere: "još jedna osoba", person: (n) => `Radnik ${n}`, fertig: "Gotovo" },
   muell: { personalEintragen: "Upiši obrok osoblja",
     zeki: { ausgegeben: "Šta si danas častio?", start: "Šta je danas bačeno?", weiter: "Još nešto bačeno?", personal: "Šta je tvoj tim jeo?", bruch: "Šta se razbilo ili pokvarilo?" },
     grund: { ausgegeben: "Častio", roh: "Roba", personal: "Osoblje", bruch: "Lom" }, nichtsGefunden: "Ništa nađeno. Napiši drugačije ili uzmi „Kanta izvagana“.",
@@ -854,8 +854,8 @@ export default {
     knopf: "Zatvori dan",
     geschafft: "Dan završen",
     zaehlerHeute: "Brojač danas",
-    naeher: (b, n) => n === null ? `${b} bliže nuli.` : `${b} bliže nuli. ${n}`,
-    weiterWeg: (b) => `${b} dalje od nule. Sutra opet.`,
+    naeher: (b, n) => n === null ? `${b} bliže zaradi.` : `${b} bliže zaradi. ${n}`,
+    weiterWeg: (b) => `${b} dalje od zarade. Sutra opet.`,
     nochTage: (n) => `Još ${n} ${pl(n, "radni dan", "radna dana", "radnih dana")} do tada, ako ovako ostane.`,
     umsatzNetto: "Neto promet",
     bleibt: "od toga ostaje poslije robe",
@@ -1069,9 +1069,9 @@ export default {
   // Inventura (tačka 3, Baris 15.10.: A1 + A2, rezultat A–E s objašnjenjem)
   // Rundgang mit Zeki (Entwurf 26.10.2026)
   rundgang: {
-    kurz: { k1: `This is your number for today: sales still missing to break even.`, k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
-    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "This is your number: how much you still need today to break even.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
-    schritte: { ziel: "Ovo je tvoj cilj: toliko prometa fali do nule.", kacheln: "Ovdje upisuješ: promet, otpad, hlađenje, čišćenje.", jetzt: "Ovdje piše šta je sad na redu. Samo dodirni.", leiste: "Dolje prelaziš između dijelova.", menue: "U meniju je tvoja kancelarija: jela, troškovi, fascikle.", zeki: "A ja sam uvijek ovdje gore. Dodirni me." },
+    kurz: { k1: "Tvoj broj za ovaj mjesec: toliko prometa fali do zarade.", k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
+    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "Ovo je tvoj broj: toliko fali ovaj mjesec do zarade.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
+    schritte: { ziel: "Tvoj broj: toliko prometa fali ovaj mjesec do zarade.", kacheln: "Ovdje upisuješ: promet, otpad, hlađenje, čišćenje.", jetzt: "Ovdje piše šta je sad na redu. Samo dodirni.", leiste: "Dolje prelaziš između dijelova.", menue: "U meniju je tvoja kancelarija: jela, troškovi, fascikle.", zeki: "A ja sam uvijek ovdje gore. Dodirni me." },
     fertigFrage: "Šefe, je li sve jasno?", ja: "Da, sve jasno", nochmal: "Pokaži opet", frage: "Imam pitanje", fragenTitel: "Ovo mnogi pitaju:", fragePlatzhalter: "Ili napiši svoje pitanje …", abschicken: "Pošalji pitanje", danke: "Hvala, šefe. Zapamtit ću pitanje.", schliessen: "Gotovo",
   },
   // Schloss: Code + Face ID (Entwurf 27.10.2026)
@@ -1159,7 +1159,7 @@ export default {
     pin: { titel: "Kod ureda", neu: "Odaberi novi kod", nochmal: "Još jednom", falsch: "Pogrešan kod", ungleich: "Ne poklapa se. Odaberi ponovo.", gesetzt: "Kod ureda spremljen", entfernt: "Kod ureda uklonjen", setzen: "Postavi kod ureda", aendern: "Promijeni kod ureda", entfernen: "Ukloni kod", ohne: "Bez koda svako ulazi u ured.", mit: "Ured je zaštićen kodom.", loeschen: "Obriši cifru", testphase: "Testna faza: bez koda. Svi ulaze u ured i u način za osoblje. Prije velikog pilota ponovo uključi kod.", testphaseAn: "Uključi testnu fazu bez koda", testphaseAus: "Ponovo uključi kod" },
     hilfeText: {
       allgemein: "Traka dolje vodi do svega što ti treba u lokalu. Računanje, podešavanje i liste su u uredu.",
-      start: "Dan na jedan pogled. Veliki broj pokazuje koliko prometa još fali do nule. Crveno znači: pobrini se sada. „≈“ ispred broja znači procjenu (roba ili tvoja plata) – objašnjenje u uredu pod „Mjesec i brojač“. Bez nabavnih cijena aplikacija računa s {richtsatz_wareneinsatz_pct} % robe (snek-barovi: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, BMF tabele 2025).",
+      start: "Dan na jedan pogled. Veliki broj pokazuje koliko prometa još fali ovaj mjesec do zarade. Crveno znači: pobrini se sada. „≈“ ispred broja znači procjenu (roba ili tvoja plata) – objašnjenje u uredu pod „Mjesec i brojač“. Bez nabavnih cijena aplikacija računa s {richtsatz_wareneinsatz_pct} % robe (snek-barovi: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, BMF tabele 2025).",
       muell: "Dodirni robu koja se baca. Odmah nakon toga možeš poništiti. Liste i iznosi su u uredu.",
       kuehl: "Izmjeri svako mjesto hlađenja i unesi vrijednost. Ako je previsoka, zapiši šta radiš i kasnije izmjeri ponovo.",
       putzplan: "Označi šta je danas očišćeno. Označi i lista je ažurna. Plan mijenjaš u kancelariji.",
@@ -1170,10 +1170,10 @@ export default {
       buero: "Ovdje su svi računi, liste i podešavanja. Fascikle daješ inspekciji, poreskom savjetniku ili knjigovođi." } },
   menueReferenz: { hinweis: "Sastojci s menija. Provjeri količine, vrijeme pripreme i cijeli recept." }, // 26.10.2026
   heute: { introGruss: "Zdravo, šefe!", rezeptErinnerung: { frage: "Šefe, jesi li već upisao svoje recepte?", knopf: "Upiši recept", stand: (n, g) => `${n} od ${g} jela ima tvoj recept.` }, bewegung: (b) => `od jučer ${b}`,
-    nullKurz: "Nula kod", zielKurz: "Cilj",
-    zielLinie: "nula + ciljna dobit",
-    stufe: { bisNull: "Do nule fali", bisZiel: "Do cilja", ueberZiel: "Iznad cilja" },
-    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Needed to reach zero", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
+    nullKurz: "Zarada od", zielKurz: "Cilj",
+    zielLinie: "prag zarade i ciljana zarada",
+    stufe: { bisNull: "Do zarade fali", bisZiel: "Do cilja", ueberZiel: "Iznad cilja" },
+    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Troškovi pokriveni kod", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
     fehlt: { miete: "Upiši kiriju", personal: "Upiši plate" }, tempoGut: (d) => `Po planu · ${d}`, tempoKnapp: (b) => `Treba ${b} / dan`, ohneKosten: "Fale fiksni troškovi",
     kachel: { umsatz: "Promet danas", muell: "Otpad danas", kuehlung: "Hlađenje", putzen: "Čišćenje" },
     ok: "OK", offenN: (n) => `${n} otvoreno`, jetztDran: "Sada",
@@ -1469,7 +1469,7 @@ export default {
     punkte: (n) => n === "1" ? "1 poen" : `${n} poena`,
     trend: { hoch: (p) => `+${p} % prema prethodnom periodu`, runter: (p) => `−${p} % prema prethodnom periodu`, gleich: "kao u prethodnom periodu", hochNeu: "novo, prije ništa", keine: "nema prethodnog perioda" },
     satz: { belehrung: (l, n) => `${l}: ${n} ${n === 1 ? "pouka dospijeva" : "pouke dospijevaju"}`, kuehlAbw: (l, n) => `${l}: ${n} ${n === 1 ? "odstupanje hlađenja otvoreno" : "odstupanja hlađenja otvorena"}`, kuehl: (l, n) => `${l}: ${n} ${n === 1 ? "obilazak hlađenja nedostaje" : "obilaska hlađenja nedostaje"}`, putz: (l, n) => `${l}: ${n} ${n === 1 ? "dan čišćenja nedostaje" : "dana čišćenja nedostaje"}`,
-      wareUeber: (l, p, b) => `${l}: trošak robe ${p} poena iznad ${b}`, minus: (l, e) => `${l}: ${e} do nule`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "dan" : "dana"} bez unosa prometa`, bestellen: (l, n) => `${l}: naruči ${n} ${n === 1 ? "robu" : "roba"} danas`,
+      wareUeber: (l, p, b) => `${l}: trošak robe ${p} poena iznad ${b}`, minus: (l, e) => `${l}: ${e} do zarade`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "dan" : "dana"} bez unosa prometa`, bestellen: (l, n) => `${l}: naruči ${n} ${n === 1 ? "robu" : "roba"} danas`,
       inventurFehlt: (l) => `${l}: još nema popisa`, umsatzKeiner: (l) => `${l}: nema prometa u periodu`, gut: "Sve radnje: ništa otvoreno" },
     vergleich: "Poređenje", vergleichAb: "Poređenje od dvije radnje", keineLaeden: "Nema radnje s podacima", bericht: "Izvještaj za vlasnika", datei: "Vlasnik", drucken: "Štampaj izvještaj", csv: "CSV", geteilt: "Izvještaj podijeljen",
     dok: { zahlKopf: (k) => `${k} (number)`, zahlen: "Pokazatelji po radnji", hinweis: "≈ = procijenjeno (orijentacione cijene, orijentir ili procjena). „nedostaje“ = nema podataka u periodu. Samo radnje na ovom telefonu, brojevi iz unosa u aplikaciji.",

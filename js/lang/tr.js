@@ -1,7 +1,7 @@
 // Türkçe. Mutfak dili: kısa cümleler, terim yok. Almanca tablodan çevrildi (Etap 1).
 export default {
   // Euro-Zähler – Sanji, DE/TR/EN, 23.10.2026.
-  nutzen: {"start":"İlk çöpten","titel":"Haftalık tasarruf","laueft": (ab) => `${ab} itibarıyla`,"stufe":{"bisNull":"Sıfıra kalan","bisZiel":"Hedefe kalan","ueberZiel":"Hedefin üstünde"},"ohneKosten":"Giderler eksik","art":{"muell":"Atık","preis":"Fiyat","lager":"Stok","papier":"Evrak işleri","schwund":"Fire şüphesi"},"aktion":{"kuehlAlarm":"Tekrar ölç","rundgangOffen":"Tura devam et","rundgang":"Soğutma turu","putzen":"Temizlik","sicherung":"Yedek al","abschluss":"Günü kapat","selbst":"Üretimi kaydet","einkauf":"Alış fiyatlarını gir","rezepte":"Tarifleri tart"}},
+  nutzen: {"start":"İlk çöpten","titel":"Haftalık tasarruf","laueft": (ab) => `${ab} itibarıyla`,"stufe":{"bisNull":"Kâra kalan","bisZiel":"Hedefe kalan","ueberZiel":"Hedefin üstünde"},"ohneKosten":"Giderler eksik","art":{"muell":"Atık","preis":"Fiyat","lager":"Stok","papier":"Evrak işleri","schwund":"Fire şüphesi"},"aktion":{"kuehlAlarm":"Tekrar ölç","rundgangOffen":"Tura devam et","rundgang":"Soğutma turu","putzen":"Temizlik","sicherung":"Yedek al","abschluss":"Günü kapat","selbst":"Üretimi kaydet","einkauf":"Alış fiyatlarını gir","rezepte":"Tarifleri tart"}},
   app: { name: "GastroCash", entwurf: "Deneme sürümü" },
 
   allgemein: {
@@ -631,18 +631,18 @@ export default {
     nachweis: "Denetim için liste", nachweisTitel: "Temizlik kaydı", nachweisHinweis: "Son 30 gün. Kurumlar listeleri en az 12 ay saklamayı önerir.", nachweisLeer: "Henüz işaretlenen yok.", drucken: "Yazdır veya PDF olarak kaydet",
     geraete: { grill_spiess: "Döner ızgarası", fritteuse: "Fritöz", pizzaofen: "Pizza fırını", saladette: "Saladet", kuehlschrank: "Buzdolabı", tiefkuehler: "Derin dondurucu", abzug: "Davlumbaz", schneidemaschine: "Dilimleme makinesi", eismaschine: "Dondurma makinesi", kaffeemaschine: "Kahve makinesi", wc_gaeste: "Misafir tuvaleti", lager: "Depo", muell: "Çöp alanı" } },
   cockpit: {
-    bisNullFehlen: "Sıfıra kalan", ueberNull: "Ayda sıfırın üstünde", zielOhneKosten: "Sabit giderlerini gir, uygulama aylık hedefini hesaplasın.", zielErreicht: "Ay karşılandı. Üstündeki her şey senin.", zielSatz: "Tüm giderlerin karşılanması için bu ay hâlâ bu kadar ciroya ihtiyacın var.", umsatzImMonat: "Aylık ciro", vonZiel: (z) => `${z} hedeften`, zielKurz: "Hedef", wareHeute: "Bugünkü malzeme", muellHeute: "Bugünkü çöp",
-    zielStufe: { bisNull: () => "Sıfıra kalan", bisZiel: (g) => `Hedefe kalan (+ %${g} kâr)`, ueberZiel: () => "Bu ay hedefin üstünde" }, zielSatzStufe: { bisNull: () => "Bugüne kadarki masrafları karşılamak için eksik ciro. Sonra hedef kârın gelir.", bisZiel: (g) => `Bugüne kadarki masraflar karşılandı. Şimdi hedefin sayılıyor: aylık cironun %${g} kadarı kâr.`, ueberZiel: () => "Masraflar karşılandı, hedef kâr tuttu. Üstü senin." }, nullKurz: "Sıfır",
+    bisNullFehlen: "Kâra kalan", ueberNull: "Bu ay kâr çizgisinin üstünde", zielOhneKosten: "Sabit giderlerini gir, uygulama aylık hedefini hesaplasın.", zielErreicht: "Ay karşılandı. Üstündeki her şey senin.", zielSatz: "Tüm giderlerin karşılanması için bu ay hâlâ bu kadar ciroya ihtiyacın var.", umsatzImMonat: "Aylık ciro", vonZiel: (z) => `${z} hedeften`, zielKurz: "Hedef", wareHeute: "Bugünkü malzeme", muellHeute: "Bugünkü çöp",
+    zielStufe: { bisNull: () => "Kâra kalan", bisZiel: (g) => `Hedefe kalan (+ %${g} kâr)`, ueberZiel: () => "Bu ay hedefin üstünde" }, zielSatzStufe: { bisNull: () => "Bu ayki masrafların karşılanması için eksik ciro. Ondan sonrası kâr.", bisZiel: (g) => `Bugüne kadarki masraflar karşılandı. Şimdi hedefin sayılıyor: aylık cironun %${g} kadarı kâr.`, ueberZiel: () => "Masraflar karşılandı, hedef kâr tuttu. Üstü senin." }, nullKurz: "Kâr başlangıcı",
     tempoGut: (d) => `Planında: bu hızla ${d} tarihinde tamam.`, tempoKnapp: (b) => `Bu hız yetmiyor. Günde ${b} gerekli.`,
     sprueche: ["Çöp kovası aç değil, boşuna doyurmayalım.", "Az hazırla, az çöpe at, az söylen.", "İyi hazırlık çöp kovasını işsiz bırakır.", "Bazı artıklar göründüğünden pahalıya patlar.", "Çöpe de bakmak lazım. Manzarası pek güzel değil.", "Son marul da düzgün bir planı hak eder.", "Önce ne kadar lazım, ona bak. Sonra hazırla.", "Çöpe az gidince dükkânda daha çok kalır.", "Tabak dolu olsun, porsiyon da belli olsun.", "Terazi düşman değil, sadece bahane dinlemez.", "Bir kaşık fazla küçük görünür, alışverişte fark edilir.", "Porsiyonlar aynı olunca tezgâhın arkası rahatlar.", "Maliyet, kepçeyi tutan elde de başlar.", "İyi porsiyon illa kocaman olacak diye bir şey yok.", "Satınca elinde bir şey kalıyorsa fiyat yerindedir.", "Malzeme pahalandıysa fiyatı bir daha gözden geçir.", "Menü eski olabilir, fiyatlar eski kalmasın.", "Göz kararı baharata olur, fiyata pek olmaz.", "İyi ekip, kimin biraz soluklanması gerektiğini anlar.", "Güler yüz bedava, müşterinin aklında kalır.", "Kimi yemeğe gelir, sizi sevdiği için yine gelir.", "Kapanışta el atan herkesin emeği var.", "Son sipariş de çıktı. Şimdi sen de otur biraz.", "Her gün düzgün gitmez. Hamur da hep yuvarlak olmaz.", "Bugün çok yük taşıdın, sadece içecek kasalarını değil.", "Dükkân küçük olabilir, emeği küçük değil.", "Bugün ortalık gürültülüydü. Ama dükkân ayakta.", "Bazen menünün en güzel şeyi paydos.", "Herkes her ayrıntıyı görmez. Sen görürsün, fark edilir.", "Yarın yine devam. Şimdi ayakkabıları çıkar."], // Sanji 15.10.2026, 30 Sprüche 
     umsatzWoche: "Haftalık ciro", zurVorwoche: (p) => `geçen haftaya göre %${p}`, umsatzLeer: "İlk günlük ciroyu gir", tonneWoche: "Haftalık çöp", tonneLeer: "Henüz bir şey atılmadı", wareneinsatz: "Malzeme maliyeti", karteFehlt: "Menü yok", genauerAbwiegen: "Tartarsan daha doğru olur", ziel: (p) => `Hedef %${p}`, einrichten: "kur", branchenMeldung: (n) => `${n} tarif sektör değerleriyle güncellendi. Kendi değerlerin kalıyor.`, 
-    bisNull: (m) => `${m} ayında sıfıra kalan`,
+    bisNull: (m) => `${m} ayında kâra kalan`,
     verdient: (m) => `${m} ayında kazanılan`,
-    nullErreicht: "Sıfıra ulaşıldı",
+    nullErreicht: "Buradan sonrası kâr",
     nullErreichtText: "Bugünden itibaren kendin için çalışıyorsun. Ayın tüm giderleri karşılandı.",
     seitArbeitest: (d) => `${d} tarihinden beri kendin için çalışıyorsun.`,
-    nullAm: (d) => `Sıfır tahminen ${d} tarihinde.`,
-    reichtNicht: "Bu tempoyla bu ay sıfıra yetmiyor.",
+    nullAm: (d) => `Kâr tahminen ${d} tarihinden itibaren.`,
+    reichtNicht: "Bu tempoyla bu ay kâra geçilmiyor.",
     keinUmsatz: "İlk günlük ciroyu gir, sayaç o zaman işler.",
     unvollstaendig: "Giderler eksik – sayaç yalnızca girilenlerle hesaplıyor.",
     kalkulatorischSatz: "Tüm tutarlar hesaplanmıştır, banka bakiyesi değildir.",
@@ -679,9 +679,9 @@ export default {
     tueren: { karte: "Yemekler", kosten: "Giderler", laeden: "Dükkânlar", belege: "Fişler", listen: "Listeler" },
     tagAbschliessen: "Günü kapat",
     tagAbgeschlossen: (z) => `Gün ${z} saatinde kapatıldı`,
-    bandKnapp: (b) => `Gidiyor ama kıl payı: sıfıra ${b} ciro kaldı.`,
+    bandKnapp: (b) => `Gidiyor ama kıl payı: kâra ${b} ciro kaldı.`,
     bandRot: "Böyle giderse ay eksi kalıyor. Fiyatlara ve çöpe bak.",
-    bandGruen: "Sıfırın üstünde. Artık kazanıyorsun.",
+    bandGruen: "Masraflar çıktı. Buradan sonrası kâr.",
     entwurfKurz: "Test",
   },
 
@@ -697,17 +697,17 @@ export default {
     unter: (m, a, b) => `${m} · açık gün ${a} / ${b}`,
     strecke: "Ay boyunca yolun",
     heute: "bugün",
-    null: "sıfır",
+    null: "kâr",
     jederTag: (u, d) => `${u} cirolu her gün seni ${d} ileri götürür.`,
     legendeStrecke: "Kırmızı: sabit giderler açık. Sarı: kıl payı. Yeşil: kazanıldı.",
     wennSoWeiter: "Böyle devam ederse",
-    nullAm: "Sıfır",
+    nullAm: "Kâr başlangıcı",
     nieDiesenMonat: "bu ay değil",
     monatsende: "Ay sonu tahmini",
     tagesschnitt: "Şimdiye kadarki günlük ortalama (maldan sonra)",
-    noetig: "Sıfıra kadar günlük gereken",
+    noetig: "Kâra kadar günlük gereken",
     tageskosten: "Açık gün başına gider",
-    nochKeinSchnitt: "İlk günlük cirodan sonra burada ne zaman sıfıra ulaşacağın yazar.",
+    nochKeinSchnitt: "İlk günlük cirodan sonra burada ne zaman kâra geçeceğin yazar.",
     gestern: "Dün böyleydi",
     naeher: (b) => `Bugün ${b} daha yakın.`,
     weiterWeg: (b) => `Bugün ${b} daha uzak.`,
@@ -743,7 +743,7 @@ export default {
   },
 
   lieferTag: { davon: "bunun paket servisi", provision: "Komisyon", zuViel: "Paket servisi tutarı günlük cirodan fazla." },
-  teamTag: { von: "Başlangıç", bis: "Bitiş", stdZusammen: "sa.\u00a0toplam",  unplausibel: "Lütfen kontrol et: ücret, saat ya da kişi sayısı çok yüksek.", umsatzLeer: "Lütfen önce ciroyu gir.", heute: "Bugün personel", zusammen: "toplam", pers: "kişi", kompaktKosten: (s, b) => `${s} brüt/saat · sana maliyeti ≈ ${b}`, satzErst: "brüt · sadece ilk sefer", satzAendern: "brüt · bugünden itibaren", satzFehlt: "Saatlik ücret eksik.", normalFrage: "Bugün ekibin için normal bir gün mü?", normalJa: "Tamam. Artık her gün bu maaşlarla hesaplıyorum. Bu yüzden sıfıra daha fazla ciro kalıyor.", normalNein: "Tamam. Bugün sayılıyor ama bununla ileriye hesap yapmıyorum.", abwFrage: "Bu ay hasta ya da izinli personel oldu mu?", abwWer: "Kaç gün? Onları yine de ödüyorsun.", tage: "gün", modell: { stunde: "Saatlik", monat: "Aylık sabit" }, monatBrutto: "Aylık brüt", monatHinweis: "Her ay sabit gider sayılır. Artık her gün sorulmaz.", frage: "Bugün personel var mıydı?", wer: "Kim vardı? Saatleri ayarla.", std: "sa.", satz: "Saatlik brüt", summe: (b) => `Bugün sana maliyeti: ${b}`, brutto: (b) => `${b} brüt, üstüne işveren payı`, art: { angestellt: "Sigortalı", minijob: "Minijob" }, summeOffen: "Ücret ve tür eksik", weitere: "bir kişi daha", person: (n) => `Personel ${n}`, fertig: "Tamam" },
+  teamTag: { von: "Başlangıç", bis: "Bitiş", stdZusammen: "sa.\u00a0toplam",  unplausibel: "Lütfen kontrol et: ücret, saat ya da kişi sayısı çok yüksek.", umsatzLeer: "Lütfen önce ciroyu gir.", heute: "Bugün personel", zusammen: "toplam", pers: "kişi", kompaktKosten: (s, b) => `${s} brüt/saat · sana maliyeti ≈ ${b}`, satzErst: "brüt · sadece ilk sefer", satzAendern: "brüt · bugünden itibaren", satzFehlt: "Saatlik ücret eksik.", normalFrage: "Bugün ekibin için normal bir gün mü?", normalJa: "Tamam. Artık her gün bu maaşlarla hesaplıyorum. Bu yüzden kâra daha fazla ciro kalıyor.", normalNein: "Tamam. Bugün sayılıyor ama bununla ileriye hesap yapmıyorum.", abwFrage: "Bu ay hasta ya da izinli personel oldu mu?", abwWer: "Kaç gün? Onları yine de ödüyorsun.", tage: "gün", modell: { stunde: "Saatlik", monat: "Aylık sabit" }, monatBrutto: "Aylık brüt", monatHinweis: "Her ay sabit gider sayılır. Artık her gün sorulmaz.", frage: "Bugün personel var mıydı?", wer: "Kim vardı? Saatleri ayarla.", std: "sa.", satz: "Saatlik brüt", summe: (b) => `Bugün sana maliyeti: ${b}`, brutto: (b) => `${b} brüt, üstüne işveren payı`, art: { angestellt: "Sigortalı", minijob: "Minijob" }, summeOffen: "Ücret ve tür eksik", weitere: "bir kişi daha", person: (n) => `Personel ${n}`, fertig: "Tamam" },
   muell: { personalEintragen: "Personel yemeği gir",
     zeki: { ausgegeben: "Bugün ne ikram ettin?", start: "Bugün ne çöpe gitti?", weiter: "Başka atılan var mı?", personal: "Ekibin ne yedi?", bruch: "Ne kırıldı?" },
     grund: { ausgegeben: "İkram", roh: "Malzeme", personal: "Personel", bruch: "Kırık" }, nichtsGefunden: "Bir şey bulunamadı. Başka yaz veya “Kova tartıldı”yı seç.",
@@ -847,8 +847,8 @@ export default {
     knopf: "Günü kapat",
     geschafft: "Gün bitti",
     zaehlerHeute: "Bugünkü sayaç",
-    naeher: (b, n) => n === null ? `Sıfıra ${b} daha yakın.` : `Sıfıra ${b} daha yakın. ${n}`,
-    weiterWeg: (b) => `Sıfırdan ${b} daha uzak. Yarın yine.`,
+    naeher: (b, n) => n === null ? `Kâra ${b} daha yakın.` : `Kâra ${b} daha yakın. ${n}`,
+    weiterWeg: (b) => `Kârdan ${b} daha uzak. Yarın yine.`,
     nochTage: (n) => n === 1 ? "Böyle kalırsa oraya 1 açık gün kaldı." : `Böyle kalırsa oraya ${n} açık gün kaldı.`,
     umsatzNetto: "Net ciro",
     bleibt: "maldan sonra kalan",
@@ -1062,9 +1062,9 @@ export default {
   // Hızlı kurulum 2 (15.10.2026)
   // Rundgang mit Zeki (Entwurf 26.10.2026)
   rundgang: {
-    kurz: { k1: `Bugünkü rakamın: sıfıra kadar bu kadar ciro eksik.`, k2: `Cironu günde bir kez buraya yaz.`, k3: `Çöp, soğutma ve temizlik burada, aşağıda.`, k4: `Menü: yemeklerin ve her birinin sana bıraktığı.`, k5: `Menüde büro var: belediye, mali müşavir ve muhasebeci için her şey.` }, erst: { muell: `Atılan malzemeye dokun. Hemen ardından geri alabilirsin.`, kuehl: `Her soğutucuyu ölç ve değeri yaz.`, putzplan: `Bugün temizleneni işaretle.`, karte: `Yeşil: hedefin kalıyor. Sarı: sınırda. Kırmızı: çok ucuz.`, umsatzheute: `Cironu günde bir kez buraya yaz.`, ware: `Mutfakta malzemenin ve paranın nereye gittiğini burada görürsün.`, preisrunde: `Yeni fiyat değer mi, önceden hesapla.`, vergleich: `Hangi yemek sana en çok kazandırıyor? Burada karşılaştır.`, inventur: `Ayda bir depoda ne olduğunu say.`, bestand: `Ne kaldı, ne sipariş etmelisin?`, ordner_amt: `Sağlık dairesi için her şey, göstermeye hazır.`, ordner_steuer: `Mali müşavirin için fişler ve listeler, göndermeye hazır.`, ordner_buch: `Muhasebecin için fişler ve listeler.`, personal: `Bugün kim çalışıyor, kaç saat?`, listen: `Tüm listeler bir bakışta, yazdırmak veya göndermek için.`, aktionen: `Sonunda paran eksik kalmadan kampanya planla.`, ok: `Anladım`, wieder: `Zeki açıklamalarını yeniden göster`, wiederOk: "Zeki her yeri ilk dokunuşta yeniden açıklayacak." },
-    mitmach: { tippHier: `Buraya dokun`, titel: "Zeki ile tur", ueberspringen: "Geç", uebung: "Sadece alıştırma – silinir", s0a: "Usta, fiş, fotoğraf, fatura: hepsini bana gönderebilirsin.", s0b: "Sadece tarifler için bir kez biraz zaman ayır.", s1: "Bu senin rakamın: Bugün sıfıra ulaşmak için bu kadar eksik.", s2: "Akşamları günün cirosunu buraya yazarsın. Dene: 800.", s3: "Bugün kaç kişi, kaç saat çalıştı? Bana bu kadarı yeter.", s3b: "Şimdi Kaydet'e dokun.", s9aNur: "Bunu sadece sen bilirsin.", s4: "Bugün bir şey bozuldu ya da çöpe gitti mi? Buraya yaz. Bu sana para kaybettirir.", s5: "Ekibin yemek yedi mi? Bir şey ikram ettin mi? Buraya yaz.", s6: "Günde iki kez sıcaklığı ölç. Denetim bunu görmek ister.", s7: "Bana cihazlarını söyledin. Sana temizlik planı hazırladım.", s8weg: "Faturaların fotoğrafını büroda çekersin. Buraya dokun.", s8: "Fatura mı geldi? Fotoğrafını çek, bitti. Gerisini ben okurum.", s8beispiel: "Böyle görünür. Sadece bir örnek, hiçbir şey kaydedilmez.", beispiel: "Örnek", s9a: (g) => `“${g}” içine ne kadar giriyor? Bunu sadece sen bilirsin.`, s9b: "Bu olmadan sadece tahmin ederim. Şimdi bir yemek gir.", s9c: (ok) => `Tart, sayıyı seç, sonra “${ok}” düğmesine dokun.`, s10: "Burada her yemeğin sana ne bıraktığını görürsün. Bir fiyata dokun.", s11weg: "Klasörlerin büroda. Mali müşavir klasörüne dokun.", s11: "Sadece e-postayı yaz. Listeler, PDF'ler, hepsini ben hazırlarım.", s12: "Listeyi, PDF'i ve CSV'yi zarfa koyarım. Sonunda Gönder'e sen dokunursun.", s13: "Her şeyi doldurursan, paranın nereye gittiğini burada tam görürsün.", s13leer: "Henüz boş, usta. Yaklaşık bir değer yeter.", s14: "Ben hep burada, yukarıdayım. Sorun varsa bana dokun.", lob: ["Aferin usta!", "Tam böyle.", "Süper!", "Tamam."], blattListe: "Liste", behaltenFrage: "Bu senin gerçek tarifin miydi? Kalsın mı?", behaltenJa: "Evet, kalsın", behaltenNein: "Hayır, alıştırmaydı", achtung: "Dikkat usta: Tüm fiyatlar ve yemekler şu an sadece tahmini.", rezeptJetzt: "Tarifi şimdi gir", spaeter: "Sonra", pflicht1: "Bir şey daha, usta. Bu önemli.", pflicht2: "Fatura mı? Fotoğraf. Tarif mi? Bir kez gir. Yoksa sadece tahminle hesaplarım.", verstanden: "Anladım" }, // Mitmach-Rundgang (28.10.2026)
-    schritte: { ziel: "Hedefin bu: Sıfıra ulaşmak için bu kadar ciro eksik.", kacheln: "Buraya girersin: ciro, çöp, soğutma, temizlik.", jetzt: "Şu an ne yapılacaksa burada yazar. Dokunman yeter.", leiste: "Aşağıdan bölümler arasında geçiş yaparsın.", menue: "Ana menüde büron var: yemek listesi, giderler, klasörler.", zeki: "Ben de hep burada, yukarıdayım. Bana dokun." },
+    kurz: { k1: "Bu ayki rakamın: kâra geçmek için bu kadar ciro eksik.", k2: `Cironu günde bir kez buraya yaz.`, k3: `Çöp, soğutma ve temizlik burada, aşağıda.`, k4: `Menü: yemeklerin ve her birinin sana bıraktığı.`, k5: `Menüde büro var: belediye, mali müşavir ve muhasebeci için her şey.` }, erst: { muell: `Atılan malzemeye dokun. Hemen ardından geri alabilirsin.`, kuehl: `Her soğutucuyu ölç ve değeri yaz.`, putzplan: `Bugün temizleneni işaretle.`, karte: `Yeşil: hedefin kalıyor. Sarı: sınırda. Kırmızı: çok ucuz.`, umsatzheute: `Cironu günde bir kez buraya yaz.`, ware: `Mutfakta malzemenin ve paranın nereye gittiğini burada görürsün.`, preisrunde: `Yeni fiyat değer mi, önceden hesapla.`, vergleich: `Hangi yemek sana en çok kazandırıyor? Burada karşılaştır.`, inventur: `Ayda bir depoda ne olduğunu say.`, bestand: `Ne kaldı, ne sipariş etmelisin?`, ordner_amt: `Sağlık dairesi için her şey, göstermeye hazır.`, ordner_steuer: `Mali müşavirin için fişler ve listeler, göndermeye hazır.`, ordner_buch: `Muhasebecin için fişler ve listeler.`, personal: `Bugün kim çalışıyor, kaç saat?`, listen: `Tüm listeler bir bakışta, yazdırmak veya göndermek için.`, aktionen: `Sonunda paran eksik kalmadan kampanya planla.`, ok: `Anladım`, wieder: `Zeki açıklamalarını yeniden göster`, wiederOk: "Zeki her yeri ilk dokunuşta yeniden açıklayacak." },
+    mitmach: { tippHier: `Buraya dokun`, titel: "Zeki ile tur", ueberspringen: "Geç", uebung: "Sadece alıştırma – silinir", s0a: "Usta, fiş, fotoğraf, fatura: hepsini bana gönderebilirsin.", s0b: "Sadece tarifler için bir kez biraz zaman ayır.", s1: "Bu senin rakamın: Bu ay kâra geçmek için bu kadar eksik.", s2: "Akşamları günün cirosunu buraya yazarsın. Dene: 800.", s3: "Bugün kaç kişi, kaç saat çalıştı? Bana bu kadarı yeter.", s3b: "Şimdi Kaydet'e dokun.", s9aNur: "Bunu sadece sen bilirsin.", s4: "Bugün bir şey bozuldu ya da çöpe gitti mi? Buraya yaz. Bu sana para kaybettirir.", s5: "Ekibin yemek yedi mi? Bir şey ikram ettin mi? Buraya yaz.", s6: "Günde iki kez sıcaklığı ölç. Denetim bunu görmek ister.", s7: "Bana cihazlarını söyledin. Sana temizlik planı hazırladım.", s8weg: "Faturaların fotoğrafını büroda çekersin. Buraya dokun.", s8: "Fatura mı geldi? Fotoğrafını çek, bitti. Gerisini ben okurum.", s8beispiel: "Böyle görünür. Sadece bir örnek, hiçbir şey kaydedilmez.", beispiel: "Örnek", s9a: (g) => `“${g}” içine ne kadar giriyor? Bunu sadece sen bilirsin.`, s9b: "Bu olmadan sadece tahmin ederim. Şimdi bir yemek gir.", s9c: (ok) => `Tart, sayıyı seç, sonra “${ok}” düğmesine dokun.`, s10: "Burada her yemeğin sana ne bıraktığını görürsün. Bir fiyata dokun.", s11weg: "Klasörlerin büroda. Mali müşavir klasörüne dokun.", s11: "Sadece e-postayı yaz. Listeler, PDF'ler, hepsini ben hazırlarım.", s12: "Listeyi, PDF'i ve CSV'yi zarfa koyarım. Sonunda Gönder'e sen dokunursun.", s13: "Her şeyi doldurursan, paranın nereye gittiğini burada tam görürsün.", s13leer: "Henüz boş, usta. Yaklaşık bir değer yeter.", s14: "Ben hep burada, yukarıdayım. Sorun varsa bana dokun.", lob: ["Aferin usta!", "Tam böyle.", "Süper!", "Tamam."], blattListe: "Liste", behaltenFrage: "Bu senin gerçek tarifin miydi? Kalsın mı?", behaltenJa: "Evet, kalsın", behaltenNein: "Hayır, alıştırmaydı", achtung: "Dikkat usta: Tüm fiyatlar ve yemekler şu an sadece tahmini.", rezeptJetzt: "Tarifi şimdi gir", spaeter: "Sonra", pflicht1: "Bir şey daha, usta. Bu önemli.", pflicht2: "Fatura mı? Fotoğraf. Tarif mi? Bir kez gir. Yoksa sadece tahminle hesaplarım.", verstanden: "Anladım" }, // Mitmach-Rundgang (28.10.2026)
+    schritte: { ziel: "Rakamın: Bu ay kâra geçmek için bu kadar ciro eksik.", kacheln: "Buraya girersin: ciro, çöp, soğutma, temizlik.", jetzt: "Şu an ne yapılacaksa burada yazar. Dokunman yeter.", leiste: "Aşağıdan bölümler arasında geçiş yaparsın.", menue: "Ana menüde büron var: yemek listesi, giderler, klasörler.", zeki: "Ben de hep burada, yukarıdayım. Bana dokun." },
     fertigFrage: "Usta, her şey anlaşıldı mı?", ja: "Evet, anladım", nochmal: "Bir daha göster", frage: "Bir sorum var", fragenTitel: "Çok sorulanlar:", fragePlatzhalter: "Ya da soruyu yaz …", abschicken: "Soruyu gönder", danke: "Sağ ol usta. Soruyu not ettim.", schliessen: "Bitti",
   },
   // Schloss: Code + Face ID (Entwurf 27.10.2026)
@@ -1152,7 +1152,7 @@ export default {
     pin: { titel: "Büro kodu", neu: "Yeni kod seç", nochmal: "Bir kez daha", falsch: "Yanlış kod", ungleich: "Aynı değil. Yeniden seç.", gesetzt: "Büro kodu kaydedildi", entfernt: "Büro kodu kaldırıldı", setzen: "Büro kodu belirle", aendern: "Büro kodunu değiştir", entfernen: "Kodu kaldır", ohne: "Kod yoksa herkes büroya girer.", mit: "Büro bir kodla korunuyor.", loeschen: "Rakamı sil", testphase: "Deneme aşaması: kodsuz. Herkes büroya ve personel moduna girer. Büyük pilottan önce tekrar aç.", testphaseAn: "Kodsuz deneme aşamasını aç", testphaseAus: "Kodu tekrar aç" },
     hilfeText: {
       allgemein: "Alttaki çubuk dükkânda gereken her şeye götürür. Hesap, kurulum ve listeler büroda.",
-      start: "Günün özeti. Büyük sayı, sıfıra kadar ne kadar ciro eksik olduğunu gösterir. Kırmızı: şimdi ilgilen. Önünde “≈“ varsa sayı tahminidir (malzeme veya kendi maaşın için) – açıklama büroda “Ay ve sayaç“ altında. Alış fiyatı yoksa uygulama %{richtsatz_wareneinsatz_pct} malzeme payıyla hesaplar (büfeler: %{richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct}, BMF 2025 sektör tablosu).",
+      start: "Günün özeti. Büyük sayı, bu ay kâra geçmek için ne kadar ciro eksik olduğunu gösterir. Kırmızı: şimdi ilgilen. Önünde “≈“ varsa sayı tahminidir (malzeme veya kendi maaşın için) – açıklama büroda “Ay ve sayaç“ altında. Alış fiyatı yoksa uygulama %{richtsatz_wareneinsatz_pct} malzeme payıyla hesaplar (büfeler: %{richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct}, BMF 2025 sektör tablosu).",
       muell: "Atılan ürüne dokun. Hemen ardından geri alabilirsin. Listeler ve tutarlar büroda.",
       kuehl: "Her soğutucuyu ölç ve değeri gir. Çok yüksekse ne yaptığını yaz ve sonra tekrar ölç.",
       putzplan: "Bugün temizlenenleri işaretle. İşaretle, liste güncel olsun. Planı büroda değiştirirsin.",
@@ -1164,10 +1164,10 @@ export default {
   // Entwickler B (Drei Ebenen, 15.10.2026): Dükkân “Bugün“ ve “Büroda açık“
   menueReferenz: { hinweis: "Malzemeler menüden. Miktarları, süreyi ve tarifin tamamını kontrol et." }, // 26.10.2026
   heute: { introGruss: "Merhaba, şef!", rezeptErinnerung: { frage: "Usta, tariflerini girdin mi?", knopf: "Tarif gir", stand: (n, g) => `${n}/${g} yemekte senin tarifin var.` }, bewegung: (b) => `dünden beri ${b}`,
-    nullKurz: "Sıfır noktası", zielKurz: "Hedef",
-    zielLinie: "sıfır + hedef kâr",
-    stufe: { bisNull: "Sıfıra kalan", bisZiel: "Hedefe kalan", ueberZiel: "Hedefin üstünde" },
-    blatt: { titel: "Bu ay", umsatz: "Bugüne kadar ciro", nullpunkt: "Sıfır için gereken", ziel: "Hedefin", buero: "Büroda devamı" }, // Lauf 2 (4d)
+    nullKurz: "Kâr başlangıcı", zielKurz: "Hedef",
+    zielLinie: "kâr çizgisi ve hedef kâr",
+    stufe: { bisNull: "Kâra kalan", bisZiel: "Hedefe kalan", ueberZiel: "Hedefin üstünde" },
+    blatt: { titel: "Bu ay", umsatz: "Bugüne kadar ciro", nullpunkt: "Masrafları çıkaran ciro", ziel: "Hedefin", buero: "Büroda devamı" }, // Lauf 2 (4d)
     fehlt: { miete: "Kirayı gir", personal: "Maaşları gir" }, tempoGut: (d) => `Planda · ${d}`, tempoKnapp: (b) => `Günde ${b} gerekli`, ohneKosten: "Sabit giderler eksik",
     kachel: { umsatz: "Bugünkü ciro", muell: "Bugünkü çöp", kuehlung: "Soğutma", putzen: "Temizlik" },
     ok: "Tamam", offenN: (n) => `${n} bekliyor`, jetztDran: "Şimdi sırada",
@@ -1449,7 +1449,7 @@ export default {
     punkte: (n) => `${n} puan`,
     trend: { hoch: (p) => `önceki döneme göre +%${p}`, runter: (p) => `önceki döneme göre −%${p}`, gleich: "önceki dönemle aynı", hochNeu: "yeni, önce hiçbir şey yoktu", keine: "önceki dönem yok" },
     satz: { belehrung: (l, n) => `${l}: ${n} hijyen eğitimi vadesi geldi`, kuehlAbw: (l, n) => `${l}: ${n} soğutma sapması açık`, kuehl: (l, n) => `${l}: ${n} soğutma turu eksik`, putz: (l, n) => `${l}: ${n} temizlik günü eksik`,
-      wareUeber: (l, p, b) => `${l}: malzeme maliyeti ${b} dükkânından ${p} puan yüksek`, minus: (l, e) => `${l}: sıfıra ${e}`, umsatzFehlt: (l, n) => `${l}: ${n} gün ciro girilmedi`, bestellen: (l, n) => `${l}: bugün ${n} ürün sipariş et`,
+      wareUeber: (l, p, b) => `${l}: malzeme maliyeti ${b} dükkânından ${p} puan yüksek`, minus: (l, e) => `${l}: kâra ${e}`, umsatzFehlt: (l, n) => `${l}: ${n} gün ciro girilmedi`, bestellen: (l, n) => `${l}: bugün ${n} ürün sipariş et`,
       inventurFehlt: (l) => `${l}: henüz sayım yok`, umsatzKeiner: (l) => `${l}: bu dönemde ciro yok`, gut: "Tüm dükkânlar: açık bir şey yok" },
     vergleich: "Karşılaştırma", vergleichAb: "Karşılaştırma için iki dükkân gerekir", keineLaeden: "Verisi olan dükkân yok", bericht: "Sahip raporu", datei: "Sahip", drucken: "Raporu yazdır", csv: "CSV", geteilt: "Rapor paylaşıldı",
     dok: { zahlKopf: (k) => `${k} (sayı)`, zahlen: "Dükkân başına rakamlar", hinweis: "≈ = tahmini (kılavuz fiyat, kılavuz değer veya tahmin). “eksik“ = dönemde veri yok. Yalnızca bu telefondaki dükkânlar, rakamlar uygulamadaki kayıtlardan.",

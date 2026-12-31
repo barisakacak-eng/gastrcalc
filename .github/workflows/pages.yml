@@ -111,6 +111,13 @@ jobs:
             grep -E "FEHLT|Error|Timeout|DOPPELTIPP" doppeltipp_browser.txt | tail -8 | while read -r l; do echo "::warning::doppeltipp_browser Versuch $versuch: $l"; done
           done
           tail -30 doppeltipp_browser.txt; exit 1
+      - name: Zeki nie verzerrt (Erststart und Laden, 2 Größen)
+        run: |
+          for versuch in 1 2; do
+            if DURCHLAUF_PORT=8873 python tests/zeki_nie_verzerrt_browser.py > zeki_verzerrt.txt 2>&1; then exit 0; fi
+            grep -E "FEHLT|Error|Timeout|ZEKI-VERZERRT" zeki_verzerrt.txt | tail -8 | while read -r l; do echo "::warning::zeki_verzerrt Versuch $versuch: $l"; done
+          done
+          tail -30 zeki_verzerrt.txt; exit 1
       - name: Einlesen rückgängig machen
         run: |
           for versuch in 1 2; do

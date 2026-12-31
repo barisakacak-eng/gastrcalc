@@ -152,7 +152,7 @@ async def main():
             await nav_hilfe.rundgang_weg(pg)  # 28.10.2026: der Mitmach-Rundgang endet erst mit „Verstanden“ (3 s) – vorher ging die alte Führung sofort zu
             # ---- Cockpit
             await bild("cockpit-leer")
-            html = await pg.content(); assert "Bis null" in html and "umsatzheute" in html and "appleiste" in html and "Umsatz im Monat" not in html  # Drei Ebenen: Monatskurve wohnt im Büro
+            html = await pg.content(); assert "Bis Gewinn" in html and "umsatzheute" in html and "appleiste" in html and "Umsatz im Monat" not in html  # Drei Ebenen: Monatskurve wohnt im Büro
             z = await pg.evaluate("(async () => { const m = await import('./js/zaehler.js'); return m.zaehler(window.__gastrocalc.stand); })()")
             assert z["stufe"] == 2 and z["keinUmsatz"] and z["quote"] > 0.05, {k: z[k] for k in ("stufe", "keinUmsatz", "quote")}
             # Drei Ebenen: fünf Reiter unten, kein Schnellknopf; ☰ öffnet ein Blatt mit großen Kacheln, ohne den Bildschirm neu zu zeichnen

@@ -32,15 +32,19 @@ export function zeitraumText(z) {
 }
 // Monat des Steuer-/Buchhalter-Pakets: gewählter Monat ("JJJJ-MM") oder der Vormonat
 // Persona-Test Wirt (27.10.2026): Buchhalter öffnete den leeren Vormonat, wenn der Laden erst in diesem Monat angelegt wurde – dann gilt der laufende Monat.
+// Steuerberater-Paket (31.12.2026, Stresstest Jahreswechsel): Im Januar und Februar wird das Vorjahr gebraucht, nicht das neue, fast leere Jahr.
+// Voreinstellung dann das Vorjahr – außer der Laden wurde erst im laufenden Jahr angelegt (dann gibt es kein Vorjahr). Der Pfeil führt weiter ins neue Jahr.
+export const steuerJahrStart = (H = heute(), angelegt = null) => { const jahr = H.slice(0, 4);
+  return H.slice(5, 7) <= "02" && !(typeof angelegt === "string" && angelegt.slice(0, 4) >= jahr) ? String(Number(jahr) - 1) : jahr; };
 export const paketZeitVon = (paketMonat = {}, art, H = heute(), angelegt = null) => { const vor = monatPlus(H.slice(0, 7), -1); const start = typeof angelegt === "string" && angelegt.slice(0, 7) > vor ? H.slice(0, 7) : vor;
-  return art === "steuer" ? jahrVon(paketMonat?.steuer || H.slice(0, 4), H) : monatVon((paketMonat?.[art] || start) + "-01"); }; // Steuerberater: Jahr (26.10.2026)
+  return art === "steuer" ? jahrVon(paketMonat?.steuer || steuerJahrStart(H, angelegt), H) : monatVon((paketMonat?.[art] || start) + "-01"); }; // Steuerberater: Jahr (26.10.2026)
 
 
 // ---------- Kachelstand für die Büro-Startseite ----------
 export function ordnerKachelStand(stand, { datum: H = heute() } = {}) {
   const a = ordnerAmt(stand, zeitraumFuer("monat", { datum: H }), { datum: H });
   const vm = monatVon(monatPlus(H.slice(0, 7), -1) + "-01");
-  const jz = jahrVon(H.slice(0, 4), H);
+  const jz = jahrVon(steuerJahrStart(H, stand?.angelegt), H);
   const s = imTakt(stand, "paket:steuer:" + jz.von, () => monatsPaket(stand, jz, "steuer")); const b = imTakt(stand, "paket:buch:" + vm.von, () => monatsPaket(stand, vm, "buch")); // W2-T-Regeln, je Bild einmal gerechnet
   return {
     amt: { farbe: a.vollstaendig === a.gesamt ? "gruen" : a.vollstaendig ? "gelb" : "rot", text: t("ordner.kachelVon", a.vollstaendig, a.gesamt) },

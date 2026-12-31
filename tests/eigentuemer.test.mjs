@@ -122,7 +122,7 @@ test("Satz: Pflichten vor Geld vor Lager, höchstens ein Satz, Ziel = der Laden"
   // 3. gleiche Quote: Minus bis null kommt vor dem Lager
   const b3 = laden("Laden Zwei", "b", (x) => { for (const n of x.tagesnotizen) n.umsatz = Math.round(n.umsatz * 0.3); }); putzFuellen(b3, z);
   s = E.eigentuemerUhrzeit(wurzelMit(a, b3), WOCHE, { H, K });
-  assert.equal(s.art, "minus", JSON.stringify(s)); assert.equal(s.laden, "b"); assert.match(s.text, /^Laden Zwei: ≈ .*€ bis null$/);
+  assert.equal(s.art, "minus", JSON.stringify(s)); assert.equal(s.laden, "b"); assert.match(s.text, /^Laden Zwei: ≈ .*€ bis zum Gewinn$/); // 31.12.2026: „Ab hier Gewinn“ statt „null“
   // 4. Lager: ohne Inventur, aber mit Umsatz
   const a4 = laden("Laden Eins", "a", (x) => { x.inventuren = []; x.lieferungen = []; x.verkaeufe = []; x.aktionen = []; }); putzFuellen(a4, z);
   s = E.eigentuemerUhrzeit(wurzelMit(a4), WOCHE, { H, K });

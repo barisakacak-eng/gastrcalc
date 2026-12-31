@@ -7,7 +7,7 @@ const lm = (n, a, b, c) => { const x = Math.abs(Number(n)); if (!Number.isFinite
 
 export default {
   // Euro-Zähler (übersetzt 27.10.2026)
-  nutzen: {"start":"Od pierwszego wpisu odpadów","titel":"Oszczędność tygodniowo","laueft": (ab) => `Pomiar trwa od ${ab}`,"stufe":{"bisNull":"Do zera","bisZiel":"Do celu","ueberZiel":"Powyżej celu"},"ohneKosten":"Brak kosztów","art":{"muell":"Odpady","preis":"Cena","lager":"Magazyn","papier":"Papiery","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Zmierz jeszcze raz","rundgangOffen":"Kontynuuj obchód","rundgang":"Obchód chłodzenia","putzen":"Sprzątanie","sicherung":"Zrób kopię","abschluss":"Zamknij dzień","selbst":"Wpisz swoją recepturę","einkauf":"Wpisz ceny zakupu","rezepte":"Zważ receptury"}},
+  nutzen: {"start":"Od pierwszego wpisu odpadów","titel":"Oszczędność tygodniowo","laueft": (ab) => `Pomiar trwa od ${ab}`,"stufe":{"bisNull":"Do zysku","bisZiel":"Do celu","ueberZiel":"Powyżej celu"},"ohneKosten":"Brak kosztów","art":{"muell":"Odpady","preis":"Cena","lager":"Magazyn","papier":"Papiery","schwund":"Suspected loss"},"aktion":{"kuehlAlarm":"Zmierz jeszcze raz","rundgangOffen":"Kontynuuj obchód","rundgang":"Obchód chłodzenia","putzen":"Sprzątanie","sicherung":"Zrób kopię","abschluss":"Zamknij dzień","selbst":"Wpisz swoją recepturę","einkauf":"Wpisz ceny zakupu","rezepte":"Zważ receptury"}},
   app: { name: "GastroCash", entwurf: "Wersja testowa" },
 
   allgemein: {
@@ -636,18 +636,18 @@ export default {
     nachweis: "Lista do kontroli", nachweisTitel: "Dowód sprzątania", nachweisHinweis: "Ostatnie 30 dni. Urzędy zalecają przechowywać listy co najmniej 12 miesięcy.", nachweisLeer: "Jeszcze nic nie odhaczone.", drucken: "Drukuj albo zapisz jako PDF",
     geraete: { grill_spiess: "Grill do kebaba", fritteuse: "Frytkownica", pizzaofen: "Piec do pizzy", saladette: "Saladetta", kuehlschrank: "Lodówka", tiefkuehler: "Zamrażarka", abzug: "Okap", schneidemaschine: "Krajalnica", eismaschine: "Maszyna do lodów", kaffeemaschine: "Ekspres do kawy", wc_gaeste: "WC dla gości", lager: "Magazyn", muell: "Miejsce na śmieci" } },
   cockpit: {
-    bisNullFehlen: "Brakuje do zera", ueberNull: "Ponad zero w miesiącu", zielOhneKosten: "Wpisz swoje koszty stałe, wtedy aplikacja policzy twój cel na miesiąc.", zielErreicht: "Miesiąc jest pokryty. Wszystko ponad to zostaje tobie.", zielSatz: "Tyle utargu potrzebujesz jeszcze w tym miesiącu, żeby pokryć wszystkie koszty.", umsatzImMonat: "Utarg w miesiącu", vonZiel: (z) => `z celu ${z}`, zielKurz: "Cel", wareHeute: "Koszt towaru dziś", muellHeute: "Śmieci dziś",
-    zielStufe: { bisNull: () => "Brakuje do zera", bisZiel: (g) => `Brakuje do celu (+ ${g} % zysku)`, ueberZiel: () => "Ponad cel w miesiącu" }, zielSatzStufe: { bisNull: () => "Tyle utargu brakuje, żeby pokryć twoje koszty do dziś. Potem liczy się twój zysk docelowy.", bisZiel: (g) => `Twoje koszty do dziś są pokryte. Teraz liczy się twój cel: ${g} % zysku z utargu miesiąca.`, ueberZiel: () => "Koszty pokryte, zysk docelowy osiągnięty. Wszystko ponad to zostaje tobie." }, nullKurz: "Zero",
+    bisNullFehlen: "Do zysku brakuje", ueberNull: "Powyżej progu zysku w miesiącu", zielOhneKosten: "Wpisz swoje koszty stałe, wtedy aplikacja policzy twój cel na miesiąc.", zielErreicht: "Miesiąc jest pokryty. Wszystko ponad to zostaje tobie.", zielSatz: "Tyle utargu potrzebujesz jeszcze w tym miesiącu, żeby pokryć wszystkie koszty.", umsatzImMonat: "Utarg w miesiącu", vonZiel: (z) => `z celu ${z}`, zielKurz: "Cel", wareHeute: "Koszt towaru dziś", muellHeute: "Śmieci dziś",
+    zielStufe: { bisNull: () => "Do zysku brakuje", bisZiel: (g) => `Brakuje do celu (+ ${g} % zysku)`, ueberZiel: () => "Ponad cel w miesiącu" }, zielSatzStufe: { bisNull: () => "Tyle utargu brakuje, żeby pokryć twoje koszty w tym miesiącu. Od tego miejsca zarabiasz.", bisZiel: (g) => `Twoje koszty do dziś są pokryte. Teraz liczy się twój cel: ${g} % zysku z utargu miesiąca.`, ueberZiel: () => "Koszty pokryte, zysk docelowy osiągnięty. Wszystko ponad to zostaje tobie." }, nullKurz: "Zysk od",
     tempoGut: (d) => `Zgodnie z planem: w tym tempie osiągniesz to ${d}.`, tempoKnapp: (b) => `W tym tempie nie wystarczy. Potrzeba: ${b} dziennie.`,
     sprueche: ["Kosz nie jest głodny. Nie musimy go karmić.", "Mniej kroić, mniej wyrzucać, mniej przeklinać.", "Dobre przygotowanie zostawia kosz bez roboty.", "Niektóre resztki kosztują więcej, niż na to wyglądają.", "Warto zajrzeć do kosza. Choć widok bywał ładniejszy.", "Nawet ostatnia główka sałaty zasługuje na plan.", "Najpierw zobacz, ile trzeba. Potem przygotowuj.", "Mniej w koszu, więcej zostaje w lokalu.", "Pełny talerz jest dobry. Równa porcja jest lepsza.", "Waga to nie wróg. Po prostu nie zna wymówek.", "Jedna łyżka więcej brzmi niewinnie. Zakupy to poczują.", "Równe porcje dają spokój za ladą.", "Koszt towaru zaczyna się też od ręki przy chochli.", "Dobra porcja nie musi być ogromna.", "Cena pasuje, jeśli po sprzedaży coś jeszcze zostaje.", "Zakupy droższe? To cena zasługuje na drugie spojrzenie.", "Karta może być stara. Ceny lepiej nie.", "Wyczucie dobrze przyprawia. Ceny lepiej przeliczyć.", "Dobry zespół widzi, kiedy ktoś potrzebuje chwili oddechu.", "Miłe słowo nic nie kosztuje. A zostaje w pamięci.", "Niektórzy przychodzą dla jedzenia. Wracają dla was.", "Po zamknięciu liczy się też, kto pomógł.", "Ostatnie zamówienie wydane. Teraz możesz usiąść.", "Nie każdy dzień idzie gładko. Ciasto też nie zawsze.", "Dużo dziś udźwignąłeś. Nie tylko skrzynki z napojami.", "Lokal jest mały. Praca za nim – nie.", "Dziś było głośno. Ale lokal dalej stoi.", "Czasem fajrant to najlepsza pozycja w karcie.", "Nikt nie widzi każdego szczegółu. Ty tak. I to widać.", "Jutro dalej. Teraz najpierw buty z nóg."],
     umsatzWoche: "Utarg tydzień", zurVorwoche: (p) => `${p} % do poprzedniego tygodnia`, umsatzLeer: "Wpisz pierwszy utarg dnia", tonneWoche: "Kosz tydzień", tonneLeer: "Jeszcze nic nie wyrzucone", wareneinsatz: "Koszt towaru", karteFehlt: "Brak karty", genauerAbwiegen: "Dokładniej będzie, jak zważysz", ziel: (p) => `Cel ${p} %`, einrichten: "skonfiguruj", branchenMeldung: (n) => `Zaktualizowano ${n} ${lm(n, "przepis", "przepisy", "przepisów")} wartościami branżowymi. Twoje własne wartości zostają.`,
-    bisNull: (m) => `Brakuje do zera (${m})`,
+    bisNull: (m) => `Do zysku brakuje (${m})`,
     verdient: (m) => `Zarobione (${m})`,
-    nullErreicht: "Zero osiągnięte",
+    nullErreicht: "Odtąd zysk",
     nullErreichtText: "Od dziś pracujesz na siebie. Wszystkie koszty miesiąca są pokryte.",
     seitArbeitest: (d) => `Od ${d} pracujesz na siebie`,
-    nullAm: (d) => `Zero prawdopodobnie ${d}`,
-    reichtNicht: "W tym tempie w tym miesiącu nie dojdziesz do zera.",
+    nullAm: (d) => `Zysk prawdopodobnie od ${d}`,
+    reichtNicht: "W tym tempie w tym miesiącu nie dojdziesz do zysku.",
     keinUmsatz: "Wpisz swój pierwszy utarg dnia, wtedy licznik ruszy.",
     unvollstaendig: "Koszty niepełne – licznik liczy tylko to, co jest wpisane.",
     kalkulatorischSatz: "Wszystkie kwoty są wyliczone, to nie stan konta.",
@@ -684,9 +684,9 @@ export default {
     tueren: { karte: "Karta", kosten: "Koszty", laeden: "Lokale", belege: "Rachunki", listen: "Listy" },
     tagAbschliessen: "Zamknij dzień",
     tagAbgeschlossen: (z) => `Dzień zamknięty o ${z}`,
-    bandKnapp: (b) => `Idzie, ale na styk: jeszcze ${b} utargu do zera.`,
+    bandKnapp: (b) => `Idzie, ale na styk: jeszcze ${b} utargu do zysku.`,
     bandRot: "Jeśli tak dalej pójdzie, miesiąc zostanie na minusie. Zobacz ceny i kosz.",
-    bandGruen: "Ponad zero. Od teraz zarabiasz.",
+    bandGruen: "Koszty pokryte. Odtąd zysk.",
     entwurfKurz: "Test",
   },
 
@@ -702,17 +702,17 @@ export default {
     unter: (m, a, b) => `${m} · dzień otwarcia ${a} z ${b}`,
     strecke: "Twoja droga przez miesiąc",
     heute: "dziś",
-    null: "zero",
+    null: "zysk",
     jederTag: (u, d) => `Każdy dzień z utargiem ${u} przybliża cię o ${d}.`,
     legendeStrecke: "Czerwony: koszty stałe otwarte. Żółty: na styk. Zielony: zarobione.",
     wennSoWeiter: "Jeśli tak dalej pójdzie",
-    nullAm: "Zero w dniu",
+    nullAm: "Zysk od",
     nieDiesenMonat: "nie w tym miesiącu",
     monatsende: "Koniec miesiąca prawdopodobnie",
     tagesschnitt: "Średnia dzienna do tej pory (po towarze)",
-    noetig: "Potrzeba dziennie do zera",
+    noetig: "Potrzeba dziennie do zysku",
     tageskosten: "Koszty na dzień otwarcia",
-    nochKeinSchnitt: "Po pierwszym utargu dnia zobaczysz tu, kiedy dojdziesz do zera.",
+    nochKeinSchnitt: "Po pierwszym dziennym utargu zobaczysz tu, od kiedy masz zysk.",
     gestern: "Tak było wczoraj",
     naeher: (b) => `Dziś o ${b} bliżej.`,
     weiterWeg: (b) => `Dziś o ${b} dalej.`,
@@ -748,7 +748,7 @@ export default {
   },
 
   lieferTag: { davon: "w tym dostawy", provision: "Prowizja", zuViel: "Dostawy są wyższe niż utarg." },
-  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Sprawdź: stawka, godziny lub osoby za wysokie.", umsatzLeer: "Najpierw wpisz utarg.", heute: "Personel dziś", zusammen: "razem", pers: "os.", kompaktKosten: (s, b) => `${s} brutto/godz. · kosztuje cię ≈ ${b}`, satzErst: "brutto · tylko za pierwszym razem", satzAendern: "brutto · obowiązuje od dziś", satzFehlt: "Brakuje stawki godzinowej.", normalFrage: "Czy to normalny dzień dla twojego zespołu?", normalJa: "Dobrze. Od teraz zero liczy te płace każdego dnia. Dlatego teraz brakuje więcej.", normalNein: "Dobrze. Dziś się liczy, ale nie liczę z tym dalej.", abwFrage: "Czy ktoś z pracowników był w tym miesiącu chory albo na urlopie?", abwWer: "Ile dni? I tak im płacisz.", tage: "dni", modell: { stunde: "Za godzinę", monat: "Stała co miesiąc" }, monatBrutto: "Brutto miesięcznie", monatHinweis: "Liczy się co miesiąc jako koszt stały. Nie pytamy już codziennie.", frage: "Byli dziś pracownicy?", wer: "Kto był? Ustaw godziny.", std: "godz.", satz: "Brutto za godzinę", summe: (b) => `Kosztuje cię dziś: ${b}`, brutto: (b) => `${b} brutto, plus część pracodawcy`, art: { angestellt: "Na etacie", minijob: "Minijob" }, summeOffen: "Brak stawki i rodzaju", weitere: "kolejna osoba", person: (n) => `Pracownik ${n}`, fertig: "Gotowe" },
+  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Sprawdź: stawka, godziny lub osoby za wysokie.", umsatzLeer: "Najpierw wpisz utarg.", heute: "Personel dziś", zusammen: "razem", pers: "os.", kompaktKosten: (s, b) => `${s} brutto/godz. · kosztuje cię ≈ ${b}`, satzErst: "brutto · tylko za pierwszym razem", satzAendern: "brutto · obowiązuje od dziś", satzFehlt: "Brakuje stawki godzinowej.", normalFrage: "Czy to normalny dzień dla twojego zespołu?", normalJa: "Dobrze. Od teraz liczę codziennie z tymi płacami. Dlatego do zysku brakuje więcej utargu.", normalNein: "Dobrze. Dziś się liczy, ale nie liczę z tym dalej.", abwFrage: "Czy ktoś z pracowników był w tym miesiącu chory albo na urlopie?", abwWer: "Ile dni? I tak im płacisz.", tage: "dni", modell: { stunde: "Za godzinę", monat: "Stała co miesiąc" }, monatBrutto: "Brutto miesięcznie", monatHinweis: "Liczy się co miesiąc jako koszt stały. Nie pytamy już codziennie.", frage: "Byli dziś pracownicy?", wer: "Kto był? Ustaw godziny.", std: "godz.", satz: "Brutto za godzinę", summe: (b) => `Kosztuje cię dziś: ${b}`, brutto: (b) => `${b} brutto, plus część pracodawcy`, art: { angestellt: "Na etacie", minijob: "Minijob" }, summeOffen: "Brak stawki i rodzaju", weitere: "kolejna osoba", person: (n) => `Pracownik ${n}`, fertig: "Gotowe" },
   muell: { personalEintragen: "Wpisz posiłek pracownika",
     zeki: { ausgegeben: "Co dziś postawiłeś?", start: "Co dziś poszło do kosza?", weiter: "Coś jeszcze do kosza?", personal: "Co zjadł twój zespół?", bruch: "Co się zepsuło lub stłukło?" },
     grund: { ausgegeben: "Na koszt firmy", roh: "Towar", personal: "Personel", bruch: "Uszkodzone" }, nichtsGefunden: "Nic nie znaleziono. Napisz inaczej albo wybierz „Zważone wiadro”.",
@@ -852,8 +852,8 @@ export default {
     knopf: "Zamknij dzień",
     geschafft: "Dzień zaliczony",
     zaehlerHeute: "Licznik dziś",
-    naeher: (b, n) => n === null ? `O ${b} bliżej zera.` : `O ${b} bliżej zera. ${n}`,
-    weiterWeg: (b) => `O ${b} dalej od zera. Jutro znowu.`,
+    naeher: (b, n) => n === null ? `O ${b} bliżej zysku.` : `O ${b} bliżej zysku. ${n}`,
+    weiterWeg: (b) => `O ${b} dalej od zysku. Jutro znowu.`,
     nochTage: (n) => n === 1 ? "Jeszcze 1 dzień otwarcia do tego, jeśli tak zostanie." : `Jeszcze ${n} ${lm(n, "dzień", "dni", "dni")} otwarcia do tego, jeśli tak zostanie.`,
     umsatzNetto: "Utarg netto",
     bleibt: "z tego zostaje po towarze",
@@ -1067,9 +1067,9 @@ export default {
   // Inwentaryzacja (punkt 3)
   // Rundgang mit Zeki (Entwurf 26.10.2026)
   rundgang: {
-    kurz: { k1: `This is your number for today: sales still missing to break even.`, k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
-    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "This is your number: how much you still need today to break even.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
-    schritte: { ziel: "To twój cel: tyle obrotu brakuje do zera.", kacheln: "Tu wpisujesz: obrót, odpady, chłodzenie, sprzątanie.", jetzt: "Tu widzisz, co jest teraz do zrobienia. Wystarczy dotknąć.", leiste: "Na dole przełączasz się między sekcjami.", menue: "W menu jest twoje biuro: dania, koszty, foldery.", zeki: "A ja jestem zawsze tu na górze. Dotknij mnie." },
+    kurz: { k1: "Twoja liczba na ten miesiąc: tyle utargu brakuje do zysku.", k2: `Enter your sales here once a day.`, k3: `Waste, cooling and cleaning are down here.`, k4: `Menu: your dishes and what each one leaves you.`, k5: `The office is in the menu: everything for authorities and accountants.` }, erst: { muell: `Tap the item you throw away. You can undo right after.`, kuehl: `Measure each fridge and enter the value.`, putzplan: `Tick off what was cleaned today.`, karte: `Green: your target remains. Yellow: tight. Red: too cheap.`, umsatzheute: `Enter your sales here once a day.`, ware: `See where stock and money disappear in the kitchen.`, preisrunde: `Work out first whether a new price pays off.`, vergleich: `Which dishes earn you most? Compared here.`, inventur: `Count once a month what is in stock.`, bestand: `What is left, and what do you need to order?`, ordner_amt: `Everything for the health office, ready to show.`, ordner_steuer: `Receipts and lists for your tax adviser, ready to send.`, ordner_buch: `Receipts and lists for your bookkeeper.`, personal: `Who works today, and how many hours?`, listen: `All lists at a glance, to print or send.`, aktionen: `Plan offers without losing money in the end.`, ok: `Got it`, wieder: `Show Zeki's explanations again`, wiederOk: "Zeki will explain each screen again on the first tap." },
+    mitmach: { tippHier: `Tap here`, titel: "Tour with Zeki", ueberspringen: "Skip", uebung: "Practice only – will be deleted", s0a: "Boss, receipts, photos, bills: you can send me everything.", s0b: "Only the recipes: take a short moment for them once.", s1: "To twoja liczba: tyle brakuje w tym miesiącu do zysku.", s2: "In the evening you type today's sales here. Try: 800.", s3: "How many worked today, how many hours? That's all I need.", s3b: "Now tap Save.", s9aNur: "Only you know that.", s4: "Did something break or go to waste today? Put it here. It costs money.", s5: "Did your team eat, or did you give something away? Enter it here.", s6: "Temperature twice a day. The authorities want to see that.", s7: "You told me your appliances. I made your cleaning plan.", s8weg: "You photograph bills in the office. Tap here.", s8: "Got a bill? Take a photo, done. I'll read out the rest.", s8beispiel: "This is how it looks. Just an example, nothing saved.", beispiel: "Example", s9a: (g) => `How much goes into “${g}”? Only you know that.`, s9b: "Without it I'm only guessing. Enter one dish, now.", s9c: (ok) => `Weigh it, pick the number, then tap “${ok}”.`, s10: "Here you see what each dish leaves you. Tap a price.", s11weg: "Your folders are in the office. Tap tax advisor.", s11: "Just enter the email. Lists, PDFs, I'll get everything ready.", s12: "I pack the list, PDF and CSV. In the end you tap Send yourself.", s13: "Once everything is filled in, you see exactly where your money goes.", s13leer: "Still empty, boss. Roughly is fine.", s14: "And I'm always up here. Questions? Tap me.", lob: ["Well done, boss!", "Exactly.", "Great!", "Good."], blattListe: "List", behaltenFrage: "Was that your real recipe? Keep it?", behaltenJa: "Yes, keep it", behaltenNein: "No, just practice", achtung: "Careful, boss: all prices and dishes are only estimated right now.", rezeptJetzt: "Enter recipe now", spaeter: "Later", pflicht1: "One more thing, boss. This matters.", pflicht2: "Bill? Photo. Recipe? Enter it once. Otherwise I only calculate with estimates.", verstanden: "Got it" }, // Mitmach-Rundgang (28.10.2026) – Übersetzung offen, vorerst Englisch
+    schritte: { ziel: "Twoja liczba: tyle utargu brakuje w tym miesiącu do zysku.", kacheln: "Tu wpisujesz: obrót, odpady, chłodzenie, sprzątanie.", jetzt: "Tu widzisz, co jest teraz do zrobienia. Wystarczy dotknąć.", leiste: "Na dole przełączasz się między sekcjami.", menue: "W menu jest twoje biuro: dania, koszty, foldery.", zeki: "A ja jestem zawsze tu na górze. Dotknij mnie." },
     fertigFrage: "Szefie, wszystko jasne?", ja: "Tak, wszystko jasne", nochmal: "Pokaż jeszcze raz", frage: "Mam pytanie", fragenTitel: "O to często pytają:", fragePlatzhalter: "Albo napisz swoje pytanie …", abschicken: "Wyślij pytanie", danke: "Dzięki, szefie. Zapamiętam to pytanie.", schliessen: "Gotowe",
   },
   // Schloss: Code + Face ID (Entwurf 27.10.2026)
@@ -1157,7 +1157,7 @@ export default {
     pin: { titel: "Kod biura", neu: "Wybierz nowy kod", nochmal: "Jeszcze raz", falsch: "Zły kod", ungleich: "Nie zgadza się. Wybierz ponownie.", gesetzt: "Kod biura zapisany", entfernt: "Kod biura usunięty", setzen: "Ustaw kod biura", aendern: "Zmień kod biura", entfernen: "Usuń kod", ohne: "Bez kodu każdy wejdzie do biura.", mit: "Biuro jest chronione kodem.", loeschen: "Usuń cyfrę", testphase: "Faza testów: bez kodu. Każdy wejdzie do biura i do trybu personelu. Przed dużym pilotażem włącz kod ponownie.", testphaseAn: "Włącz fazę testów bez kodu", testphaseAus: "Włącz kod ponownie" },
     hilfeText: {
       allgemein: "Pasek na dole prowadzi do wszystkiego, czego potrzebujesz w lokalu. Liczenie, ustawienia i listy są w biurze.",
-      start: "Dzień w skrócie. Duża liczba pokazuje, ile obrotu brakuje do zera. Czerwone znaczy: zajmij się tym teraz. „≈” z przodu oznacza szacunek (towar lub twoja pensja) – wyjaśnienie w biurze pod „Miesiąc i licznik”. Bez cen zakupu aplikacja liczy {richtsatz_wareneinsatz_pct} % towaru (bary: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, tabele BMF 2025).",
+      start: "Dzień w skrócie. Duża liczba pokazuje, ile obrotu brakuje w tym miesiącu do zysku. Czerwone znaczy: zajmij się tym teraz. „≈” z przodu oznacza szacunek (towar lub twoja pensja) – wyjaśnienie w biurze pod „Miesiąc i licznik”. Bez cen zakupu aplikacja liczy {richtsatz_wareneinsatz_pct} % towaru (bary: {richtsatz_wareneinsatz_min_pct}–{richtsatz_wareneinsatz_max_pct} %, tabele BMF 2025).",
       muell: "Dotknij towaru, który idzie do kosza. Zaraz potem możesz cofnąć. Listy i kwoty są w biurze.",
       kuehl: "Zmierz każde miejsce chłodzenia i wpisz wartość. Jeśli jest za wysoka, zapisz, co robisz, i zmierz później jeszcze raz.",
       putzplan: "Odhacz, co dziś posprzątano. Odhacz, a lista jest aktualna. Plan zmieniasz w biurze.",
@@ -1168,10 +1168,10 @@ export default {
       buero: "Tu są wszystkie rachunki, listy i ustawienia. Teczki dajesz urzędowi, doradcy podatkowemu lub księgowemu." } },
   menueReferenz: { hinweis: "Składniki z karty. Sprawdź ilości, czas przygotowania i cały przepis." }, // 26.10.2026
   heute: { introGruss: "Cześć, szefie!", rezeptErinnerung: { frage: "Szefie, wpisałeś już swoje przepisy?", knopf: "Wpisz przepis", stand: (n, g) => `${n} z ${g} dań ma twój przepis.` }, bewegung: (b) => `od wczoraj ${b}`,
-    nullKurz: "Zero przy", zielKurz: "Cel",
-    zielLinie: "zero + zysk docelowy",
-    stufe: { bisNull: "Do zera brakuje", bisZiel: "Do celu", ueberZiel: "Ponad cel" },
-    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Needed to reach zero", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
+    nullKurz: "Zysk od", zielKurz: "Cel",
+    zielLinie: "próg zysku i zysk docelowy",
+    stufe: { bisNull: "Do zysku brakuje", bisZiel: "Do celu", ueberZiel: "Ponad cel" },
+    blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Koszty pokryte przy", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
     fehlt: { miete: "Wpisz czynsz", personal: "Wpisz pensje" }, tempoGut: (d) => `W planie · ${d}`, tempoKnapp: (b) => `Potrzeba ${b} / dzień`, ohneKosten: "Brak stałych kosztów",
     kachel: { umsatz: "Utarg dziś", muell: "Odpady dziś", kuehlung: "Chłodzenie", putzen: "Sprzątanie" },
     ok: "OK", offenN: (n) => `${n} otwarte`, jetztDran: "Teraz",
@@ -1467,7 +1467,7 @@ export default {
     punkte: (n) => n === "1" ? "1 punkt" : `${n} pkt`,
     trend: { hoch: (p) => `+${p} % do poprzedniego okresu`, runter: (p) => `−${p} % do poprzedniego okresu`, gleich: "jak w poprzednim okresie", hochNeu: "nowe, wcześniej nic", keine: "brak poprzedniego okresu" },
     satz: { belehrung: (l, n) => `${l}: ${n} ${n === 1 ? "szkolenie do zrobienia" : "szkolenia do zrobienia"}`, kuehlAbw: (l, n) => `${l}: ${n} ${n === 1 ? "odchylenie chłodzenia otwarte" : "odchylenia chłodzenia otwarte"}`, kuehl: (l, n) => `${l}: brak ${n} ${n === 1 ? "obchodu chłodzenia" : "obchodów chłodzenia"}`, putz: (l, n) => `${l}: brak ${n} ${n === 1 ? "dnia sprzątania" : "dni sprzątania"}`,
-      wareUeber: (l, p, b) => `${l}: koszt towaru ${p} pkt powyżej ${b}`, minus: (l, e) => `${l}: ${e} do zera`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "dzień" : "dni"} bez wpisu obrotu`, bestellen: (l, n) => `${l}: zamów ${n} ${n === 1 ? "towar" : "towarów"} dziś`,
+      wareUeber: (l, p, b) => `${l}: koszt towaru ${p} pkt powyżej ${b}`, minus: (l, e) => `${l}: ${e} do zysku`, umsatzFehlt: (l, n) => `${l}: ${n} ${n === 1 ? "dzień" : "dni"} bez wpisu obrotu`, bestellen: (l, n) => `${l}: zamów ${n} ${n === 1 ? "towar" : "towarów"} dziś`,
       inventurFehlt: (l) => `${l}: jeszcze brak inwentaryzacji`, umsatzKeiner: (l) => `${l}: brak obrotu w okresie`, gut: "Wszystkie lokale: nic otwartego" },
     vergleich: "Porównanie", vergleichAb: "Porównanie od dwóch lokali", keineLaeden: "Brak lokalu z danymi", bericht: "Raport właściciela", datei: "Wlasciciel", drucken: "Drukuj raport", csv: "CSV", geteilt: "Raport udostępniony",
     dok: { zahlKopf: (k) => `${k} (number)`, zahlen: "Wskaźniki według lokalu", hinweis: "≈ = szacunek (ceny orientacyjne, wartość orientacyjna lub szacunek). „brak” = brak danych w okresie. Tylko lokale na tym telefonie, liczby z wpisów w aplikacji.",
