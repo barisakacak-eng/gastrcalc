@@ -642,7 +642,7 @@ export default {
     nullErreichtText: "Từ hôm nay sếp làm cho chính mình. Mọi chi phí của tháng đã đủ.",
     seitArbeitest: (d) => `Từ ngày ${d} sếp làm cho chính mình`,
     nullAm: (d) => `Dự kiến có lời từ ngày ${d}`,
-    reichtNicht: "Với tốc độ này tháng này chưa có lời.",
+    reichtNicht: "Với tốc độ này tháng này sẽ không kịp có lời.",
     keinUmsatz: "Ghi doanh thu ngày đầu tiên, bộ đếm sẽ bắt đầu chạy.",
     unvollstaendig: "Chi phí chưa đủ – bộ đếm chỉ tính những gì đã điền.",
     kalkulatorischSatz: "Mọi số tiền đều là số tính toán, không phải số dư tài khoản.",
@@ -743,7 +743,7 @@ export default {
   },
 
   lieferTag: { davon: "trong đó giao hàng", provision: "Hoa hồng", zuViel: "Giao hàng nhiều hơn tổng doanh thu." },
-  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Sếp kiểm tra lại: lương, giờ hoặc số người quá cao.", umsatzLeer: "Sếp nhập doanh thu trước nhé.", heute: "Nhân viên hôm nay", zusammen: "tổng cộng", pers: "người", kompaktKosten: (s, b) => `${s} lương gộp/giờ · tốn ≈ ${b}`, satzErst: "lương gộp · chỉ lần đầu", satzAendern: "lương gộp · áp dụng từ hôm nay", satzFehlt: "Còn thiếu lương theo giờ.", normalFrage: "Hôm nay có phải ngày bình thường của đội không, sếp?", normalJa: "Được. Từ giờ tôi tính mỗi ngày với mức lương này. Vì vậy còn thiếu nhiều doanh thu hơn mới có lời.", normalNein: "Dạ. Hôm nay vẫn tính, nhưng em không dùng để tính tiếp.", abwFrage: "Tháng này có nhân viên nào ốm hay nghỉ phép không?", abwWer: "Bao nhiêu ngày? Sếp vẫn phải trả lương.", tage: "ngày", modell: { stunde: "Theo giờ", monat: "Cố định theo tháng" }, monatBrutto: "Lương gộp mỗi tháng", monatHinweis: "Tính mỗi tháng là chi phí cố định. Không hỏi hằng ngày nữa.", frage: "Hôm nay có nhân viên không?", wer: "Ai đã làm? Chỉnh số giờ.", std: "giờ", satz: "Lương gộp mỗi giờ", summe: (b) => `Hôm nay sếp tốn: ${b}`, brutto: (b) => `${b} lương gộp, cộng phần chủ phải đóng`, art: { angestellt: "Chính thức", minijob: "Minijob" }, summeOffen: "Còn thiếu lương và loại", weitere: "thêm người", person: (n) => `Nhân viên ${n}`, fertig: "Xong" },
+  teamTag: { von: "Start", bis: "End", stdZusammen: "hrs total",  unplausibel: "Sếp kiểm tra lại: lương, giờ hoặc số người quá cao.", umsatzLeer: "Sếp nhập doanh thu trước nhé.", heute: "Nhân viên hôm nay", zusammen: "tổng cộng", pers: "người", kompaktKosten: (s, b) => `${s} lương gộp/giờ · tốn ≈ ${b}`, satzErst: "lương gộp · chỉ lần đầu", satzAendern: "lương gộp · áp dụng từ hôm nay", satzFehlt: "Còn thiếu lương theo giờ.", normalFrage: "Hôm nay có phải ngày bình thường của đội không, sếp?", normalJa: "Được. Từ giờ em tính mỗi ngày với mức lương này. Vì vậy còn thiếu nhiều doanh thu hơn mới có lời.", normalNein: "Dạ. Hôm nay vẫn tính, nhưng em không dùng để tính tiếp.", abwFrage: "Tháng này có nhân viên nào ốm hay nghỉ phép không?", abwWer: "Bao nhiêu ngày? Sếp vẫn phải trả lương.", tage: "ngày", modell: { stunde: "Theo giờ", monat: "Cố định theo tháng" }, monatBrutto: "Lương gộp mỗi tháng", monatHinweis: "Tính mỗi tháng là chi phí cố định. Không hỏi hằng ngày nữa.", frage: "Hôm nay có nhân viên không?", wer: "Ai đã làm? Chỉnh số giờ.", std: "giờ", satz: "Lương gộp mỗi giờ", summe: (b) => `Hôm nay sếp tốn: ${b}`, brutto: (b) => `${b} lương gộp, cộng phần chủ phải đóng`, art: { angestellt: "Chính thức", minijob: "Minijob" }, summeOffen: "Còn thiếu lương và loại", weitere: "thêm người", person: (n) => `Nhân viên ${n}`, fertig: "Xong" },
   muell: { personalEintragen: "Ghi bữa ăn nhân viên",
     zeki: { ausgegeben: "Hôm nay sếp mời khách món gì?", start: "Hôm nay bỏ đi những gì?", weiter: "Còn gì bỏ đi nữa không?", personal: "Nhân viên đã ăn gì?", bruch: "Cái gì bị vỡ hay hỏng?" },
     grund: { ausgegeben: "Mời khách", roh: "Hàng", personal: "Nhân viên", bruch: "Hỏng" }, nichtsGefunden: "Không tìm thấy. Viết cách khác hoặc chọn “Cân xô rác”.",
@@ -847,8 +847,8 @@ export default {
     knopf: "Chốt ngày",
     geschafft: "Xong một ngày",
     zaehlerHeute: "Bộ đếm hôm nay",
-    naeher: (b, n) => n === null ? `Gần có lời thêm ${b}.` : `Gần có lời thêm ${b}. ${n}`,
-    weiterWeg: (b) => `Xa mức có lời thêm ${b}. Mai tiếp tục.`,
+    naeher: (b, n) => n === null ? `Tiến thêm ${b} tới mức có lời.` : `Tiến thêm ${b} tới mức có lời. ${n}`,
+    weiterWeg: (b) => `Lùi ${b} so với mức có lời. Mai tiếp tục.`,
     nochTage: (n) => `Còn ${n} ngày mở cửa nữa, nếu cứ như vậy.`,
     umsatzNetto: "Doanh thu chưa thuế",
     bleibt: "còn lại sau nguyên liệu",
@@ -1166,7 +1166,7 @@ export default {
   menueReferenz: { hinweis: "Nguyên liệu lấy từ thực đơn. Kiểm tra số lượng, thời gian chuẩn bị và toàn bộ công thức." }, // 26.10.2026
   heute: { introGruss: "Chào sếp!", rezeptErinnerung: { frage: "Sếp đã nhập công thức của mình chưa?", knopf: "Nhập công thức", stand: (n, g) => `${n}/${g} món có công thức của sếp.` }, bewegung: (b) => `từ hôm qua ${b}`,
     nullKurz: "Có lời từ", zielKurz: "Mục tiêu",
-    zielLinie: "mức có lời và lãi mục tiêu",
+    zielLinie: "mức có lời và lời mục tiêu",
     stufe: { bisNull: "Còn thiếu để có lời", bisZiel: "Đến mục tiêu", ueberZiel: "Vượt mục tiêu" },
     blatt: { titel: "Your month", umsatz: "Sales so far", nullpunkt: "Đủ chi phí ở mức", ziel: "Your target", buero: "More in the office" }, // Lauf 2 (4d)
     fehlt: { miete: "Điền tiền thuê", personal: "Điền tiền lương" }, tempoGut: (d) => `Đúng kế hoạch · ${d}`, tempoKnapp: (b) => `Cần ${b} / ngày`, ohneKosten: "Thiếu chi phí cố định",

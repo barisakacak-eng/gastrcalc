@@ -1275,7 +1275,7 @@ export const ZEKI_FRAGEN_MEHR = {
     "f_buero_weg": { f: "Come entro in ufficio?", a: "Menù in alto a sinistra, poi Ufficio. Se hai un codice ufficio, l’app te lo chiede." }
   },
   "es": {
-    "f_bisnull": { f: "¿Qué significa «Hasta ganancia»?", a: "Es lo que te falta vender este mes hasta cubrir todos los costes. Después tienes ganancia." },
+    "f_bisnull": { f: "¿Qué significa «Hasta la ganancia»?", a: "Es lo que te falta vender este mes hasta cubrir todos los costes. Después tienes ganancia." },
     "f_ungefaehr": { f: "¿Por qué hay «≈» delante del número?", a: "Significa que es una estimación, porque faltan precios de compra. Apúntalos y el número será exacto." },
     "f_ziel": { f: "¿Qué es «Hacia el objetivo»?", a: "Tus gastos ya están cubiertos. Ahora el número muestra lo que falta para tu ganancia deseada. La fijas en la oficina." },
     "f_geschaeftstag": { f: "Trabajo después de medianoche. ¿Qué día cuenta?", a: "Hasta las 4 de la mañana todo cuenta aún para el día anterior. Así tu noche sigue siendo un solo día." },
@@ -1306,7 +1306,7 @@ export const ZEKI_FRAGEN_MEHR = {
     "f_steuer": { f: "¿Puedes hacerme los impuestos?", a: "No. Yo recojo y ordeno para que tu asesor fiscal tenga menos trabajo. Él decide." },
     "f_hinweise": { f: "¿Qué son los avisos de la oficina?", a: "Preguntas que pueden ahorrarte dinero, pensadas para tu local. Llévaselas a tu asesor fiscal y pregunta." },
     "f_inventur": { f: "¿Cada cuánto tengo que contar?", a: "Lo mejor, una vez al mes. Así ves lo que de verdad se gastó y lo que solo está ahí." },
-    "f_kosten": { f: "¿Dónde apunto el alquiler y la luz?", a: "En la oficina, en costes. Cuanto más exactos los costes, más exacto «Hasta ganancia»." },
+    "f_kosten": { f: "¿Dónde apunto el alquiler y la luz?", a: "En la oficina, en costes. Cuanto más exactos los costes, más exacto «Hasta la ganancia»." },
     "f_offline": { f: "¿Necesito internet?", a: "No. La app funciona también sin red. Tus datos se quedan en el móvil." },
     "f_sicherung": { f: "¿Qué pasa si se me rompe el móvil?", a: "Sin copia se pierde todo. Haz una copia en el menú con regularidad y guárdala en otro sitio." },
     "f_personal": { f: "¿Puede usar la app mi equipo?", a: "Sí, en modo personal. Ahí solo ven merma, frío y limpieza, sin euros. Para volver hace falta tu código de oficina." },
