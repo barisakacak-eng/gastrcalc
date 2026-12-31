@@ -59,3 +59,11 @@ test("Kein stiller Verlust: Deutsch hat mindestens 3.499 Texte, „Fehler melden
   assert.equal(de.einstellungen.fehler.titel, "Fehler melden");
   for (const f of fs.readdirSync(new URL("../js/lang/", import.meta.url)).filter((x) => /^[a-z]{2}\.js$/.test(x))) assert.equal(zaehle((await import("../js/lang/" + f)).default), n, f);
 });
+
+test("Monatskalender Arabisch: sieben verschiedene Wochentag-Kürzel (vorher hieß jeder Tag „ال“)", async () => {
+  const { kurzWt } = await import("../js/screens/umsatz.js");
+  for (const s of ["ar", "fa", "de", "tr", "ru"]) { const f = new Intl.DateTimeFormat(s, { weekday: "short" });
+    const k = Array.from({ length: 7 }, (_, i) => kurzWt(f.format(new Date(2026, 9, 12 + i)).replace(".", "")));
+    assert.equal(new Set(k).size, 7, `${s}: ${k.join(" ")}`); assert.ok(k.every((x) => x.length >= 1 && x.length <= 2), s); }
+  assert.equal(kurzWt("الاثنين"), "اث"); assert.equal(kurzWt("Montag"), "Mo");
+});

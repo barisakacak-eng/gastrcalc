@@ -28,7 +28,8 @@ function tagChips(D) {
 
 // Wochentage Mo–So in der App-Sprache (Kalender mit 7 Spalten, Prüfung 15.10.)
 // (Persona-Test Vietnamesisch): „Th 2“…„Th 7“ wurden zu „Th“ abgeschnitten – Tage mit Nummer werden „T2“…, sonst 2 Buchstaben
-const kurzWt = (s) => (/\d/.test(s) ? s.replace(/^Th\s?/u, "T") : s.slice(0, 2));
+// 31.12.2026 (Bildschirm-Prüfung Arabisch): alle sieben Tage hießen „ال“ (der Artikel) – der Artikel fällt weg, dann 2 Buchstaben.
+export const kurzWt = (s) => (/\d/.test(s) ? s.replace(/^Th\s?/u, "T") : s.replace(/^ال/u, "").slice(0, 2));
 const wochentagKopf = () => { const f = new Intl.DateTimeFormat(sprache(), { weekday: "short" }); return Array.from({ length: 7 }, (_, i) => `<span class="wt">${kurzWt(f.format(new Date(2026, 9, 12 + i)).replace(".", ""))}</span>`).join(""); };
 function lieferBuero(stand, D, st) {
   const prov = lieferProvision(stand); if (!prov) return "";

@@ -225,8 +225,10 @@ body:has(.appleiste.buero){background:var(--papier);background-image:none}
 #app:has(.appleiste.buero) .einstellungen-inhalt{gap:12px}
 #app:has(.appleiste.buero) .ruhezeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #app:has(.appleiste.buero) .b-ruhezeiten .ruhezeile input[type=time]{inline-size:9.5em;max-inline-size:100%;min-block-size:48px}
-#app:has(.appleiste.buero) .ds-karte h3{margin:14px 0 4px;font-size:1rem}
-#app:has(.appleiste.buero) .ds-karte p{margin:0 0 6px;line-height:1.45}
+#app:has(.appleiste.buero) .ds-karte h3{margin:14px 16px 4px;font-size:1rem}
+#app:has(.appleiste.buero) .ds-karte p{margin:0 16px 6px;line-height:1.45}
+/* 31.12.2026 (Bildschirm-Prüfung): Text klebte am Kartenrand (die Zeilen oben setzten den Seitenabstand aus Zeile „.ds-karte>*“ wieder auf 0), die zwei Knöpfe ragten 15 px aus der Karte. */
+#app:has(.appleiste.buero) .ds-karte>.knopf{inline-size:calc(100% - 32px);margin-block-start:8px}
 #app:has(.appleiste.buero) .ds-karte .ds-verantwortlich{margin-block-start:14px;font-weight:700}
 #app:has(.appleiste.buero) .rechtsformwahl .kachel.an{padding-inline-end:40px}
 
