@@ -3,6 +3,8 @@
 .gc-figur{inline-size:164px;block-size:113px}
 .gc-figur img{inline-size:164px;block-size:113px;object-fit:contain;object-position:50% 100%}
 .gc-buehne .gc-buehne-innen>.gc-figur{inset-inline-end:-12px}
+/* Kleine Handys (Höhe bis 760 px): Die Spalte für Zeki ist dort nur 96 px breit und die Figur mit Knopf wird auf 56 % verkleinert. Die Figur ohne Knopf (Start, Fertig) bekommt dieselbe Größe als feste Maße (kein transform: die Bewegung gcGewicht nutzt transform), sonst ragt sie in Zekis Satz. */
+@media (max-height:760px){.gc-buehne:not(.gc-buehne-niedrig) .gc-buehne-innen>.gc-figur,.gc-buehne:not(.gc-buehne-niedrig) .gc-buehne-innen>.gc-figur img{inline-size:92px;block-size:63px}}
 .gc-figur[data-gespiegelt]{transform:scaleX(-1)}
 .gc-buehne-niedrig .gc-buehne-innen{min-block-size:113px;padding-block-end:0}
 

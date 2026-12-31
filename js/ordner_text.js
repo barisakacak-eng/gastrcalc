@@ -3,7 +3,7 @@
 // Vorher in js/screens/ordner.js; der Bildschirm behält Aufbau, Zeitraum-Wahl, Drucken und Teilen.
 import { t, sprache } from "./i18n.js";
 import { arbeitszeitListe } from "./schichten.js"; // W3b (04.11.2026)
-import { fmtEuro, fmtZahl, heute } from "./util.js";
+import { fmtEuro, fmtZahl, heute, heuteGeschaeft } from "./util.js";
 import { ordnerAmt, amtCsv, druckHtml, zeitraumFuer, AMT_TEILE } from "./export_amt.js";
 import { monatsPaket, teilCsv, personalKopf, monatVon, monatPlus, datumDe, zeitDe, jahrVon } from "./export_steuer.js";
 import de from "./lang/de.js"; // W2-T: feste deutsche Kennzeichnung der Umsatz-Notizen in jeder App-Sprache
@@ -34,8 +34,10 @@ export function zeitraumText(z) {
 // Persona-Test Wirt (27.10.2026): Buchhalter öffnete den leeren Vormonat, wenn der Laden erst in diesem Monat angelegt wurde – dann gilt der laufende Monat.
 // Steuerberater-Paket (31.12.2026, Stresstest Jahreswechsel): Im Januar und Februar wird das Vorjahr gebraucht, nicht das neue, fast leere Jahr.
 // Voreinstellung dann das Vorjahr – außer der Laden wurde erst im laufenden Jahr angelegt (dann gibt es kein Vorjahr). Der Pfeil führt weiter ins neue Jahr.
+// „angelegt“ ist eine UTC-Zeit; verglichen wird der Geschäftstag in Berlin (wie im Zähler), sonst gälte ein am 01.01. um 00:30 angelegter Laden als Vorjahr.
 export const steuerJahrStart = (H = heute(), angelegt = null) => { const jahr = H.slice(0, 4);
-  return H.slice(5, 7) <= "02" && !(typeof angelegt === "string" && angelegt.slice(0, 4) >= jahr) ? String(Number(jahr) - 1) : jahr; };
+  let seit = null; if (typeof angelegt === "string") { try { const d = new Date(angelegt); seit = Number.isNaN(d.getTime()) ? null : heuteGeschaeft(d); } catch { seit = null; } }
+  return H.slice(5, 7) <= "02" && !(seit && seit.slice(0, 4) >= jahr) ? String(Number(jahr) - 1) : jahr; };
 export const paketZeitVon = (paketMonat = {}, art, H = heute(), angelegt = null) => { const vor = monatPlus(H.slice(0, 7), -1); const start = typeof angelegt === "string" && angelegt.slice(0, 7) > vor ? H.slice(0, 7) : vor;
   return art === "steuer" ? jahrVon(paketMonat?.steuer || steuerJahrStart(H, angelegt), H) : monatVon((paketMonat?.[art] || start) + "-01"); }; // Steuerberater: Jahr (26.10.2026)
 

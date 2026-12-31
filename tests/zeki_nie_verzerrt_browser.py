@@ -9,12 +9,19 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import nav_hilfe
 from playwright.async_api import async_playwright
 APP = pathlib.Path(__file__).parent.parent; PORT = int(os.environ.get("DURCHLAUF_PORT", "8873"))
-GROESSEN = [tuple(int(x) for x in g.split("x")) for g in os.environ.get("ZV_GROESSEN", "390x844,360x740").split(",")]
+GROESSEN = [tuple(int(x) for x in g.split("x")) for g in os.environ.get("ZV_GROESSEN", "390x844,360x740,320x568").split(",")]
 GRENZE = 2.0
 MESSEN = """() => [...document.querySelectorAll('img')].filter((i) => /zeki/i.test(i.currentSrc || i.src) && i.naturalWidth > 0).map((i) => {
   const b = i.getBoundingClientRect(); const s = getComputedStyle(i); if (b.width < 1 || b.height < 1 || s.visibility === 'hidden' || s.display === 'none') return null;
   const soll = i.naturalWidth / i.naturalHeight, ist = b.width / b.height;
   return { bild: (i.currentSrc || i.src).split('/').slice(-2).join('/'), b: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10, fit: s.objectFit, abw: Math.round(Math.abs(ist / soll - 1) * 1000) / 10 }; }).filter(Boolean)"""
+
+# Zekis Bild darf nicht in seinen Satz ragen (Code-Prüfung 31.12.2026: bei 360 × 740 lag die 164 px breite Figur bis 38 px über der Textspalte).
+UEBERLAPPT = """() => { const innen = document.querySelector('.gc-buehne .gc-buehne-innen'); if (!innen) return 0;
+  const text = innen.querySelector('.gc-buehne-text'); const bild = innen.querySelector('.gc-figur img'); if (!text || !bild) return 0;
+  const s = getComputedStyle(bild); if (s.visibility === 'hidden' || s.display === 'none') return 0;
+  const a = text.getBoundingClientRect(), b = bild.getBoundingClientRect(); if (a.width < 1 || b.width < 1) return 0;
+  return Math.round(Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * 10) / 10; }"""
 
 async def main():
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1"], cwd=str(APP), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -30,6 +37,8 @@ async def main():
                     await pg.wait_for_timeout(700)  # Auftritt und Überblendung abwarten
                     m = await pg.evaluate(MESSEN); gemessen += len(m)
                     if pflicht and not m: befunde.append(f"{breite}x{hoehe} {name}: kein Zeki-Bild sichtbar")
+                    ragt = await pg.evaluate(UEBERLAPPT)
+                    if ragt > 2: print(f"FEHLT {breite}x{hoehe} {name}: Zeki ragt {ragt} px in den Text"); befunde.append(f"{breite}x{hoehe} {name}: Zeki ragt {ragt} px in seinen Satz")
                     for x in m:
                         verzerrt = x["fit"] == "fill" and x["abw"] > GRENZE
                         print(("FEHLT " if verzerrt else "ok   ") + f"{breite}x{hoehe} {name}: {x['bild']} {x['b']} × {x['h']} ({x['fit']}), Abweichung {x['abw']} %")

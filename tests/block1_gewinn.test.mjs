@@ -55,6 +55,9 @@ test("Steuerberater-Paket: im Januar und Februar ist das Vorjahr voreingestellt,
   // Laden erst im neuen Jahr angelegt: es gibt kein Vorjahr
   assert.equal(steuerJahrStart("2027-01-15", "2027-01-10T09:00:00.000Z"), "2027");
   assert.equal(steuerJahrStart("2027-01-15", "2026-11-02T09:00:00.000Z"), "2026");
+  // angelegt ist UTC: 31.12.2026 23:30 UTC = 01.01.2027 00:30 in Berlin, Geschäftstag bis 4 Uhr = noch der 31.12. → Vorjahr gibt es
+  assert.equal(steuerJahrStart("2027-01-15", "2026-12-31T23:30:00.000Z"), "2026");
+  assert.equal(steuerJahrStart("2027-01-15", "2027-01-01T04:30:00.000Z"), "2027"); assert.equal(steuerJahrStart("2027-01-15", "kaputt"), "2026");
   assert.deepEqual(paketZeitVon({}, "steuer", "2027-01-01"), { von: "2026-01-01", bis: "2026-12-31", monat: "2026", jahr: 2026 });
   // eine bewusste Wahl (Pfeil) gewinnt immer
   assert.equal(paketZeitVon({ steuer: "2027" }, "steuer", "2027-01-20").monat, "2027");
