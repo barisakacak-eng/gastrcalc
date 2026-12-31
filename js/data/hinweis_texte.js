@@ -28,6 +28,8 @@ export const HINWEIS_TEXTE = {
     kasse_melden: { titel: "Register till with office", satz: "An electronic till must be reported to the tax office within one month of buying or retiring it, electronically. Check with your tax advisor.", belege: ["Confirmation of the report"] },
     gewerbesteuer_vz: { titel: "Trade tax four times", satz: "If your town sets trade tax prepayments, they are due on 15 February, May, August and November. Read the notice and check with your tax advisor.", belege: ["Trade tax notice"] },
     sondervorauszahlung: { titel: "Extension needs special prepayment", satz: "Permanent deadline extension with monthly VAT returns: each year a special prepayment is due, one eleventh of last year's prepayments. Check with your tax advisor.", belege: ["Application for the extension"] },
+    neu_2027: { titel: "New since January 2027", satz: "Since 1 January 2027: minimum wage {mindestlohn|en} € per hour, mini-job limit {minijob_grenze|en} € per month. Check wages and contracts with your tax advisor.", belege: ["Payslip", "Employment contracts"] },
+    kassenpflicht_2028: { titel: "Till mandatory from 2028?", satz: "A new law is expected to require an electronic till from 2028 if turnover and cash exceed certain limits. Check early with your tax advisor.", belege: ["Till offer"] },
   },
   tr: {
     steuer_sieben: { titel: "Yemekte % 7", satz: "2026'dan beri yemeklerde % 7, içeceklerde % 19 KDV geçerli. Kasayı buna göre ayarla ve mali müşavirinle görüş.", belege: ["Z raporu", "Kasa ayarı"] },
@@ -51,6 +53,8 @@ export const HINWEIS_TEXTE = {
     kasse_melden: { titel: "Kasayı vergi dairesine bildir", satz: "Elektronik kasa vergi dairesine bildirilmiş olmalı: alındıktan ya da kullanımdan kalktıktan sonra bir ay içinde, elektronik olarak. Mali müşavirinle görüş.", belege: ["Bildirim onayı"] },
     gewerbesteuer_vz: { titel: "Gewerbesteuer yılda dört kez", satz: "Belediye Gewerbesteuer ön ödemesi belirlediyse 15 Şubat, Mayıs, Ağustos ve Kasım'da ödenir. Karara bak ve mali müşavirinle görüş.", belege: ["Gewerbesteuer kararı"] },
     sondervorauszahlung: { titel: "Süre uzatması ön ödeme ister", satz: "Aylık KDV bildiriminde kalıcı süre uzatması: her yıl özel ön ödeme gerekir, geçen yılın ön ödemelerinin on birde biri. Mali müşavirinle görüş.", belege: ["Süre uzatma başvurusu"] },
+    neu_2027: { titel: "Ocak 2027'den beri yeni", satz: "1 Ocak 2027'den beri: asgari ücret saatte {mindestlohn} €, minijob sınırı ayda {minijob_grenze} €. Maaşları ve sözleşmeleri kontrol et, mali müşavirinle görüş.", belege: ["Maaş bordrosu", "İş sözleşmeleri"] },
+    kassenpflicht_2028: { titel: "2028'den kasa zorunlu mu?", satz: "Yeni bir yasa, ciro ve nakit belli sınırları aşarsa 2028'den itibaren elektronik kasayı zorunlu kılabilir. Erkenden mali müşavirinle görüş.", belege: ["Kasa teklifi"] },
   },
 };
 

@@ -1,5 +1,5 @@
 import { l6x } from "../data/l6x_texte.js"; // Lauf 6 (P1 B1)
-import { datenschutzText } from "../data/datenschutz.js";
+import { datenschutzText, impressumText } from "../data/datenschutz.js";
 // Etappe 5: das Cockpit (Startseite) – eine große Zahl, drei kleine, „Jetzt dran", die Woche, die Türen. Dazu „Mehr" und die Karte.
 // Jede Eingabe endet wieder hier. Alles, was hier steht, kommt aus dem Rechenwerk (engine, zaehler); die Oberfläche rechnet nicht selbst.
 import { reinigungZeile } from "./reinigung_zeile.js";
@@ -264,6 +264,12 @@ function datenschutzKarte() {
     <button type="button" class="knopf zweit" data-a="zeki-log-loeschen">${esc(d.zekiLoeschen)}</button>
     <button type="button" class="knopf zweit" data-a="zeki-erst-wieder">${esc(t("rundgang.erst.wieder"))}</button></details>`;
 }
+// Impressum im Büro (31.12.2026): Platzhalter, bis Baris die Anbieterangaben einträgt. Text in js/data/datenschutz.js
+function impressumKarte() {
+  const d = impressumText(sprache());
+  return `<details class="karte ds-karte" id="impressum"><summary><h2>${esc(d.titel)}</h2><small>${esc(d.stand)}</small></summary>
+    ${d.zeilen.map((x) => `<p>${esc(x)}</p>`).join("")}</details>`;
+}
 export function einstellungenView(stand, ereignisAnzahl, wurzel, extra = {}) {
   const m = monatsLast(stand); const q = warenQuote(stand); const st = umsatzSteuerSatz(stand);
   return `
@@ -305,6 +311,7 @@ export function einstellungenView(stand, ereignisAnzahl, wurzel, extra = {}) {
       <div class="karte">
         <h2>${esc(t("einstellungen.sprache"))}</h2>
         <div class="chips">${SPRACHEN.map((s) => `<button type="button" class="chip ${sprache() === s ? "an" : ""}" data-a="sprache" data-wert="${s}" lang="${s}">${esc(spracheName(s))}</button>`).join("")}</div>
+        <p class="hinweis klein">${esc(t("einstellungen.uebersetzungKi"))}</p>
       </div>
       ${bueroCodeKarte(wurzel)}
       <div class="karte">
@@ -335,6 +342,7 @@ export function einstellungenView(stand, ereignisAnzahl, wurzel, extra = {}) {
         <button type="button" class="zeileknopf" data-a="diagnose-kopieren"><b>${esc(t("w2d.diagnose"))}</b><small>${esc(t("w2d.diagnoseUnter"))}</small><span class="pfeil">›</span></button>
       </div>
       ${datenschutzKarte()}
+      ${impressumKarte()}
       ${fehlerKarte(extra.fehlerAnzahl || 0)}
       <div class="karte">
         <button type="button" class="knopf warn" data-a="loeschen">${esc(t("einstellungen.loeschenAlles"))}</button>

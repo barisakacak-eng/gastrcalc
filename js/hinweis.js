@@ -21,6 +21,8 @@ export const AUSLOESER = {
   belege: (s) => (s.lieferungen || []).some((l) => l && !l.storniert) || (s.kostenbelege || []).some((k) => k && !k.storniert),
   dauerfristMonat: (s) => !!s.betrieb?.dauerfrist && s.betrieb?.ustRhythmus === "monat", // Sondervorauszahlung gibt es nur bei monatlicher Voranmeldung (§ 47 UStDV)
   manuell: () => true,
+  // 31.12.2026: Karte „Neu seit Januar 2027“ – nur im Jahr 2027 und nur mit Personal (Mindestlohn und Minijob-Grenze betreffen Löhne). Zweites Argument: der Tag der Anzeige.
+  jahr2027Personal: (s, tag = heute()) => typeof tag === "string" && tag.slice(0, 4) === "2027" && AUSLOESER.mitarbeiter(s),
 };
 
 // Inhalt: Register-Einträge (Franky) in einfacher Sprache. geprueft: true nur, wenn Zoro die Primärquelle gelesen hat (Datum in pruefung).
@@ -51,6 +53,10 @@ export const HINWEISE = [
   { id: "trinkgeld", titel: "Trinkgeld richtig trennen", satz: "Trinkgeld der Gäste an dein Personal ist für das Personal steuerfrei. Trinkgeld für dich selbst ist Einnahme mit Umsatzsteuer. Liste führen, mit deinem Steuerberater klären.", quelle: "§ 3 Nr. 51 EStG; § 10 Abs. 1 Satz 2 UStG", gilt_fuer: "beide", spur: "hinten", versprechen: 3, ausloeser: "mitarbeiter", belege: ["Trinkgeld-Liste"], rechtsformen: "alle", geprueft: true, pruefung: "2026-10-24 gesetze-im-internet.de § 3 Nr. 51 EStG und § 10 Abs. 1 Satz 2 UStG gelesen (Gremium 3 + Zoro)", register: "12.12" },
   { id: "gutschein", titel: "Gutscheine richtig buchen", satz: "Gutschein über einen Betrag für Essen und Getränke: Steuer erst beim Einlösen. Gutschein für ein bestimmtes Gericht: Steuer schon beim Verkauf. Mit deinem Steuerberater klären.", quelle: "§ 3 Abs. 13–15 UStG", gilt_fuer: "beide", spur: "hinten", versprechen: 3, ausloeser: "belege", belege: ["Gutschein-Liste"], rechtsformen: "alle", geprueft: true, pruefung: "2026-10-24 gesetze-im-internet.de § 3 Abs. 13–15 UStG gelesen (Gremium 3)", register: "01.05" },
   { id: "pfand", titel: "Pfand wie das Getränk", satz: "Pfand auf Flaschen bekommt denselben Steuersatz wie das Getränk darin, meist 19 %. In der Kasse trennen und mit deinem Steuerberater klären.", quelle: "UStAE 10.1 Abs. 8; BMF 05.11.2013, IV D 2 - S 7200/07/10022 :001", gilt_fuer: "beide", spur: "hinten", versprechen: 3, ausloeser: "belege", belege: ["Pfand-Journal"], rechtsformen: "alle", geprueft: false, pruefung: "2026-10-24 nur über Haufe gegengelesen, Original offen (Gremium 3)", register: "01.06" },
+  // 31.12.2026 (Baris: „Das ändert sich 2027“). Die Zahlen kommen aus dem Regelwerk und gelten ab 01.01.2027; die Karte erscheint nur 2027.
+  { id: "neu_2027", titel: "Neu seit Januar 2027", satz: "Seit 1. Januar 2027: Mindestlohn {mindestlohn} € je Stunde, Minijob-Grenze {minijob_grenze} € im Monat. Löhne und Verträge prüfen und mit deinem Steuerberater klären.", quelle: "Fünfte Mindestlohnanpassungsverordnung § 1 Nr. 2, BGBl. 2025 I Nr. 268; § 8 Abs. 1a SGB IV", gilt_fuer: "beide", spur: "hinten", versprechen: 3, ausloeser: "jahr2027Personal", belege: ["Lohnabrechnung", "Arbeitsverträge"], rechtsformen: "alle", geprueft: true, pruefung: "2026-11-12 gesetze-im-internet.de (Verordnung und § 8 SGB IV gelesen, Werte im Regelwerk); Karte gebaut 31.12.2026", register: "L7.01" },
+  // Vorbereitet, NICHT freigeschaltet (Baris 31.12.2026: unsichtbar bis zur Verkündung). Keine Grenzwerte im Satz: der Gesetzestext ist nicht gelesen.
+  { id: "kassenpflicht_2028", titel: "Kassenpflicht ab 2028?", satz: "Ein neues Gesetz soll ab 2028 eine elektronische Kasse vorschreiben, wenn Umsatz und Bargeld bestimmte Grenzen übersteigen. Früh mit deinem Steuerberater klären.", quelle: "Zweites Kassengesetz, BR-Drs. 726/26 (Bundesrat 18.12.2026); Verkündung im Bundesgesetzblatt offen", gilt_fuer: "beide", spur: "hinten", versprechen: 3, ausloeser: "abschluesse5", belege: ["Kassen-Angebot"], rechtsformen: "alle", geprueft: false, pruefung: "2026-12-31 nicht freigeschaltet: Verkündung nicht belegt, Gesetzestext nicht gelesen (bisher nur Markt-Radar vom 21.12.2026)", register: "L7.02" },
 ];
 
 export const hinweisMitId = (id) => HINWEISE.find((h) => h.id === id) || null;
@@ -69,7 +75,7 @@ export function hinweiseFuer(stand, { nurGeprueft = true, mitErledigt = false, b
     if (betriebsart && h.gilt_fuer !== "beide" && h.gilt_fuer !== betriebsart) continue;
     if (!passtZurRechtsform(h, stand)) continue; // Rechtsform: „unbekannt“ sieht nur Karten für alle
     const f = AUSLOESER[h.ausloeser] || AUSLOESER.manuell;
-    if (!f(stand)) continue;
+    if (!f(stand, datum)) continue;
     const status = statusVon(stand, h.id);
     if (status === "erledigt" && !mitErledigt) continue;
     out.push({ ...h, titel: fuelleRegeln(h.titel, datum), satz: fuelleRegeln(h.satz, datum), knopf: KNOPF, status });
