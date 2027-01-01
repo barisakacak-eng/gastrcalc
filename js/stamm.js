@@ -1,5 +1,5 @@
 import { mindestlohnAm } from "./data/mindestlohn.js"; // Lauf 2 (4a): Richtwert für fehlenden Stundenlohn
-import { kostenJeStunde, LOHN_AUFSCHLAG, LOHN_STANDARD } from "./data/lohnkosten.js";
+import { kostenJeStunde, lohnAufschlag, LOHN_AUFSCHLAG, LOHN_STANDARD } from "./data/lohnkosten.js";
 // Trennung (17.10.2026): Schreib-Funktionen für die Stammdaten eines Ladens (Betrieb, Team, Kosten, Kanäle, Reinigung,
 // Kühlstellen, Personen, Einrichtungs-Schalter). Vorher schrieben die Bildschirme (js/screens/*.js, app.js) diese Felder selbst.
 // Regel: die Bildschirme fragen nach (confirm), lesen Eingaben und rufen eine dieser Funktionen; danach speichert app.js.
@@ -235,7 +235,7 @@ const schichtZeit = (v) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ""
 export function abgabenSatz(stand, von, bis) {
   const tage = new Map(); for (const e of stand?.teamTage || []) if (e.datum >= von && e.datum <= bis) tage.set(e.datum, e); // je Datum gilt der jüngste Eintrag
   let b = 0, k = 0; const arten = new Set();
-  for (const e of tage.values()) for (const x of e.keine ? [] : e.eintraege || []) { if (!(x.stunden > 0)) continue; const art = LOHN_AUFSCHLAG[x.art] ? x.art : LOHN_STANDARD; const w = x.stunden * (x.satz > 0 ? x.satz : 1); b += w; k += w * LOHN_AUFSCHLAG[art].satz; arten.add(art); }
+  for (const e of tage.values()) for (const x of e.keine ? [] : e.eintraege || []) { if (!(x.stunden > 0)) continue; const art = LOHN_AUFSCHLAG[x.art] ? x.art : LOHN_STANDARD; const w = x.stunden * (x.satz > 0 ? x.satz : 1); b += w; k += w * lohnAufschlag(art, e.datum).satz; arten.add(art); }
   return b > 0 ? { satz: k / b, art: arten.size > 1 ? "gemischt" : [...arten][0] } : null;
 }
 export const teamTag = (stand, datum) => [...(stand?.teamTage || [])].reverse().find((x) => x.datum === datum) || null;
@@ -274,10 +274,10 @@ export const normalFrageNoetig = (stand, datum) => { const e = teamTag(stand, da
 export function normalTagSetzen(stand, datum, normal) { const e = teamTag(stand, datum); if (e && !normal) e.untypisch = true; stand.team ??= {}; stand.team.normalGefragt = true; }
 export function teamStundenlohnSetzen(stand, satz) { stand.team ??= {}; stand.team.stundenlohn = rund2(satz); } // Lohn je Stunde für „Mitarbeiter heute“ kompakt (27.10.2026)
 export const teamTagLohn = (e) => (e?.eintraege || []).reduce((s, x) => s + (x.satz ? x.stunden * x.satz : 0), 0);
-export const teamTagKosten = (e) => (e?.eintraege || []).reduce((s, x) => s + (x.satz ? x.stunden * kostenJeStunde(x.satz, x.art) : 0), 0);
+export const teamTagKosten = (e) => (e?.eintraege || []).reduce((s, x) => s + (x.satz ? x.stunden * kostenJeStunde(x.satz, x.art, e.datum) : 0), 0); // Satz des Tages (e.datum), ohne Datum Stand 2026
 // Lauf 2, Bildpaket D (4a) – 31.10.2026: Stunden ohne Stundenlohn zählen mit dem gesetzlichen Mindestlohn des Tages (js/data/mindestlohn.js,
 // Mindestlohn je Tag aus dem Regelwerk) × Arbeitgeberanteil – als Richtwert (≈), bis der Chef den echten Lohn einträgt. Kein Satz = nie 0 €.
-export const teamTagKostenRichtwert = (e, datum) => (e?.eintraege || []).reduce((s, x) => s + (x.stunden > 0 ? x.stunden * kostenJeStunde(x.satz > 0 ? x.satz : mindestlohnAm(datum || e.datum).satz, x.art) : 0), 0);
+export const teamTagKostenRichtwert = (e, datum) => (e?.eintraege || []).reduce((s, x) => s + (x.stunden > 0 ? x.stunden * kostenJeStunde(x.satz > 0 ? x.satz : mindestlohnAm(datum || e.datum).satz, x.art, datum || e.datum) : 0), 0);
 export const teamTagLohnFehlt = (e) => !!e && !e.keine && (e.eintraege || []).some((x) => x.stunden > 0 && !(x.satz > 0));
 
 // Urlaub und Krankheit (Baris 27.10.2026, 12:25): gegen Monatsende einmal „Waren diesen Monat Mitarbeiter krank oder im Urlaub?“.
@@ -289,7 +289,7 @@ export function abwesendSetzen(stand, datum, eintraege) {
   const e = { monat: datum.slice(0, 7), datum, eintraege: (eintraege || []).filter((x) => x.tage > 0 && x.satz > 0).map((x) => ({ person: x.person || null, name: String(x.name || "").slice(0, 20), tage: Math.round(x.tage), stundenTag: x.stundenTag > 0 ? x.stundenTag : 8, satz: x.satz, art: x.art === "minijob" ? "minijob" : "angestellt" })), erfasst: new Date().toISOString() };
   stand.abwesend.push(e); return e;
 }
-export const abwesendKosten = (e) => (e?.eintraege || []).reduce((s, x) => s + x.tage * x.stundenTag * kostenJeStunde(x.satz, x.art), 0);
+export const abwesendKosten = (e) => (e?.eintraege || []).reduce((s, x) => s + x.tage * x.stundenTag * kostenJeStunde(x.satz, x.art, e.datum), 0);
 // Übliche Stunden je Arbeitstag einer Person im Monat (aus „Mitarbeiter heute“), sonst 8
 export function stundenJeTag(stand, person, monat) {
   const tage = (stand?.teamTage || []).filter((x) => x.datum.startsWith(monat)).flatMap((x) => x.eintraege.filter((y) => y.person === person));

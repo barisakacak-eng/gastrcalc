@@ -42,13 +42,13 @@ test("Vorschau mit Stundenzettel: Goldwert", () => {
   assert.equal(v.ab, "2027-01-01"); assert.equal(v.grundlage, "stunden"); assert.equal(v.geschaetzt, true);
   // Ali: 160 h ÷ 28 × 30,4 = 173,714 h × 0,70 € × 1,2488 = 151,85 €
   nah(v.personen.find((p) => p.name === "Ali").mehrMonat, 151.85);
-  // Sema: 40 h ÷ 28 × 30,4 = 43,429 h × 0,70 € × 1,3221 = 40,19 €
-  nah(v.personen.find((p) => p.name === "Sema").mehrMonat, 40.19);
+  // Sema: 40 h ÷ 28 × 30,4 = 43,429 h × 0,70 € × 1,3668 = 41,55 € (seit 01.01.2027 mit dem Minijob-Aufschlag 2027: 35,64 % + 1,04 % BGN; vorher 1,3221 → 40,19 €)
+  nah(v.personen.find((p) => p.name === "Sema").mehrMonat, 41.55);
   // Kemal verdient schon mehr als 14,60 € → 0 €
   assert.equal(v.personen.find((p) => p.name === "Kemal").mehrMonat, 0);
-  nah(v.mehrMonat, 192.05);
-  // Umsatz dafür: 192,05 ÷ (1 − 0,32) × 1,07 = 302,19 € (Richtwert Ware 32 %, Standard 7 %)
-  nah(v.umsatzMehrMonat, 302.19);
+  nah(v.mehrMonat, 193.40);
+  // Umsatz dafür: 193,40 ÷ (1 − 0,32) × 1,07 = 304,33 € (Richtwert Ware 32 %, Standard 7 %)
+  nah(v.umsatzMehrMonat, 304.33);
 });
 
 test("Vorschau nur mit Teamgröße: alle zum Mindestlohn angenommen (Obergrenze)", () => {

@@ -38,8 +38,8 @@ test("Bildzuordnung Getränke: Kaffee und Bier haben ihr eigenes Foto, Fanta kei
   assert.equal(foto("Cappuccino", "getraenk"), "g-cappuccino"); assert.equal(foto("Latte Macchiato", "getraenk"), "g-cappuccino"); assert.equal(foto("Filterkaffee", "getraenk"), "g-filterkaffee"); // seit 01.01.2027 eigene Fotos
   for (const n of ["Pils 0,5", "Radler", "Helles Bier"]) assert.equal(foto(n, "getraenk"), "g-bier", n);
   assert.equal(foto("Fanta Orange", "getraenk"), "d-fanta-0-2-l"); assert.equal(foto("Cola 0,33", "getraenk"), "d-cola");
-  assert.equal(foto("Sprite", "getraenk"), "d-sprite-0-2-l"); assert.equal(foto("Uludağ Gazoz", "getraenk"), "d-gazoz");
-  assert.equal(foto("Orangensaft 0,2 l", "getraenk"), "g-orangensaft-0-2-l"); assert.equal(foto("Orangensaft groß", "getraenk"), "g-orangensaft-0-2-l"); assert.equal(foto("Apfelschorle", "getraenk"), "d-saft");
+  assert.equal(foto("Sprite", "getraenk"), "d-gazoz"); assert.equal(foto("Uludağ Gazozu", "getraenk"), "d-gazoz"); assert.equal(foto("Uludağ Gazoz", "getraenk"), "d-gazoz");
+  assert.equal(foto("Orangensaft 0,2 l", "getraenk"), "g-orangensaft-0-2-l"); assert.equal(foto("Orangensaft groß", "getraenk"), "g-orangensaft-0-2-l"); assert.equal(foto("Apfelschorle", "getraenk"), "d-apfelschorle"); assert.equal(foto("Apfelsaft", "getraenk"), "d-saft");
   assert.equal(foto("Eistee Pfirsich", "getraenk"), "d-eistee"); assert.equal(foto("Tee", "getraenk"), "g-tee"); assert.equal(foto("Türkischer Tee", "getraenk"), "d-tee"); assert.equal(foto("Ayran", "getraenk"), "g-ayran");
   for (const n of ["Espresso", "Pils", "Fanta", "Rotwein", "Wasser"]) assert.doesNotMatch(String(foto(n, "getraenk")), /doener|pizza|burger|pommes/, n + ": Getränk nie mit Gerichtfoto");
 });

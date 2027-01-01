@@ -14,7 +14,8 @@ export function lohnAufschlag(art, tag) {
   if (art === "minijob") return { satz: wert("abgaben_minijob", tag) + bgn, geschaetzt: true, stand: regel("abgaben_minijob", tag).ab.slice(0, 4) };
   return { satz: wert("abgaben_angestellt", tag) + wert("umlagen_angestellt", tag) + bgn, geschaetzt: true, stand: regel("abgaben_angestellt", tag).ab.slice(0, 4) };
 }
-// Stichtag für die alten Namen unten: Ende 2026 (alle Sätze 2026 gelten dann noch; Ergebnisse wie bisher).
+// Stichtag für die alten Namen unten: Ende 2026. Seit 01.01.2027 rechnen kostenJeStunde und kostenJeMonat mit dem Satz des Tages, wenn der Tag mitkommt
+// (Gegenprüfung 01.01.2027: der neue Minijob-Satz 2027 im Regelwerk kam sonst nirgends an). Ohne Tag gilt wie bisher der Stichtag.
 const LOHN_STICHTAG = "2026-12-31";
 export const LOHN_AUFSCHLAG = {
   angestellt: lohnAufschlag("angestellt", LOHN_STICHTAG),
@@ -22,10 +23,11 @@ export const LOHN_AUFSCHLAG = {
 };
 export const LOHN_STANDARD = "angestellt";
 // Was dich eine Stunde wirklich kostet: Brutto × (1 + Aufschlag)
-export const kostenJeStunde = (brutto, art = LOHN_STANDARD) => (brutto > 0 ? brutto * (1 + (LOHN_AUFSCHLAG[art] || LOHN_AUFSCHLAG[LOHN_STANDARD]).satz) : 0);
+const aufschlagAm = (art, tag) => { const a = LOHN_AUFSCHLAG[art] ? art : LOHN_STANDARD; return typeof tag === "string" && /^\d{4}-\d{2}-\d{2}$/.test(tag) ? lohnAufschlag(a, tag) : LOHN_AUFSCHLAG[a]; };
+export const kostenJeStunde = (brutto, art = LOHN_STANDARD, tag = null) => (brutto > 0 ? brutto * (1 + aufschlagAm(art, tag).satz) : 0);
 
 // Fester Monatslohn (Baris 27.10.2026, 13:02: „Stunden und Monat … rechnen sich natürlich anders“): Personen mit lohnModell "monat"
 // kosten jeden Monat Brutto × (1 + Aufschlag) – unabhängig von „Waren heute Mitarbeiter da?“. Sie gehören zu den festen Kosten.
-export const kostenJeMonat = (brutto, art = LOHN_STANDARD) => (brutto > 0 ? brutto * (1 + (LOHN_AUFSCHLAG[art] || LOHN_AUFSCHLAG[LOHN_STANDARD]).satz) : 0);
-export const festPersonalMonat = (stand) => (stand?.personen || []).filter((p) => !p.entfernt && p.aktiv !== false && p.lohnModell === "monat" && p.monatsBrutto > 0)
-  .reduce((s, p) => s + kostenJeMonat(p.monatsBrutto, p.lohnArt), 0);
+export const kostenJeMonat = (brutto, art = LOHN_STANDARD, tag = null) => (brutto > 0 ? brutto * (1 + aufschlagAm(art, tag).satz) : 0);
+export const festPersonalMonat = (stand, tag = null) => (stand?.personen || []).filter((p) => !p.entfernt && p.aktiv !== false && p.lohnModell === "monat" && p.monatsBrutto > 0)
+  .reduce((s, p) => s + kostenJeMonat(p.monatsBrutto, p.lohnArt, tag), 0);

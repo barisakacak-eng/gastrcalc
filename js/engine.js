@@ -109,7 +109,7 @@ function lohnJeMonat(team) {
 export function monatsLast(stand, datum = heuteGeschaeft()) {
   const fk = fixkosten(stand, typeof datum === "string" ? datum.slice(0, 7) : null); // Lauf 6 (P1 B4): Beträge des Monats (gültig ab)
   // Lohn im Monat = eingetragene Lohnkosten, mindestens aber die festen Monatslöhne der Personen (Brutto + Arbeitgeberanteil)
-  const lohnEingetragen = lohnJeMonat(stand.team); const festPersonal = festPersonalMonat(stand);
+  const lohnEingetragen = lohnJeMonat(stand.team); const festPersonal = festPersonalMonat(stand, typeof datum === "string" ? datum : null);
   const lohn = festPersonal > 0 ? Math.max(lohnEingetragen ?? 0, festPersonal) : lohnEingetragen;
   const eigen = eigenerLohnJeMonat(stand.team, datum);
   const sachbezugAbgaben = sachbezugAbgabenMonat(stand, datum);

@@ -122,7 +122,7 @@ export const HM_HINWEISE = [
     ausloeser: (s) => nichtQuittiert(s, "hm_ausweis").length > 0 },
   { id: "hm_midijob", katalog: "H2-07", nutzen: 7, frist: true,
     titel: "Nah an der Minijob-Grenze", // 01.01.2027: die Karte erscheint schon ab 90 % der Grenze – „erreicht“ stimmte dann nicht (tr/en sagten schon „nah“)
-    satz: "Ein Minijob-Lohn ist nah an {grenze} € im Monat oder darüber. Darüber wird es ein Midijob mit Beiträgen. Mit deinem Steuerberater klären.",
+    satz: "Ein Minijob-Lohn ist nah an {grenze} € im Monat oder schon höher. Über der Grenze wird es ein Midijob mit Beiträgen. Mit deinem Steuerberater klären.",
     genau: "Übergangsbereich (Midijob) bis {midijob_obergrenze} € im Monat. Grenze heute: {grenze} €{naechste}.",
     quelle: "Deutsche Rentenversicherung, Pressemeldung 23.02.2026; Grenze 2027 laut Haufe Gesetzesradar", abruf: "2026-10-28",
     url: "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260223-minijob-midijob-verdienstgrenzen-steigen.html",

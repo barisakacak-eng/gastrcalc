@@ -118,3 +118,17 @@ test("die Ausnahmeliste verweist auf Dateien, die es gibt", () => {
   for (const [d] of AUSNAHMEN) assert.ok(fs.existsSync(path.join(WURZEL, d)), d);
   for (const d of AUSGENOMMEN) assert.ok(fs.existsSync(path.join(WURZEL, d)), d);
 });
+
+// Gegenprüfung 01.01.2027: Der Minijob-Satz 2027 muss in der Kostenrechnung ankommen, nicht nur im Regelwerk.
+test("Minijob 2027 wirkt in der Rechnung: derselbe Tageslohn kostet ab 01.01.2027 mehr, angestellt bleibt gleich", async () => {
+  const { teamTagKosten, abwesendKosten } = await import("../js/stamm.js"); const { kostenJeStunde, festPersonalMonat } = await import("../js/data/lohnkosten.js");
+  const tag = (datum, art) => ({ datum, eintraege: [{ stunden: 10, satz: 14, art }] });
+  assert.ok(Math.abs(teamTagKosten(tag("2026-12-31", "minijob")) - 140 * 1.3221) < 0.005); assert.ok(Math.abs(teamTagKosten(tag("2027-01-01", "minijob")) - 140 * 1.3668) < 0.005);
+  assert.equal(teamTagKosten(tag("2027-01-01", "angestellt")), teamTagKosten(tag("2026-12-31", "angestellt")));
+  assert.ok(Math.abs(teamTagKosten({ eintraege: [{ stunden: 10, satz: 14, art: "minijob" }] }) - 140 * 1.3221) < 0.005, "ohne Datum: Stand 2026 wie bisher");
+  assert.ok(kostenJeStunde(14, "minijob", "2027-06-01") > kostenJeStunde(14, "minijob", "2026-06-01")); assert.equal(kostenJeStunde(14, "minijob", "kein Datum"), kostenJeStunde(14, "minijob"));
+  const ab = (datum) => ({ datum, monat: datum.slice(0, 7), eintraege: [{ tage: 2, stundenTag: 5, satz: 14, art: "minijob" }] });
+  assert.ok(abwesendKosten(ab("2027-01-20")) > abwesendKosten(ab("2026-12-20")));
+  const s = { personen: [{ lohnModell: "monat", monatsBrutto: 600, lohnArt: "minijob" }] };
+  assert.ok(Math.abs(festPersonalMonat(s, "2027-01-15") - 600 * 1.3668) < 0.005); assert.ok(Math.abs(festPersonalMonat(s, "2026-12-15") - 600 * 1.3221) < 0.005);
+});

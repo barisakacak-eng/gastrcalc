@@ -23,16 +23,16 @@
    ],
    "cockpit": {
     "stufe": "bisNull",
-    "zahl": 12376.42
+    "zahl": 12380.26
    },
-   "zaehlerStand": 415.59,
+   "zaehlerStand": 413.64,
    "eintraege": {
     "schwund": 42,
     "tagesnotizen": 14,
     "messungen": 57,
     "lieferungen": 2,
     "abschluesse": 14,
-    "putzlog": 135,
+    "putzlog": 120,
     "rundgaenge": 29
    }
   },

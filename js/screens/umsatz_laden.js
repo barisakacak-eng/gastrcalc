@@ -79,7 +79,7 @@ function teamView(stand) {
       <div class="team-wahl"><button type="button" class="knopf glut" data-a="ul-team-ja">${esc(t("allgemein.ja"))}</button><button type="button" class="knopf zweit" data-a="ul-team-nein">${esc(t("allgemein.nein"))}</button></div>
     </div>${nav("start")}`;
   const stunde = (x) => (x.modell || x.modellNeu) !== "monat";
-  const an = { eintraege: team.filter((x) => x.an && stunde(x)) }; const lohn = teamTagLohn(an); const kosten = teamTagKosten(an);
+  const an = { datum: heuteGeschaeft(), eintraege: team.filter((x) => x.an && stunde(x)) }; // Datum: Vorschau mit dem Abgaben-Satz des Tages, wie beim Speichern const lohn = teamTagLohn(an); const kosten = teamTagKosten(an);
   const offen = team.some((x) => x.an && (x.person && !(x.modell || x.modellNeu) || (stunde(x) ? !x.satz || !x.art : !x.monatsBrutto || !x.art)));
   return `
     <div class="inhalt umsatz-laden team-tag">
@@ -100,7 +100,7 @@ function teamFeld(stand, H) {
   const k = kompaktVon(stand, H); const satzGemerkt = Number(stand.team?.stundenlohn) > 0 ? stand.team.stundenlohn : null;
   const pers = teamEntwurf.pers ?? (k ? String(k.personen) : ""); const std = teamEntwurf.std ?? (k ? wertAnzeige(k.stunden) : "");
   const satz = parseZahl(teamEntwurf.satz ?? "") ?? satzGemerkt; const stdZahl = parseZahl(std);
-  const kosten = satz && stdZahl > 0 ? teamTagKosten({ eintraege: [{ stunden: stdZahl, satz, art: "angestellt" }] }) : null;
+  const kosten = satz && stdZahl > 0 ? teamTagKosten({ datum: H, eintraege: [{ stunden: stdZahl, satz, art: "angestellt" }] }) : null;
   const unter = satzGemerkt && !satzAuf ? `<button type="button" class="ul-team-satz-zeile" data-a="ul-satz-auf">${esc(t("teamTag.kompaktKosten", fmtEuro(satzGemerkt, { dezimal: 2 }), kosten !== null ? fmtEuro(kosten, { dezimal: 0 }) : "–"))}</button>` : "";
   const zahl = (f, w, e, im) => `<label class="ul-team-zahl"><input inputmode="${im}" enterkeyhint="done" autocomplete="off" data-f="${f}" value="${esc(w)}" placeholder="0" aria-label="${esc(e)}"><span class="einheit">${esc(e)}</span></label>`;
   return `<div class="ul-feld ul-team-kompakt"><span class="ul-liefer-text">${esc(t("teamTag.heute"))}${unter}</span>

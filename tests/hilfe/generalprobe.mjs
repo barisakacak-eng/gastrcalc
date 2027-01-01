@@ -243,7 +243,7 @@ function pruefenTag(X, H, K, i) {
   let un = 0; for (let d = z.start; d <= H; d = E.tagPlus(d, 1)) { const e = E.umsatzEintrag(s, d); if (e) un += e.umsatz / (1 + z.steuer); }
   if (!nah(un, z.umsatzNetto, 0.01)) befund("A", "zaehler-umsatz-netto", `${wo}: Netto ${r2(z.umsatzNetto)} ≠ nachgerechnet ${r2(un)}`);
   // Lohn: jeder Tag hat einen Eintrag → Lohn echt = Σ Stunden × Satz × Aufschlag, nur Tage ab Beginn des Monats bis H
-  let lohn = 0; for (let d = z.start; d <= H; d = E.tagPlus(d, 1)) for (const x of L[X].team.get(d) || []) lohn += x.stunden * kostenJeStunde(x.satz, x.art);
+  let lohn = 0; for (let d = z.start; d <= H; d = E.tagPlus(d, 1)) for (const x of L[X].team.get(d) || []) lohn += x.stunden * kostenJeStunde(x.satz, x.art, d); // 01.01.2027: Satz des Tages (Minijob 2027 teurer)
   if (!nah(z.lohn, lohn, 0.01)) befund("A", "lohn-summe", `${wo}: Zähler-Lohn ${r2(z.lohn)} ≠ Σ Stunden × Satz × Aufschlag ${r2(lohn)} (Monat ${M.von.slice(0, 7)})`);
   const mw = zs.muellWoche; const sw = E.schwundAuswertung(s, { von: M.von, bis: H });
   if (!(sw.muellwert >= 0) || !(mw.summe >= 0) || !(zs.muellHeute.wert >= 0)) befund("A", "muell-negativ", `${wo}: Müll-Euro negativ`, { monat: sw.muellwert, woche: mw.summe, heute: zs.muellHeute.wert });
@@ -414,13 +414,13 @@ TAG = "Stichtag"; uhr("2027-01-01", 23, 50);
     if (Math.ceil(m27.satz * 130 / 3) !== 633 || Math.ceil(m26.satz * 130 / 3) !== 603) befund("A", "minijob-formel", "Minijob-Grenze ≠ Mindestlohn × 130 / 3 aufgerundet");
     if (!mv || mv.neu !== 14.6 || mv.alt !== 13.9 || mv.minijobNeu !== 633 || mv.minijobAlt !== 603 || mv.ab !== J1) befund("A", "mindestlohn-vorschau", `${wo}: Vorschau 31.12. ≠ 13,90→14,60 / 603→633 ab 01.01.2027`, mv && { ab: mv.ab, alt: mv.alt, neu: mv.neu, minijob: [mv.minijobAlt, mv.minijobNeu] });
     else { let erw = 0; const von = E.tagPlus(D1, -27); const je = {}; for (let d = von; d <= D1; d = E.tagPlus(d, 1)) for (const x of L[X].team.get(d) || []) { const k = x.person; je[k] = je[k] || { std: 0, art: x.art, satz: x.satz }; je[k].std += x.stunden; je[k].satz = x.satz; }
-      for (const p of Object.values(je)) erw += p.std * MW.MONATSTAGE / 28 * (kostenJeStunde(m27.satz, p.art) - kostenJeStunde(p.satz, p.art));
+      for (const p of Object.values(je)) erw += p.std * MW.MONATSTAGE / 28 * (kostenJeStunde(m27.satz, p.art, "2027-01-01") - kostenJeStunde(p.satz, p.art, "2027-01-01"));
       if (!nah(mv.mehrMonat, erw, 0.01)) befund("A", "mindestlohn-mehr", `${wo}: Mehrkosten durch 14,60 € im Monat ${r2(mv.mehrMonat)} ≠ nachgerechnet ${r2(erw)}`);
       if (mv.grundlage !== "stunden" || mv.personen.length !== Object.keys(je).length) befund("A", "mindestlohn-personen", `${wo}: Vorschau Grundlage ${mv.grundlage}, ${mv.personen.length} Personen statt ${Object.keys(je).length}`); }
     if (MW.mindestlohnVorschau(s, J1) !== null) befund("A", "mindestlohn-nach", `${wo}: Vorschau am 01.01.2027 zeigt noch eine kommende Erhöhung`);
     const kT = ["2026-12-31", J1, "2027-01-02"].map((d) => MW.mindestlohnKarteZeigen(s, d)); if (!kT[0] || !kT[1] || !kT[2]?.seit) befund("C", "mindestlohn-karte-lueckentag", `${wo}: Mindestlohn-Karte (js/mindestlohn.js mindestlohnKarteZeigen) am 31.12. / 01.01. / 02.01.: ${kT.map((k) => (k ? (k.seit ? "seit" : "vorher") : "fehlt")).join(" / ")} – Erwartung: an jedem der drei Tage sichtbar`);
     // Lohnkosten Januar mit 14,60: Zähler-Lohn am 01.01. = Σ Stunden × 14,60 × Aufschlag
-    const lJ = (L[X].team.get(J1) || []).reduce((a, x) => a + x.stunden * kostenJeStunde(14.6, x.art), 0); if (!nah(zJ.lohn, lJ, 0.01) || (L[X].team.get(J1) || []).some((x) => x.satz !== 14.6)) befund("A", "lohn-jan", `${wo}: Januar-Lohn ${r2(zJ.lohn)} ≠ ${r2(lJ)} (Stunden × 14,60 € × Aufschlag)`);
+    const lJ = (L[X].team.get(J1) || []).reduce((a, x) => a + x.stunden * kostenJeStunde(14.6, x.art, J1), 0); if (!nah(zJ.lohn, lJ, 0.01) || (L[X].team.get(J1) || []).some((x) => x.satz !== 14.6)) befund("A", "lohn-jan", `${wo}: Januar-Lohn ${r2(zJ.lohn)} ≠ ${r2(lJ)} (Stunden × 14,60 € × Aufschlag)`);
     const tJ = stamm.teamTag(s, J1); if (!tJ || tJ.eintraege.some((x) => x.satz !== 14.6)) befund("A", "team-satz-jan", `${wo}: Teamtag 01.01. nicht mit 14,60 €`);
     const mk = (s.personen || []).find((p) => p.lohnArt === "minijob"); if (mk) { const dez = [...L[X].team].filter(([d]) => d <= D1).reduce((a, [, es]) => a + es.filter((x) => x.art === "minijob").reduce((b, x) => b + x.stunden * x.satz, 0), 0), jan = (L[X].team.get(J1) || []).filter((x) => x.art === "minijob").reduce((b, x) => b + x.stunden * x.satz, 0);
       if (dez > m26.minijob || jan > m27.minijob) befund("C", "minijob-grenze", `${wo}: Minijob-Lohn Dez ${r2(dez)} (Grenze ${m26.minijob}) / Jan ${r2(jan)} (Grenze ${m27.minijob})`); if (mk.stundenlohn !== 14.6) befund("A", "person-stundenlohn", `Minijob-Person trägt Stundenlohn ${mk.stundenlohn} statt 14,60`); }

@@ -49,14 +49,14 @@ export function mindestlohnVorschau(stand, datum) {
     for (const p of ps) {
       const stundenMonat = p.stunden * MONATSTAGE / 28;
       const mehrStunde = Math.max(0, n.satz - p.satz);
-      const mehr = stundenMonat * (kostenJeStunde(p.satz + mehrStunde, p.art) - kostenJeStunde(p.satz, p.art));
+      const mehr = stundenMonat * (kostenJeStunde(p.satz + mehrStunde, p.art, n.ab) - kostenJeStunde(p.satz, p.art, n.ab));
       out.personen.push({ person: p.person, name: p.name, satz: p.satz, art: p.art, stundenMonat, mehrStunde, mehrMonat: mehr });
       out.mehrMonat += mehr;
     }
   } else if (Number(stand?.team?.personen) > 0 && Number(stand?.team?.stundenProPerson) > 0) {
     out.grundlage = "team";
     const std = Number(stand.team.personen) * Number(stand.team.stundenProPerson);
-    out.mehrMonat = std * (kostenJeStunde(n.satz) - kostenJeStunde(a.satz));
+    out.mehrMonat = std * (kostenJeStunde(n.satz, undefined, n.ab) - kostenJeStunde(a.satz, undefined, n.ab));
   }
   out.offen = (stand?.personen || []).filter((p) => !p.entfernt && p.aktiv !== false && p.lohnModell === "monat" && !ps.some((x) => x.person === p.id)).length;
   // ≈ immer: Arbeitgeberanteil „angestellt“ ist selbst ein Richtwert (ohne Berufsgenossenschaft), Stunden sind hochgerechnet
