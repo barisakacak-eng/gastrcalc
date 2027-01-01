@@ -107,7 +107,7 @@ test("Nie negativ: fällt die Rechnung unter null, gilt 0 mit Hinweis „Einkauf
   const s = laden(); vk.handVerkaufSetzen(s, "2026-10-16", "g2", 150);
   const c = ware(b.bestandStand(s, { heuteTag: H }), "Cola");
   assert.equal(c.bestand, 0); assert.equal(c.negativ, true); assert.equal(c.sicherheit, "grob");
-  assert.ok(c.luecken.some((l) => l.art === "negativ")); assert.equal(i18n.t("bestand.luecken.negativ"), "Einkauf fehlt wohl oder Inventur zu alt");
+  assert.ok(c.luecken.some((l) => l.art === "negativ")); assert.equal(i18n.t("bestand.luecken.negativ"), "Es fehlt wohl ein Einkauf, oder die Inventur ist zu alt");
   const z = b.bestellVorschlag(s, { heuteTag: H }).zeilen.find((x) => x.name === "Cola"); assert.equal(z.dringend, "leer");
 });
 

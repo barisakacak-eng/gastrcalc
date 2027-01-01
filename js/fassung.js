@@ -1,2 +1,2 @@
 // Wird von tools/sw_liste.py geschrieben – nicht von Hand ändern.
-export const FASSUNG = "2027-01-01.12";
+export const FASSUNG = "2027-01-01.14";
