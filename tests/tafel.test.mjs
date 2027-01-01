@@ -141,8 +141,8 @@ test("Export: eine einzige HTML-Datei, alles eingebettet, keine Verweise nach au
   const liste = T.tafelBildListe(b); assert.ok(liste.some((x) => x.schluessel === "eigen:f-1"), "eigenes Foto"); assert.ok(liste.some((x) => x.schluessel.startsWith("foto:")));
   assert.equal(new Set(liste.map((x) => x.schluessel)).size, liste.length, "jedes Bild nur einmal");
   const gelesen = [];
-  const bilder = await T.tafelBilder(b, { lesen: async (bild) => { gelesen.push(bild); return bild.foto === "g-pommes" ? null : "data:image/webp;base64,UklGRg=="; } });
-  assert.equal(gelesen.length, liste.length); assert.ok(!Object.keys(bilder).includes("foto:g-pommes"));
+  const bilder = await T.tafelBilder(b, { lesen: async (bild) => { gelesen.push(bild); return bild.foto === "g-pommes-frites-beilage" ? null : "data:image/webp;base64,UklGRg=="; } });
+  assert.equal(gelesen.length, liste.length); assert.ok(!Object.keys(bilder).includes("foto:g-pommes-frites-beilage"));
   const d = T.tafelDatei(b, bilder);
   assert.match(d.name, /^menuetafel-beispiel-doener-\d{4}-\d{2}-\d{2}\.html$/); assert.equal(d.typ, "text/html;charset=utf-8");
   const html = d.text;

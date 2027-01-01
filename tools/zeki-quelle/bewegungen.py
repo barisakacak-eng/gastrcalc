@@ -36,7 +36,7 @@ def kopfschuetteln(i):
     return dict(miene='warnung', kopf=(3.2 * w, 0, 1.5 * w), blick=(6.5 * w, 0))
 def pruefen(i):
     u = i / 24; t = halt(u, .2, .82); w = welle((u - .2) / .62, 1) if .2 < u < .82 else 0
-    return dict(miene='import' if t > .25 else 'neutral', kopf=(0, 0, -4 * t), blick=(7 * w, 1.5 * t))
+    return dict(miene='aufmerksam' if t > .25 else 'neutral', kopf=(0, 0, -4 * t), blick=(7 * w, 1.5 * t))  # 01.01.2027 (Baris: Vorschlag B): offene Augen statt „import“
 def preis(i):
     u = i / 24; t = halt(u, .2, .82); w = welle((u - .2) / .62, 1) if .2 < u < .82 else 0
     return dict(miene='preis' if t > .25 else 'neutral', kopf=(0, 0, 5 * w * t), blick=(6 * w, 3 * t), R=H(heben=22 * t, beugen=-158 * t, vorn=t > .15) if t > .02 else {})
@@ -82,7 +82,7 @@ def suchen(i):
     u = i / 24; t = halt(u, .22, .82); w = welle((u - .22) / .6, 1) if .22 < u < .82 else 0
     import rig
     arm = dict(heben=(24 + 4 * w) * t, beugen=-156 * t, vorn=t > .15)
-    p = dict(miene='import' if t > .3 else 'neutral', blick=(5 * w, 2 * t), kopf=(0, 0, -3 * t), R=H(**arm) if t > .02 else {})
+    p = dict(miene='aufmerksam' if t > .3 else 'neutral', blick=(5 * w, 2 * t), kopf=(0, 0, -3 * t), R=H(**arm) if t > .02 else {})
     if t > .2:
         W = rig.arm('R', hand='offen', **arm)['hand']
         p['requisit'] = dict(art='lupe', x=W[0] - 20, y=W[1] - 40, w=0, deck=sm((t - .2) / .3))
@@ -115,22 +115,22 @@ def muenze(i):
 BEWEGUNGEN = {
     'warten': (warten, 4200, 'neutral'), 'zwinkern': (zwinkern, 720, 'hilfe'), 'grinsen': (grinsen, 720, 'freude'),
     'hand': (hand, 1200, 'hilfe'), 'nicken': (nicken, 1200, 'hilfe'), 'kopfschuetteln': (kopfschuetteln, 1200, 'warnung'),
-    'pruefen': (pruefen, 1200, 'import'), 'preis': (preis, 1200, 'preis'),
+    'pruefen': (pruefen, 1200, 'aufmerksam'), 'preis': (preis, 1200, 'preis'),
     'zeigen-links': (zeigen('L', 84, 0, (-7, 0), -3), 1400, 'neutral'), 'zeigen-rechts': (zeigen('R', 84, 0, (7, 0), 3), 1400, 'neutral'),
     'zeigen-oben': (zeigen('R', 132, 24, (3, -6), 2), 1400, 'aufmerksam'), 'zeigen-unten': (zeigen('R', 38, -8, (4, 6), 3), 1400, 'neutral'),
     'kopf-drehen': (kopf_drehen, 1600, 'neutral'), 'auftreten': (auftreten, 2400, 'hilfe'), 'abgehen': (abgehen, 2400, 'hilfe'),
     'schuerze': (schuerze, 1800, 'neutral'), 'daumen': (daumen, 1400, 'bestaetigt'), 'nachdenken': (nachdenken, 1800, 'frage'),
-    'schreiben': (schreiben, 1800, 'neutral'), 'suchen': (suchen, 1800, 'import'), 'zahlen-zeigen': (zahlen_zeigen, 1800, 'hilfe'),
+    'schreiben': (schreiben, 1800, 'neutral'), 'suchen': (suchen, 1800, 'aufmerksam'), 'zahlen-zeigen': (zahlen_zeigen, 1800, 'hilfe'),
     'papier-zeigen': (papier_zeigen, 1800, 'hilfe'), 'jubeln': (jubeln, 1400, 'freude'), 'foto': (foto, 1800, 'neutral'), 'muenze': (muenze, 1600, 'bestaetigt'),
 }
 # Bühne: Bauart/Ansicht -> (Bewegung, Bild, Miene). Immer zwei offene Augen.
 BUEHNE = {
     'start': ('hand', 12, 'hilfe'), 'foto-auswahl': ('zeigen-unten', 12, 'neutral'), 'zahl-eingeben': ('schreiben', 12, 'neutral'),
-    'rundgang': ('schreiben', 12, 'import'), 'abhak-liste': ('zeigen-unten', 12, 'hilfe'), 'geschafft': ('jubeln', 9, 'freude'),
-    'buero': ('warten', 0, 'hilfe'), 'eintragsliste': ('suchen', 12, 'import'), 'eintrag-aendern': ('schreiben', 12, 'hilfe'),
+    'rundgang': ('schreiben', 12, 'aufmerksam'), 'abhak-liste': ('zeigen-unten', 12, 'hilfe'), 'geschafft': ('jubeln', 9, 'freude'),
+    'buero': ('warten', 0, 'hilfe'), 'eintragsliste': ('suchen', 12, 'aufmerksam'), 'eintrag-aendern': ('schreiben', 12, 'hilfe'),
     'zahlen-verlauf': ('zahlen-zeigen', 12, 'hilfe'), 'papier-aushang': ('papier-zeigen', 12, 'hilfe'), 'blatt-sperre': ('warten', 0, 'warnung'),
     'intro': ('warten', 0, 'hilfe'), 'sprache': ('hand', 12, 'hilfe'), 'laden': ('zeigen-links', 12, 'hilfe'),
-    'karte-fotografieren': ('foto', 9, 'neutral'), 'kuehlgeraete': ('pruefen', 9, 'import'), 'kosten': ('nachdenken', 12, 'frage'),
+    'karte-fotografieren': ('foto', 9, 'neutral'), 'kuehlgeraete': ('pruefen', 9, 'aufmerksam'), 'kosten': ('nachdenken', 12, 'frage'),
     'fertig': ('jubeln', 9, 'freude'), 'fuehrung': ('zeigen-oben', 12, 'aufmerksam'), 'heute-morgen': ('hand', 12, 'hilfe'),
     'heute-mittendrin': ('zeigen-unten', 12, 'neutral'), 'heute-abend': ('daumen', 12, 'bestaetigt'), 'menue-blatt': ('zeigen-links', 12, 'neutral'),
 }

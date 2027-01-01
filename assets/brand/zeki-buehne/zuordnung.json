@@ -38,14 +38,14 @@
  {
   "ansicht": "rundgang",
   "haltung": "schreiben",
-  "miene": "import",
+  "miene": "aufmerksam",
   "datei": "assets/brand/zeki-buehne/rundgang.webp",
   "masse": [
    512,
    354
   ],
   "schnitt_y": 245,
-  "bytes": 13600
+  "bytes": 13856
  },
  {
   "ansicht": "abhak-liste",
@@ -86,14 +86,14 @@
  {
   "ansicht": "eintragsliste",
   "haltung": "suchen",
-  "miene": "import",
+  "miene": "aufmerksam",
   "datei": "assets/brand/zeki-buehne/eintragsliste.webp",
   "masse": [
    512,
    354
   ],
   "schnitt_y": 245,
-  "bytes": 13556
+  "bytes": 13824
  },
  {
   "ansicht": "eintrag-aendern",
@@ -194,14 +194,14 @@
  {
   "ansicht": "kuehlgeraete",
   "haltung": "pruefen",
-  "miene": "import",
+  "miene": "aufmerksam",
   "datei": "assets/brand/zeki-buehne/kuehlgeraete.webp",
   "masse": [
    512,
    354
   ],
   "schnitt_y": 245,
-  "bytes": 12498
+  "bytes": 12786
  },
  {
   "ansicht": "kosten",

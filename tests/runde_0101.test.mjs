@@ -34,26 +34,28 @@ import { leererBetrieb } from "../js/store.js";
 const foto = (name, klasse = "haupt") => fotoName({ name, klasse, rezeptFamilie: klasse === "getraenk" ? "" : rezeptBauen(name)?.familie || "" });
 
 test("Bildzuordnung Getränke: Kaffee und Bier haben ihr eigenes Foto, Fanta keine Cola-Dose, Orangensaft kein Limo-Bild", () => {
-  for (const n of ["Espresso", "Cappuccino", "Latte Macchiato", "Filterkaffee", "Heiße Schokolade"]) assert.equal(foto(n, "getraenk"), "g-kaffee", n);
+  for (const n of ["Espresso", "Heiße Schokolade", "Kaffee Crema"]) assert.equal(foto(n, "getraenk"), "g-kaffee", n);
+  assert.equal(foto("Cappuccino", "getraenk"), "g-cappuccino"); assert.equal(foto("Latte Macchiato", "getraenk"), "g-cappuccino"); assert.equal(foto("Filterkaffee", "getraenk"), "g-filterkaffee"); // seit 01.01.2027 eigene Fotos
   for (const n of ["Pils 0,5", "Radler", "Helles Bier"]) assert.equal(foto(n, "getraenk"), "g-bier", n);
   assert.equal(foto("Fanta Orange", "getraenk"), "d-fanta-0-2-l"); assert.equal(foto("Cola 0,33", "getraenk"), "d-cola");
-  assert.equal(foto("Sprite", "getraenk"), "d-gazoz"); assert.equal(foto("Uludağ Gazoz", "getraenk"), "d-gazoz");
-  assert.equal(foto("Orangensaft 0,2 l", "getraenk"), "d-saft"); assert.equal(foto("Apfelschorle", "getraenk"), "d-saft");
-  assert.equal(foto("Eistee Pfirsich", "getraenk"), "d-eistee"); assert.equal(foto("Tee", "getraenk"), "d-tee"); assert.equal(foto("Ayran", "getraenk"), "g-ayran");
+  assert.equal(foto("Sprite", "getraenk"), "d-sprite-0-2-l"); assert.equal(foto("Uludağ Gazoz", "getraenk"), "d-gazoz");
+  assert.equal(foto("Orangensaft 0,2 l", "getraenk"), "g-orangensaft-0-2-l"); assert.equal(foto("Orangensaft groß", "getraenk"), "g-orangensaft-0-2-l"); assert.equal(foto("Apfelschorle", "getraenk"), "d-saft");
+  assert.equal(foto("Eistee Pfirsich", "getraenk"), "d-eistee"); assert.equal(foto("Tee", "getraenk"), "g-tee"); assert.equal(foto("Türkischer Tee", "getraenk"), "d-tee"); assert.equal(foto("Ayran", "getraenk"), "g-ayran");
   for (const n of ["Espresso", "Pils", "Fanta", "Rotwein", "Wasser"]) assert.doesNotMatch(String(foto(n, "getraenk")), /doener|pizza|burger|pommes/, n + ": Getränk nie mit Gerichtfoto");
 });
 
 test("Bildzuordnung Gerichte: der Name schlägt die Rezept-Familie, wo die Familie ein falsches Bild gab", () => {
   assert.equal(foto("Köfte Teller"), "g-koefte"); assert.equal(foto("Kebab Spieß"), "g-adana"); assert.equal(foto("Adana-Spieß"), "g-adana");
   assert.equal(foto("Calzone"), "g-pizza"); assert.equal(foto("Spaghettieis", "kleinigkeit"), "g-eis");
-  assert.equal(foto("Wiener Schnitzel mit Pommes"), "g-fleischgericht"); assert.equal(foto("Schnitzel mit Pommes"), "g-fleischgericht");
+  assert.equal(foto("Wiener Schnitzel mit Pommes"), "g-fleischgericht"); assert.equal(foto("Schnitzel mit Pommes"), "g-schnitzel-mit-pommes");
   assert.equal(foto("Frikadelle im Brötchen"), "g-koefte"); assert.equal(foto("Frühstücksteller klein", "kleinigkeit"), "g-fruehstueck");
   assert.equal(foto("Crispy Chicken Burger"), "g-burger");
   // Hähnchen- und Käsespieß: lieber kein Foto (Symbol) als der Hackspieß
   assert.notEqual(foto("Hähnchenspieß mit Dip"), "g-adana"); assert.notEqual(foto("Käsespieß"), "g-adana");
   // unverändert richtig
   assert.equal(foto("Dönerteller"), "g-doener-teller"); assert.equal(foto("Döner Kebab"), "g-doener"); assert.equal(foto("Bratwurst im Brötchen"), "g-wurst");
-  assert.equal(foto("Currywurst mit Pommes"), "g-currywurst"); assert.equal(foto("Gebratener Reis mit Ei"), "g-asia-reis"); assert.equal(foto("Pommes groß", "kleinigkeit"), "g-pommes");
+  assert.equal(foto("Currywurst mit Pommes"), "g-currywurst-mit-pommes"); assert.equal(foto("Currywurst"), "g-currywurst"); assert.equal(foto("Gebratener Reis mit Ei"), "g-asia-reis");
+  assert.equal(foto("Pommes groß", "kleinigkeit"), "g-pommes-gross"); assert.equal(foto("Pommes klein", "kleinigkeit"), "g-pommes");
 });
 
 test("Eigenes Gericht: Orangensaft, Apfelschorle und Uludağ sind Getränke; Teller, Ayran und Pommes bleiben, was sie waren", () => {
@@ -115,7 +117,7 @@ test("Ordner: der Pfeil vor/zurück geht nie in die Zukunft (Monat beim Buchhalt
 test("Bildzuordnung: Suppe, Sucuk und Lasagne behalten ihre Regel (ein Kommentar mitten in der Zeile hatte sie abgeschaltet)", async () => {
   const { fotoName } = await import("../js/bilder.js");
   const f = (name, klasse = "haupt") => fotoName({ name, klasse });
-  assert.equal(f("Linsensuppe"), "g-suppe"); assert.equal(f("Sucuk im Brot"), "g-sucuk"); assert.equal(f("Lasagne"), "g-lasagne");
+  assert.equal(f("Linsensuppe"), "g-linsensuppe"); assert.equal(f("Hühnersuppe"), "g-suppe"); assert.equal(f("Sucuk im Brot"), "g-sucuk"); assert.equal(f("Lasagne"), "g-lasagne");
   assert.equal(f("Tantuni"), "g-duerum"); assert.equal(f("Hot Dog"), "g-wurst"); assert.equal(f("Belegtes Brötchen"), "g-fruehstueck");
   assert.equal(f("Fischbrötchen"), null, "kein passendes Foto → Symbol, kein falsches Bild");
   // kein „//“-Kommentar mitten in einer Regelzeile (schaltet alles dahinter ab)

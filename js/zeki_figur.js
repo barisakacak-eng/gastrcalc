@@ -16,11 +16,11 @@ export const ORDNER_BUEHNE = "assets/brand/zeki-buehne/", ORDNER_FOLGEN = "asset
 
 // ---------- Bühnen-Bilder: Schlüssel → [Haltung, Miene] (aus assets/brand/zeki-buehne/zuordnung.json) ----------
 const BUEHNE = {
-  "start": ["hand", "hilfe"], "foto-auswahl": ["zeigen-unten", "neutral"], "zahl-eingeben": ["schreiben", "neutral"], "rundgang": ["schreiben", "import"],
-  "abhak-liste": ["zeigen-unten", "hilfe"], "geschafft": ["jubeln", "freude"], "buero": ["warten", "hilfe"], "eintragsliste": ["suchen", "import"],
+  "start": ["hand", "hilfe"], "foto-auswahl": ["zeigen-unten", "neutral"], "zahl-eingeben": ["schreiben", "neutral"], "rundgang": ["schreiben", "aufmerksam"],
+  "abhak-liste": ["zeigen-unten", "hilfe"], "geschafft": ["jubeln", "freude"], "buero": ["warten", "hilfe"], "eintragsliste": ["suchen", "aufmerksam"],
   "eintrag-aendern": ["schreiben", "hilfe"], "zahlen-verlauf": ["zahlen-zeigen", "hilfe"], "papier-aushang": ["papier-zeigen", "hilfe"], "blatt-sperre": ["warten", "warnung"],
   "intro": ["warten", "hilfe"], "sprache": ["hand", "hilfe"], "laden": ["zeigen-links", "hilfe"], "karte-fotografieren": ["foto", "neutral"],
-  "kuehlgeraete": ["pruefen", "import"], "kosten": ["nachdenken", "frage"], "fertig": ["jubeln", "freude"], "fuehrung": ["zeigen-oben", "aufmerksam"],
+  "kuehlgeraete": ["pruefen", "aufmerksam"], "kosten": ["nachdenken", "frage"], "fertig": ["jubeln", "freude"], "fuehrung": ["zeigen-oben", "aufmerksam"],
   "heute-morgen": ["hand", "hilfe"], "heute-mittendrin": ["zeigen-unten", "neutral"], "heute-abend": ["daumen", "bestaetigt"], "menue-blatt": ["zeigen-links", "neutral"],
 };
 export const ZEKI_BUEHNE = Object.fromEntries(Object.entries(BUEHNE).map(([k, [haltung, miene]]) => [k, { datei: `${ORDNER_BUEHNE}${k}.webp`, haltung, miene }]));
@@ -37,9 +37,9 @@ export const mienenBild = (zustand) => `${ORDNER_MIENEN}zeki-${MIENEN.includes(z
 // ---------- Bewegungs-Folgen (aus assets/brand/zeki/ablauf.json): Name → [Dauer ms, Miene, beginnt in Ruhe, endet in Ruhe, Schleife] ----------
 const FOLGEN = {
   "warten": [4200, "neutral", 1, 1, 1], "zwinkern": [720, "hilfe", 1, 1, 0], "grinsen": [720, "freude", 1, 1, 0], "hand": [1200, "hilfe", 1, 1, 0], "nicken": [1200, "hilfe", 1, 1, 0],
-  "kopfschuetteln": [1200, "warnung", 1, 1, 0], "pruefen": [1200, "import", 1, 1, 0], "preis": [1200, "preis", 1, 1, 0], "zeigen-links": [1400, "neutral", 1, 1, 0], "zeigen-rechts": [1400, "neutral", 1, 1, 0],
+  "kopfschuetteln": [1200, "warnung", 1, 1, 0], "pruefen": [1200, "aufmerksam", 1, 1, 0], "preis": [1200, "preis", 1, 1, 0], "zeigen-links": [1400, "neutral", 1, 1, 0], "zeigen-rechts": [1400, "neutral", 1, 1, 0],
   "zeigen-oben": [1400, "aufmerksam", 1, 1, 0], "zeigen-unten": [1400, "neutral", 1, 1, 0], "kopf-drehen": [1600, "neutral", 1, 1, 0], "auftreten": [2400, "hilfe", 0, 1, 0], "abgehen": [2400, "hilfe", 1, 0, 0],
-  "schuerze": [1800, "neutral", 1, 1, 0], "daumen": [1400, "bestaetigt", 1, 1, 0], "nachdenken": [1800, "frage", 1, 1, 0], "schreiben": [1800, "neutral", 1, 1, 0], "suchen": [1800, "import", 1, 1, 0],
+  "schuerze": [1800, "neutral", 1, 1, 0], "daumen": [1400, "bestaetigt", 1, 1, 0], "nachdenken": [1800, "frage", 1, 1, 0], "schreiben": [1800, "neutral", 1, 1, 0], "suchen": [1800, "aufmerksam", 1, 1, 0],
   "zahlen-zeigen": [1800, "hilfe", 1, 1, 0], "papier-zeigen": [1800, "hilfe", 1, 1, 0], "jubeln": [1400, "freude", 1, 1, 0], "foto": [1800, "neutral", 1, 1, 0], "muenze": [1600, "bestaetigt", 1, 1, 0],
 };
 export const ZEKI_FOLGEN = Object.fromEntries(Object.entries(FOLGEN).map(([name, [dauerMs, miene, anfang, ende, schleife]]) => [name, { name, miene, dauerMs, beginntInRuhe: !!anfang, endetInRuhe: !!ende, schleife: !!schleife }]));

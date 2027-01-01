@@ -8,13 +8,16 @@ import { FOTOS } from "./data/fotos.js";
 const PIKTO = { doener: "g-doener", "haehnchen-doener": "g-doener", wrap: "g-duerum", "falafel-wrap": "g-duerum", "doener-teller": "g-teller", teller: "g-teller", "falafel-teller": "g-teller",
   "doener-box": "g-box", lahmacun: "g-lahmacun", pide: "g-pide", seele: "g-seele", pizza: "g-pizza", nudeln: "g-nudeln", boerek: "g-boerek", falafel: "g-falafel",
   "doener-salat": "g-salat", salat: "g-salat", pommes: "g-pommes", burger: "g-burger", currywurst: "g-currywurst", wurst: "g-currywurst", "asia-nudeln": "g-asia-nudeln", "pad-thai": "g-asia-nudeln", "asia-reis": "g-asia-nudeln" };
-const FOTO = { "haehnchen-doener": "g-doener", "falafel-wrap": "g-falafel", wrap: "g-duerum", teller: "g-doener-teller", "falafel-teller": "g-falafel-teller", "doener-salat": "g-salat",
+const FOTO = { "haehnchen-doener": "g-doener", "falafel-wrap": ["g-falafel-wrap", "g-falafel"], wrap: "g-duerum", teller: "g-doener-teller", "falafel-teller": "g-falafel-teller", "doener-salat": "g-salat",
   shawarma: "g-duerum", pljeskavica: "g-cevapi", sosse: "g-sosse" };
 // Fallback nach Name (erste passende Regel) und nach Katalogbereich, wenn die Familie kein Foto hat (Prüfung 15.10.)
 const NAME_FOTO = [[/adana|urfa/i, "g-adana", "g-koefte"], [/^(?!.*(h[äa]hnchen|chicken|tavuk|pute|k[äa]se|halloumi|gem[üu]se|obst|garnele|fisch)).*spie(ß|ss)/i, "g-adana", "g-koefte"] /* 01.01.2027: Hähnchen- und Käsespieß bekamen den Hackspieß */, [/lasagne/i, "g-lasagne", "g-auflauf"], [/sucuk/i, "g-sucuk"], [/suppe|[çc]orba/i, "g-suppe"],
   [/reis|pilav/i, "g-reis"], [/gem[üu]se/i, "g-gemuese"], [/schnitzel/i, "g-fleischgericht"], [/fr[üu]hst[üu]ck/i, "g-fruehstueck"], [/kuchen|torte/i, "g-kuchen"],
+  [/cappuccino|latte|macchiato|flat white|milchkaffee/i, "g-cappuccino", "g-kaffee"], [/aperol|\bspritz\b|sprizz/i, "g-aperol-spritz", "g-cocktail"], [/\bgin\b/i, "g-gin-tonic", "g-cocktail"], [/mojito|caipi|\bhugo\b/i, "g-mojito", "g-cocktail"],
+  [/cocktail|cuba libre|whisky sour|longdrink|daiquiri|colada|tequila sunrise|moscow mule|sex on the beach/i, "g-cocktail"], [/orangensaft|o-saft/i, "g-orangensaft-0-2-l", "d-saft", "g-getraenk"],
+  [/hausgemacht.*limo|zitronen?limo|limonata|lemonade/i, "g-hausgemachte-limonade-0-4-l", "d-limo", "g-getraenk"],
   [/kaffee|espresso|cappuccino|latte|flat white|kakao|hei(ß|ss)e schokolade|chai/i, "g-kaffee"], [/eis\b|eisbecher/i, "g-eis"], [/bier|pils|radler/i, "g-bier"], [/ayran/i, "g-ayran"],
-  [/fanta|orangenlimo/i, "d-fanta-0-2-l", "d-limo", "g-getraenk"], [/sprite|7.?up|seven.?up|zitronenlimo|gazoz(?![a-zäöüßı])|uluda[gğ]$/i, "d-gazoz", "g-getraenk"], [/cola/i, "d-cola", "g-getraenk"], [/wasser|sprudel/i, "d-wasser", "g-getraenk"],
+  [/fanta|orangenlimo/i, "d-fanta-0-2-l", "d-limo", "g-getraenk"], [/sprite|7.?up|seven.?up/i, "d-sprite-0-2-l", "d-gazoz", "g-getraenk"], [/gazoz(?![a-zäöüßı])|uluda[gğ]$/i, "d-gazoz", "g-getraenk"], [/cola/i, "d-cola", "g-getraenk"], [/wasser|sprudel/i, "d-wasser", "g-getraenk"],
   [/eistee|ice ?tea/i, "d-eistee", "g-getraenk"], [/(?:saft|schorle)(?![a-zäöüß])/i, "d-saft", "g-getraenk"], [/limo(?:nade)?(?![a-zäöüß])|orange/i, "d-limo", "g-getraenk"], // 01.01.2027: Fanta bekam die Cola-Dose, Orangensaft die Limo-Dose (Saft steht jetzt vor „orange“)
   [/[çc]ay|\btee\b/i, "d-tee", "g-getraenk"], [/energy/i, "d-energy", "g-getraenk"], [/getr[äa]nk/i, "g-getraenk"], [/pommes|fries/i, "g-pommes"], [/falafel/i, "g-falafel"], [/salat/i, "g-salat"],
   [/pizza/i, "g-pizza"], [/burger/i, "g-burger"], [/b[öo]rek/i, "g-boerek"], [/lahmacun/i, "g-lahmacun"], [/pide/i, "g-pide"], [/d[üu]r[üu]m|wrap/i, "g-duerum"],
@@ -23,9 +26,21 @@ const BEREICH_FOTO = { doener: "g-doener", pizza: "g-pizza", burger: "g-burger",
   beilagen: "g-pommes", alkoholfrei: "g-getraenk", suppe: "g-suppe", kuchen: "g-kuchen", kaffee: "g-kaffee", fruehstueck: "g-fruehstueck", eis: "g-eis", bier: "g-bier", fleischgericht: "g-fleischgericht" };
 // 01.01.2027 (Bild-Bestandsaufnahme): Diese Namen schlagen die Rezept-Familie. Vorher bekam „Köfte Teller“ den Dönerteller, „Kebab Spieß“ den Döner im Brot,
 // „Calzone“ das Döner-Baguette, „Spaghettieis“ die Nudeln, „Wiener Schnitzel“ und „Frikadelle“ die Bratwurst, „Frühstücksteller“ den Dönerteller.
-const VOR_FAMILIE = [[/adana|urfa|(?:kebab|kebap|lamm|hack|k[öo]fte|[şs]i[şs])[ -]?spie(?:ß|ss)/i, "g-adana"], [/[çc]evap/i, "g-cevapi"], [/k[öo]fte|frikadelle|bulette/i, "g-koefte"],
+const VOR_FAMILIE = [[/(?:h[äa]hnchen|chicken|tavuk|puten?)[ -]?(?:spie(?:ß|ss)|[şs]i[şs])|souvlaki/i, "g-haehnchenspiess-mit-dip"], // 01.01.2027: Einzelbilder aus Sanjis Bildauftrag B, siehe unten VOR_FAMILIE_B
+  [/adana|urfa|(?:kebab|kebap|lamm|hack|k[öo]fte|[şs]i[şs])[ -]?spie(?:ß|ss)/i, "g-adana"], [/[çc]evap/i, "g-cevapi"], [/k[öo]fte|frikadelle|bulette/i, "g-koefte"],
   [/fr[üu]hst[üu]ck/i, "g-fruehstueck"], [/calzone|pizzabr[öo]tchen/i, "g-pizza"], [/spaghetti.?eis|eisbecher|\beis\b/i, "g-eis"], [/schnitzel/i, "g-fleischgericht"],
-  [/(?:chicken|h[äa]hnchen|crispy).*burger/i, "g-burger"]];
+  [/(?:chicken|h[äa]hnchen|crispy).*burger/i, "g-burger"],
+  // 01.01.2027 (Freigabe Baris): die 74 eingeschalteten Fotos auch für verwandte Namen – „Spaghetti Napoli“, „Linsensuppe“, „Cheesecake“, „Onion Rings“ …
+  [/margh?[ae]rita/i, "g-pizza-margherita"], [/pizza.*(?:salami|sucuk)|(?:salami|sucuk).*pizza/i, "g-pizza-salami"],
+  [/spaghetti(?!.?eis)|bolognese/i, "g-spaghetti-bolognese"], [/penne|arrabb?iata/i, "g-penne-arrabiata"],
+  [/tomaten(?:creme)?suppe/i, "g-tomatensuppe"], [/linsen|mercimek|bohnensuppe|eintopf/i, "g-linsensuppe"],
+  [/(?:griechisch|bauern|[çc]oban).*sala|sala.*(?:griechisch|bauern)/i, "g-griechischer-salat"], [/thunfisch.?sala/i, "g-thunfischsalat"], [/bohnensalat/i, "g-bohnensalat"], [/salatteller|bunter salat|beilagensalat/i, "g-salatteller"],
+  [/k[äa]sekuchen|cheesecake/i, "g-kaesekuchen-stueck"], [/muffin/i, "g-muffin"], [/tiramisu/i, "g-tiramisu-portion"], [/schoko(?:laden)?torte|brownie|sacher/i, "g-schokotorte"],
+  [/schoko(?:laden)?kuchen|lava ?cake/i, "g-schokoladenkuchen-stueck"], [/baklava/i, "g-baklava"],
+  [/onion ?rings?|zwiebelringe/i, "g-zwiebelringe"], [/mozzarella.?sticks/i, "r-mozzarella-sticks-tk"], [/falafel.?(?:box|bowl)/i, "g-falafel-box"],
+  [/^(?!.*(?:salat|burger|d[öo]ner|wrap|pizza|nudel|pasta)).*h[äa]hnchen(?:brust|filet)/i, "g-haehnchenbrust-mit-gemuese"],
+  [/backfisch|fischfilet|fish ?(?:&|and|n) ?chips|seelachs/i, "g-backfisch"], [/^brot$|brotkorb|portion brot|scheiben? brot/i, "g-brotlaib"]];
+const GETRAENK_FOTO = /ayran|getraenk|kaffee|bier|^d-|cappuccino|aperol|gin-tonic|mojito|cocktail|orangensaft|limonade/; // Fotos, die ein Getränk zeigen
 const VOR_TRAEGER = /pizza|pide|burger|d[üu]r[üu]m|wrap|lahmacun|sandwich/i;
 export function fotoName(g) {
   g = { ...g, name: g.vorlageName || g.name }; // Perfektionswoche: Fotos hängen am deutschen Vorlagennamen, auch wenn der Wirt türkisch oder englisch benennt
@@ -45,11 +60,11 @@ export function fotoName(g) {
   ].find(([re]) => re.test(g.name || ""));
   const kandidaten = [...(pilotGericht ? [pilotGericht[1]] : []),
     nameFoto === "g-doener-kebab" ? "g-doener" : nameFoto]; // Einzelbild je Gericht zuerst (Bildliste), dann Familie, Name, Bereich
-  if (g.klasse === "getraenk") for (const [re, ...namen] of NAME_FOTO) if (re.test(g.name || "") && namen.some((n) => /ayran|getraenk|kaffee|bier|^d-/.test(n))) { kandidaten.push(...namen); break; } // Getränk nie mit Gerichtfoto; Kaffee und Bier haben eigene Fotos (vorher: rote Dose)
+  if (g.klasse === "getraenk") for (const [re, ...namen] of NAME_FOTO) if (re.test(g.name || "") && namen.some((n) => GETRAENK_FOTO.test(n))) { kandidaten.push(...namen); break; } // Getränk nie mit Gerichtfoto; Kaffee und Bier haben eigene Fotos (vorher: rote Dose)
   if (g.klasse === "getraenk") kandidaten.push("g-getraenk");
   // Gegenprüfung 01.01.2027: Steht das Wort nur als Belag auf einer Pizza, Pide, im Burger oder Dürüm („Pizza Köfte“, „Schnitzelburger“, „Adana Dürüm“), gilt weiter die Familie
-  if (g.klasse !== "getraenk") { const vor = VOR_FAMILIE.find(([re]) => re.test(g.name || "")); if (vor && (!VOR_TRAEGER.test(g.name || "") || vor[1] === "g-burger" || vor[1] === "g-pizza")) kandidaten.push(vor[1]); }
-  if (f) kandidaten.push(FOTO[f] || "g-" + f);
+  if (g.klasse !== "getraenk") { const vor = VOR_FAMILIE.find(([re]) => re.test(g.name || "")); if (vor && (!VOR_TRAEGER.test(g.name || "") || /^g-(?:burger|pizza)/.test(vor[1]))) kandidaten.push(vor[1]); }
+  if (f) kandidaten.push(...[].concat(FOTO[f] || "g-" + f));
   for (const [re, ...namen] of NAME_FOTO) if (re.test(g.name || "")) { kandidaten.push(...namen); break; }
   if (g.bereich) kandidaten.push(BEREICH_FOTO[g.bereich]);
   if (g.klasse === "getraenk") kandidaten.push("g-getraenk");
@@ -79,14 +94,16 @@ const WARE = [[/brot|fladen|wrap|yufka|lavash|bun\b|br[öo]tchen|baguette|toast|
   [/kohl/i, "w-kohl"], [/spinat/i, "w-spinat"], [/mais/i, "w-mais"], [/(ö|oe)l(\s|$)|frittier/i, "w-oel"], [/olive/i, "w-oliven"], [/ananas/i, "w-ananas"], [/zitrone|limette/i, "w-zitrone"], [/salatmix|salatmischung/i, "w-salatmix"],
   [/nudel|penne|spaghetti|fusilli|tagliatelle|lasagne/i, "w-nudeln"], [/reis|basmati|bulgur|couscous/i, "w-reis"], [/mehl|teig|hefe/i, "w-mehl"], [/\bei(er)?\b/i, "w-ei"],
   [/pommes|kroketten|wedges|kartoffel/i, "w-pommes-tk"]];
-const GETRAENK = [[/ayran/i, "g-ayran"], [/cola|fanta|sprite|dose/i, "d-cola"], [/wasser|sprudel/i, "d-wasser"], [/limo|orange/i, "d-limo"], [/eistee|ice ?tea/i, "d-eistee"],
+const GETRAENK = [[/ayran/i, "g-ayran"], [/sprite|7.?up|zitronenlimo/i, "d-sprite-0-2-l"], [/cola|fanta|sprite|dose/i, "d-cola"], [/wasser|sprudel/i, "d-wasser"], [/limo|orange/i, "d-limo"], [/eistee|ice ?tea/i, "d-eistee"],
   [/[çc]ay|\btee\b/i, "d-tee"], [/energy|red ?bull/i, "d-energy"], [/saft|schorle/i, "d-saft"], [/gazoz/i, "d-gazoz"]];
 // Echte Fotos (Sanji Welle 3, r-* und v-*), sobald vorhanden; sonst bleibt das Piktogramm
 const R_ALIAS = { "w-doenerfleisch": (n) => /h[äa]hnchen|pute/i.test(n) ? "r-haehnchenspiess" : /geschnitten|kg|gegart/i.test(n) ? "r-doener-geschnitten" : "r-doenerspiess",
   "w-kohl": (n) => /wei(ß|ss)/i.test(n) ? "r-weisskohl" : "r-rotkohl", "w-kaese": (n) => /mozzarella/i.test(n) && !/gerieben/i.test(n) ? "r-mozzarella" : "r-pizzakaese",
-  "w-ei": () => "r-eier", "w-sosse": (n) => /kr[äa]uter|pizza|tomate/i.test(n) ? null /* Vorab-Prüfung D: kein Ketchup-Foto für Kräuter- oder Pizzasoße */ : /knoblauch|joghurt|wei(ß|ss)/i.test(n) ? "r-knoblauchsauce" : /scharf|chili|acı/i.test(n) ? "r-scharfe-sosse" : "r-ketchup-mayo",
-  "w-brot": (n) => /yufka|wrap|d[üu]r[üu]m|lavash|tortilla/i.test(n) ? "r-yufka" : /vollkorn.*(bun|br[öo]tchen)/i.test(n) ? "r-vollkorn-bun" : /burger.*(bun|br[öo]tchen)|\bbun\b/i.test(n) ? "r-burger-bun" : /br[öo]tchen/i.test(n) ? "r-buns" : "r-fladenbrot",
-  "w-falafel": () => "r-falafel-tk", "w-mehl": (n) => /pide/i.test(n) ? "r-pide-teig" : /pizza/i.test(n) ? "r-pizzateig" : /lahmacun/i.test(n) ? "r-lahmacun-teig" : "r-mehl", "w-hack": (n) => /patty/i.test(n) ? "r-patty" : "r-hack" };
+  "w-ei": () => "r-eier", "w-sosse": (n) => /kr[äa]uter/i.test(n) ? "r-kraeutersauce" : /pizza|tomate/i.test(n) ? "r-pizzasosse" /* Vorab-Prüfung D: kein Ketchup-Foto für Kräuter- oder Pizzasoße; seit 01.01.2027 eigene Fotos */ : /curry/i.test(n) ? "r-currysauce" : /joghurt|cac[iı]k|tzatziki|zaziki/i.test(n) ? "r-joghurtsauce" : /knoblauch|wei(ß|ss)/i.test(n) ? "r-knoblauchsauce" : /scharf|chili|acı/i.test(n) ? "r-scharfe-sosse" : "r-ketchup-mayo",
+  "w-brot": (n) => /baguette/i.test(n) ? "r-baguette" : /pita|brottasche|d[öo]nertasche/i.test(n) ? "r-pita-tasche" : /yufka|wrap|d[üu]r[üu]m|lavash|tortilla/i.test(n) ? "r-yufka" : /vollkorn.*(bun|br[öo]tchen)/i.test(n) ? "r-vollkorn-bun" : /burger.*(bun|br[öo]tchen)|\bbun\b/i.test(n) ? "r-burger-bun" : /br[öo]tchen/i.test(n) ? "r-buns" : "r-fladenbrot",
+  "w-falafel": () => "r-falafel-tk", "w-reis": (n) => /bulgur/i.test(n) ? "r-bulgur" : /couscous|kuskus/i.test(n) ? "r-couscous" : "r-reis",
+  "w-nudeln": (n) => /penne/i.test(n) ? "r-penne" : /band|tagliatelle/i.test(n) ? "r-bandnudeln" : "r-nudeln", "w-haehnchen": (n) => /brust|filet/i.test(n) ? "r-haehnchenbrust" : /streifen|geschnetzelt/i.test(n) ? "r-putenstreifen" : "r-haehnchen",
+  "w-fingerfood-tk": (n) => /nugget/i.test(n) ? "r-haehnchen-nuggets" : /mozzarella/i.test(n) ? "r-mozzarella-sticks-tk" : "r-fingerfood-tk", "w-mehl": (n) => /pide/i.test(n) ? "r-pide-teig" : /pizza/i.test(n) ? "r-pizzateig" : /lahmacun/i.test(n) ? "r-lahmacun-teig" : "r-mehl", "w-hack": (n) => /patty/i.test(n) ? "r-patty" : "r-hack" };
 const fotoFuer = (n, name) => { const kand = n.startsWith("v-") ? n : R_ALIAS[n] ? R_ALIAS[n](name) : "r-" + n.slice(2); return FOTOS.has(kand) ? kand : null; };
 // Trennung 2: Bildquelle einer Ware ohne HTML – { foto } (foto/<name>.webp) oder { pikto } (bilder/<name>.svg).
 export function wareBildQuelle(x) {

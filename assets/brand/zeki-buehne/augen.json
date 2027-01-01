@@ -165,27 +165,27 @@
      "seite": "links",
      "gefunden": true,
      "x": 206.5,
-     "y": 166.0,
-     "breite": 19,
-     "hoehe": 14,
-     "verhaeltnis": 0.74,
+     "y": 166.5,
+     "breite": 21,
+     "hoehe": 33,
+     "verhaeltnis": 1.57,
      "offen": true
     },
     {
      "seite": "rechts",
      "gefunden": true,
-     "x": 272.0,
+     "x": 272.5,
      "y": 163.0,
-     "breite": 20,
-     "hoehe": 14,
-     "verhaeltnis": 0.7,
+     "breite": 21,
+     "hoehe": 34,
+     "verhaeltnis": 1.62,
      "offen": true
     }
    ],
    "offen": 2,
-   "halb": 2,
+   "halb": 0,
    "flecken": 5,
-   "bytes": 13556,
+   "bytes": 13824,
    "groesse": [
     512,
     354
@@ -582,28 +582,28 @@
     {
      "seite": "links",
      "gefunden": true,
-     "x": 212.0,
-     "y": 166.0,
-     "breite": 20,
-     "hoehe": 14,
-     "verhaeltnis": 0.7,
+     "x": 212.5,
+     "y": 165.5,
+     "breite": 21,
+     "hoehe": 33,
+     "verhaeltnis": 1.57,
      "offen": true
     },
     {
      "seite": "rechts",
      "gefunden": true,
      "x": 278.0,
-     "y": 161.0,
-     "breite": 20,
-     "hoehe": 14,
-     "verhaeltnis": 0.7,
+     "y": 161.5,
+     "breite": 22,
+     "hoehe": 33,
+     "verhaeltnis": 1.5,
      "offen": true
     }
    ],
    "offen": 2,
-   "halb": 2,
+   "halb": 0,
    "flecken": 5,
-   "bytes": 12498,
+   "bytes": 12786,
    "groesse": [
     512,
     354
@@ -736,9 +736,9 @@
      "gefunden": true,
      "x": 203.0,
      "y": 174.0,
-     "breite": 20,
-     "hoehe": 14,
-     "verhaeltnis": 0.7,
+     "breite": 22,
+     "hoehe": 34,
+     "verhaeltnis": 1.55,
      "offen": true
     },
     {
@@ -746,16 +746,16 @@
      "gefunden": true,
      "x": 269.0,
      "y": 171.5,
-     "breite": 20,
-     "hoehe": 13,
-     "verhaeltnis": 0.65,
+     "breite": 22,
+     "hoehe": 33,
+     "verhaeltnis": 1.5,
      "offen": true
     }
    ],
    "offen": 2,
-   "halb": 2,
+   "halb": 0,
    "flecken": 5,
-   "bytes": 13600,
+   "bytes": 13856,
    "groesse": [
     512,
     354

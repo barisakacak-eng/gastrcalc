@@ -42,7 +42,7 @@ test("Zeiträume je Wert: aufsteigend, ohne Überlappung, nur der letzte ohne En
 test("laeuftAus: findet, was zum Jahresende ohne Nachfolger ausläuft (Warnung, kein Fehler)", () => {
   const l = laeuftAus("2026-11-12", 60);
   const ids = l.map((x) => x.id).sort();
-  const erwartet = ["abgaben_minijob", "abgaben_angestellt", "umlagen_angestellt", "eigenverbrauch_pauschale", "gema_radio_jahr"].sort();
+  const erwartet = ["abgaben_angestellt", "umlagen_angestellt", "eigenverbrauch_pauschale", "gema_radio_jahr"].sort(); // abgaben_minijob hat seit 01.01.2027 einen Nachfolger (geplant)
   if (l.length) console.warn("Regelwerk: läuft in 60 Tagen aus, ohne Nachfolger – bitte nachtragen: " + l.map((x) => `${x.id} (bis ${x.bis})`).join(", "));
   assert.deepEqual(ids, erwartet);
   assert.ok(l.every((x) => x.bis === "2026-12-31"));
@@ -55,8 +55,10 @@ test("Stichtag 31.12.2026 / 01.01.2027: Mindestlohn, Minijob, Sachbezug, veralte
   assert.equal(wert("sachbezug_mittag", "2026-12-31"), 4.57); assert.equal(wert("sachbezug_mittag", "2027-01-01"), 4.70);
   assert.equal(regel("sachbezug_mittag", "2026-12-31").status, "beschlossen"); assert.equal(regel("sachbezug_mittag", "2027-01-01").status, "beschlossen"); // 01.01.2027: Verordnung verkündet, Werte bestätigt (vdek, DATEV)
   assert.equal(regel("abgaben_minijob", "2026-12-31").veraltet, undefined);
-  assert.equal(regel("abgaben_minijob", "2027-01-01").veraltet, true, "ohne Eintrag für 2027: letzter Wert mit veraltet");
-  assert.equal(regel("abgaben_minijob", "2027-01-01").wert, 0.3117);
+  // 01.01.2027: Minijob 2027 als „geplant“ eingetragen (KV-Pauschale 17,5 %); angestellt hat noch keinen Eintrag → letzter Wert mit veraltet
+  assert.equal(regel("abgaben_minijob", "2027-01-01").veraltet, undefined); assert.equal(regel("abgaben_minijob", "2027-01-01").status, "geplant");
+  assert.equal(regel("abgaben_minijob", "2027-01-01").wert, 0.3564); assert.ok(Math.abs(0.175 + 0.15 + 0.02 + 0.008 + 0.0022 + 0.0012 - 0.3564) < 1e-9);
+  assert.equal(regel("abgaben_angestellt", "2027-01-01").veraltet, true, "ohne Eintrag für 2027: letzter Wert mit veraltet"); assert.equal(regel("abgaben_angestellt", "2027-01-01").wert, 0.2115);
   // die Leser liefern dasselbe
   assert.deepEqual([mindestlohnAm("2026-12-31").satz, mindestlohnAm("2026-12-31").minijob], [13.90, 603]);
   assert.deepEqual([mindestlohnAm("2027-01-01").satz, mindestlohnAm("2027-01-01").minijob], [14.60, 633]);
@@ -64,7 +66,8 @@ test("Stichtag 31.12.2026 / 01.01.2027: Mindestlohn, Minijob, Sachbezug, veralte
   assert.equal(svevAm("2027-01-01").mittag, 4.70); assert.equal(svevAm("2027-01-01").geplant, undefined); assert.equal(svevAm("2027-01-01").fruehstueck, 2.43); assert.equal(svevAm("2027-01-01").monat, 355);
   assert.equal(svevAm("2027-01-01").tag, 11.83); assert.equal(svevAm("2026-12-31").tag, 11.5);
   assert.equal(sachbezugWert(1, "mittag", "2026-12-31"), 4.57); assert.equal(sachbezugWert(1, "mittag", "2027-01-01"), 4.70);
-  assert.equal(lohnAufschlag("minijob", "2027-01-01").satz, lohnAufschlag("minijob", "2026-12-31").satz, "veraltet: derselbe Wert");
+  assert.ok(Math.abs(lohnAufschlag("minijob", "2027-01-01").satz - lohnAufschlag("minijob", "2026-12-31").satz - 0.0447) < 1e-9, "Minijob 2027: 4,47 Punkte mehr (KV +4,5, Insolvenzgeld −0,03)");
+  assert.equal(lohnAufschlag("minijob", "2027-01-01").stand, "2027"); assert.equal(lohnAufschlag("angestellt", "2027-01-01").satz, lohnAufschlag("angestellt", "2026-12-31").satz, "veraltet: derselbe Wert");
 });
 
 test("regel() verlangt einen Tag und kennt nur eingetragene Werte", () => {
