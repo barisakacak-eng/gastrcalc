@@ -80,6 +80,7 @@ test("Müll-Kacheln: im Döner-Laden ohne Karte steht Brot vor Pizzateig", () =>
   s.artikel = ["Pizzateig", "Pide-Teig", "Lahmacun-Teig", "Dönerbrot / Fladen", "Knoblauchsauce"].map((name) => ({ name, einheit: "g", gruppe: "vorprodukt" }));
   const namen = haeufigsteMuell(s, { mischen: true, datum: "2027-01-01" }).map((x) => x.name);
   assert.deepEqual(namen.slice(0, 2), ["Dönerbrot / Fladen", "Knoblauchsauce"]); assert.equal(namen.length, 5);
+  assert.deepEqual(haeufigsteMuell(s, { datum: "2027-01-01", max: 10000 }).filter((x) => x.typ === "artikel").slice(0, 2).map((x) => x.name), ["Dönerbrot / Fladen", "Knoblauchsauce"], "auch die Kacheln im Reiter „Ware“");
   s.betrieb.kuechen = ["pizza"]; // andere Küche: Reihenfolge wie angelegt
   assert.equal(haeufigsteMuell({ ...s, _takt: undefined }, { mischen: true, datum: "2027-01-02" }).map((x) => x.name)[0], "Pizzateig");
 });
