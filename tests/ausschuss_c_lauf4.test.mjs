@@ -33,7 +33,8 @@ test("P3 C3: ohne Rhythmus steht die USt-Zeile mit „Rhythmus wählen“", asyn
 test("P3 C4: Buchhalter-Ordner hat Teil „Arbeitszeiten“ mit Zeile und CSV, Beilagen nennen sie nicht mehr", async () => {
   const { monatsPaket } = await import("../js/export_steuer.js");
   const O = await import("../js/ordner_text.js");
-  const s = laden(); s.schichten = [{ id: "x1", datum: "2026-12-20", person: "p", von: "16:00", bis: "02:00", erfasst: "2026-12-20T23:00:00.000Z" }];
+  const s = laden(); s.angelegt = "2026-11-01T10:00:00.000Z"; // 01.01.2027: ein frisch angelegter Laden hat keinen Vormonat – der Test wurde am Neujahrstag rot
+  s.schichten = [{ id: "x1", datum: "2026-12-20", person: "p", von: "16:00", bis: "02:00", erfasst: "2026-12-20T23:00:00.000Z" }];
   const p = monatsPaket(s, { von: "2026-12-01", bis: "2026-12-31" }, "buch");
   assert.ok(p.teile.includes("arbeitszeiten"));
   assert.match(O.paketUnter("arbeitszeiten", p), /1/);

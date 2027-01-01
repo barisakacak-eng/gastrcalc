@@ -1,6 +1,6 @@
 // Lauf 6, Etappe 3: Lohnsteuer-Anmeldung nach § 41a Abs. 2 EStG (Monat, Vierteljahr, Jahr) und ESt-Vorauszahlung nur mit Bescheid
 // und nur bei Einzelunternehmen oder Personengesellschaft. Erwartete Tage von Hand aus dem Kalender 2027 (BW).
-import test from "node:test"; import assert from "node:assert/strict";
+import test, { mock } from "node:test"; import assert from "node:assert/strict";
 import { lohnsteuerTermine, lstRhythmusVorschlag, pflichtTermine } from "../js/fristen.js";
 import { termineLaden, lstRhythmusSetzen, lstVorjahrSetzen, lstVorschlag, estBescheidUmschalten, estTermineAn } from "../js/welle3.js";
 import { geld3View } from "../js/screens/geld3.js";
@@ -54,7 +54,9 @@ test("Kleinunternehmer-Grenzprüfung: 25.000 € Vorjahr, 100.000 € laufendes 
   assert.equal(kleinunternehmerPruefung(laden(1, 1, false), "2026-11-12"), null);
   let p = kleinunternehmerPruefung(laden(25000, 100000), "2026-11-12"); assert.deepEqual([p.ueberVorjahr, p.ueberLaufend, p.vorjahr, p.laufend], [false, false, 25000, 100000]);
   p = kleinunternehmerPruefung(laden(25000.01, 100000.01), "2026-11-12"); assert.deepEqual([p.ueberVorjahr, p.ueberLaufend], [true, true]);
-  const s = { id: "l", ...laden(30000, 10), kosten: [], gerichte: [], artikel: [] }; const h = geld3View(s);
+  // 01.01.2027: Der Bildschirm rechnet mit heute; „Vorjahr“ war im Test 2025. Uhr festgehalten, sonst ist der Test ab Neujahr rot.
+  mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-12T12:00:00+01:00") }); let h;
+  try { const s = { id: "l", ...laden(30000, 10), kosten: [], gerichte: [], artikel: [] }; h = geld3View(s); } finally { mock.timers.reset(); }
   assert.ok(h.includes("25.000 €") && h.includes("im Vorjahr"), "Hinweis mit Grenze"); assert.ok(!h.includes("100.000 €"));
 });
 test("Gründer-Satz zur monatlichen Voranmeldung erscheint erst ab 2027 (§ 18 Abs. 2 Satz 4 und 6 UStG)", async () => {

@@ -48,9 +48,9 @@ export const ZEKI_FRAGEN = [
     en: { f: "I made a typo. What now?", a: "Tap “Undo” right after. Later you can undo it in the office waste list; it stays crossed out." } },
   // Kühlung
   { id: "f_kuehl_warum", schirm: ["kuehl"],
-    de: { f: "Warum soll ich jeden Tag messen?", a: "Das ist deine Eigenkontrolle. Kommt das Amt, zeigst du die Liste aus dem Büro-Ordner, fertig." },
-    tr: { f: "Neden her gün ölçmeliyim?", a: "Bu senin öz denetimin. Belediye gelirse büro klasöründeki listeyi gösterirsin, o kadar." },
-    en: { f: "Why should I measure every day?", a: "Those are your own checks. If the inspector comes, you show the list from the office folder, done." } },
+    de: { f: "Warum soll ich jeden Tag messen?", a: "Du schreibst die Temperatur auf. So hast du eine Liste, wenn das Amt fragt." },
+    tr: { f: "Neden her gün ölçmeliyim?", a: "Sıcaklığı yazıyorsun. Böylece denetim sorarsa elinde bir liste olur." },
+    en: { f: "Why should I measure every day?", a: "You write the temperature down. That way you have a list if the inspector asks." } },
   { id: "f_kuehl_grenze", schirm: ["kuehl"],
     de: { f: "Welche Temperatur ist richtig?", a: "Die Grenze stellst du je Kühlstelle im Büro ein, so wie es dein Amt oder dein Hygieneplan vorgibt. Frag im Zweifel beim Amt nach." },
     tr: { f: "Hangi sıcaklık doğru?", a: "Sınırı her dolap için büroda, belediyenin veya hijyen planının istediği gibi ayarlarsın. Emin değilsen belediyeye sor." },

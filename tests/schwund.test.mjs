@@ -46,7 +46,7 @@ test("schwundAuswertung: drei Vorgangsarten getrennt, storniert und alt bleiben 
   nah(a.muellwert, 2 * 7.45 + 10 * 0.41); assert.equal(a.ohneWert, 1); assert.equal(a.anzahl, 5);
   nah(a.jeArt.verderb, 2 * 7.45); nah(a.jeArt.bruch, 4.1);
   assert.equal(a.jeFraktion.bio.anzahl, 3);
-  assert.equal(a.personal.anzahl, 2); nah(a.personal.svev, 2 * 4.57); assert.ok(a.personal.waren > 0);
+  assert.equal(a.personal.anzahl, 2); nah(a.personal.svev, 2 * E.svevAm(H).mittag); // 01.01.2027: Satz nach dem Tag des Essens (2026: 4,57 €, ab 2027 der Wert aus dem Regelwerk) – die feste 4,57 wurde am Neujahrstag rot assert.ok(a.personal.waren > 0);
   assert.equal(a.eigen.anzahl, 1);
   assert.ok(a.dbJePortion > 0); nah(a.portionen, a.muellwert / a.dbJePortion);
   assert.equal(E.SCHWUND_ARTEN.personal, 2); assert.equal(E.SCHWUND_ARTEN.eigen, 3);

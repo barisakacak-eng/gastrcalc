@@ -48,8 +48,10 @@ test("anzeige_text: Gebinde-Satz, Inventur-Gebinde und Bruchzahl", () => {
 
 // ---------- engine.js ----------
 test("engine: Sachbezug je Mahlzeit, ohne Mahlzeit Mittag", () => {
-  assert.equal(E.sachbezugWert(2, "fruehstueck"), 2 * E.SVEV_2026.fruehstueck);
-  assert.equal(E.sachbezugWert(1, undefined), E.SVEV_2026.mittag);
+  // 01.01.2027: mit festem Tag (ohne Datum nimmt die App heute – der Test wurde am Neujahrstag rot, weil ab 2027 andere Sätze gelten)
+  assert.equal(E.sachbezugWert(2, "fruehstueck", "2026-06-15"), 2 * E.SVEV_2026.fruehstueck);
+  assert.equal(E.sachbezugWert(1, undefined, "2026-06-15"), E.SVEV_2026.mittag);
+  assert.equal(E.sachbezugWert(1, undefined), E.svevAm(H).mittag); assert.equal(E.sachbezugWert(3, "abend", "2027-02-01"), 3 * E.svevAm("2027-02-01").abend);
   assert.equal(E.sachbezugWert("x", "abend"), 0);
 });
 test("engine: Schwund-Liste eines Zeitraums, neueste zuerst", () => {
@@ -86,7 +88,7 @@ test("muell: Monatstonne, Suche „Andere“ und Werte der Detail-Eingabe", () =
   assert.ok(Array.isArray(M.muellSuche(s, "", H)));
   const g = s.gerichte.find((x) => x.klasse !== "getraenk");
   const f = M.muellFormWerte(s, { typ: "gericht", id: g.id, name: g.name, menge: 2, einheit: "portion", personal: true }, H, { mahlzeit: "mittag" });
-  assert.equal(f.einheit, "portion"); assert.equal(f.personalWert, 2 * E.SVEV_2026.mittag);
+  assert.equal(f.einheit, "portion"); assert.equal(f.personalWert, 2 * E.svevAm(H).mittag); // 01.01.2027: Satz des Tages statt fest 2026
   assert.equal(M.muellFormWerte(s, { typ: "eimer", menge: 0, einheit: "kg" }, H).wert, null);
   assert.equal(M.muellFormWerte(s, { typ: "gericht", id: g.id, menge: 1 }, H, { personal: true }).wert, null, "Personal-Modus ohne Euro");
 });
