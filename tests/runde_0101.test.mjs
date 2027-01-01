@@ -6,7 +6,8 @@ import { gleichesGericht, positionenAusText } from "../js/karte_lesen.js";
 test("Kartenlesung: dieselbe Zeile mit einem Lesefehler zählt als Duplikat – verschiedene Gerichte bleiben getrennt", () => {
   const g = (a, pa, b, pb) => gleichesGericht({ name: a, preis: pa }, { name: b, preis: pb });
   // Duplikate
-  assert.ok(g("Lahmacun", 5, "Lahmacum", 5)); assert.ok(g("Döner Teller", 9.5, "DönerTeller", 9.5)); assert.ok(g("Pizza Funghi", 8, "Pizza Fungi", 8));
+  assert.ok(g("Lahmacun", 5, "Lahmacum", 5)); assert.ok(g("Döner Teller", 9.5, "DönerTeller", 9.5)); assert.ok(g("Pizza Margherita", 8, "Pizza Margerita", 8)); assert.ok(g("Pizza Diavolo", 9, "Pizza Diavola", 9));
+  for (const [x, y] of [["Pizza Pollo", "Pizza Polpo"], ["Pizza Pesto", "Pizza Pasto"], ["Nudeln Bacon", "Nudeln Baron"], ["Pizza Verona", "Pizza Venona"], ["Pizza Tonno", "Pizza Tonna"]]) assert.ok(!g(x, 8, y, 8), `${x} / ${y}: kurze Wörter bleiben zwei Gerichte (Gegenprüfung)`);
   assert.ok(g("Hähnchen Döner", 7.5, "Hähnchen  Döner", 7.5)); assert.ok(g("Döner Kebab", 7, "Doner Kebab", 7));
   // keine Duplikate
   assert.ok(!g("Sparmenü A", 9, "Sparmenü B", 9), "ein einzelner Buchstabe als Wort ist ein anderes Gericht");
@@ -130,4 +131,18 @@ test("Zeki: geht er nach der Führung gerade ab, startet kein zweiter Auftritt �
   const fs = await import("node:fs"); const q = fs.readFileSync(new URL("../js/zeki_figur.js", import.meta.url), "utf8");
   const ab = q.slice(q.indexOf("export function zekiAbgang")); const fn = ab.slice(0, ab.indexOf("\n}\n"));
   assert.match(fn, /addEventListener\?\.\("pointerdown", ende, true\)/); assert.match(fn, /removeEventListener\?\.\("pointerdown", ende, true\)/); assert.match(fn, /lauf\.fertig\.then\(ende\)/);
+});
+
+test("Gegenprüfung: Speisen mit Saft, Espresso, Uludağ im Namen bleiben Speisen; Belag-Wörter auf Pizza, Pide, Burger ändern das Foto nicht", async () => {
+  const { fotoName } = await import("../js/bilder.js");
+  const an = (n) => { const s = leererBetrieb(); return gerichtEigenAnlegen(s, n + " 7,00"); };
+  for (const n of ["Saftiges Steak", "Saftiger Burger", "Saftbraten", "Hähnchen saftig", "Saftschinken Pizza", "Baguette mit Saftschinken", "Espresso-Kuchen", "Espressotorte", "Macchiato-Torte", "Cappuccino-Torte",
+    "Tiramisu mit Espresso", "Espresso Panna Cotta", "Kirschsaftkuchen", "Limonadenhuhn", "Gazozlu Tavuk", "Uludağ Kebab", "Uludağ Teller", "Pizza Uludag"]) {
+    const g = an(n); assert.notEqual(g.klasse, "getraenk", n); assert.ok(!/^d-|getraenk/.test(fotoName(g) || ""), `${n}: kein Getränkefoto (${fotoName(g)})`);
+  }
+  for (const n of ["Orangensaft", "Apfelschorle", "Uludağ", "Cappuccino", "Espresso", "Latte Macchiato", "Hausgemachte Limonade", "Mineralwasser", "Apfelsaft 0,2 l"]) assert.equal(an(n).klasse, "getraenk", n);
+  const f = (n) => fotoName(an(n));
+  assert.equal(f("Pizza Köfte"), "g-pizza"); assert.equal(f("Köfte Pizza"), "g-pizza"); assert.equal(f("Pide Köfte"), "g-pide"); assert.equal(f("Pizza Schnitzel"), "g-pizza"); assert.equal(f("Pizza Adana"), "g-pizza");
+  assert.equal(f("Schnitzelburger"), "g-burger"); assert.equal(f("Frühstücksburger"), "g-burger"); assert.equal(f("Adana Dürüm"), "g-duerum");
+  assert.equal(f("Köfte Teller"), "g-koefte"); assert.equal(f("Kebab Spieß"), "g-adana"); assert.equal(f("Calzone"), "g-pizza"); assert.equal(f("Crispy Chicken Burger"), "g-burger"); assert.equal(f("Spaghettieis"), "g-eis");
 });

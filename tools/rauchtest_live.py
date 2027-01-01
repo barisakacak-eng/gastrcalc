@@ -21,7 +21,7 @@ def fassung_aus(text):
     return m.group(1) if m else None
 
 
-async def pruefen(url, erwartet_pfad):
+async def pruefen(url, erwartet_pfad, nur_laden=False):
     from playwright.async_api import async_playwright
     ergebnis = []  # (name, ok, text)
     def ok(name, gut, text=""): ergebnis.append((name, bool(gut), text))
@@ -53,6 +53,16 @@ async def pruefen(url, erwartet_pfad):
             ok("Fassung gleich der lokalen", live_fassung is not None and live_fassung == lokal, f"live {live_fassung} · lokal {lokal}")
         else:
             ok("Fassung lesbar", live_fassung is not None, f"live {live_fassung} (kein --erwartet angegeben, nur gemeldet)")
+        # 01.01.2027: --nur-laden (so läuft es im Wächter nach dem Hochladen): Seite, Fassung und Konsole – ohne Schnellstart. Der Schnellstart unten
+        # braucht das Debug-Objekt, das es nur auf localhost gibt, und erwartet auf „Heute“ eine Euro-Zahl, die ein frischer Laden ohne Kosten nicht mehr zeigt.
+        if nur_laden:
+            for _ in range(60):  # Service Worker übernimmt die Seite; Fehler beim Vorladen landen in der Konsole
+                if await pg.evaluate("!!navigator.serviceWorker && !!navigator.serviceWorker.controller"): break
+                await pg.wait_for_timeout(500)
+            await pg.wait_for_timeout(1500)
+            ok("Keine Konsolen- und Skriptfehler", not fehler, "; ".join(fehler[:3]))
+            await b.close()
+            return ergebnis, None
         # Schnellstart bis Heute
         try:
             for _ in range(240):  # erster Start: Service Worker übernimmt die Seite
@@ -103,12 +113,13 @@ def main():
     ap = argparse.ArgumentParser(description="Rauchtest der Live-Seite")
     ap.add_argument("--url", default=LIVE)
     ap.add_argument("--erwartet", help="Pfad zur lokalen js/fassung.js; die Live-Fassung muss gleich sein")
+    ap.add_argument("--nur-laden", action="store_true", help="nur Seite, Fassung und Konsole prüfen, ohne Schnellstart")
     a = ap.parse_args()
     try:
         import playwright  # noqa: F401
     except ImportError:
         print("Hinweis: Playwright ist nicht installiert (pip install playwright && playwright install chromium) – Rauchtest nicht ausgeführt."); sys.exit(2)
-    ergebnis, nicht_erreichbar = asyncio.run(pruefen(a.url, a.erwartet))
+    ergebnis, nicht_erreichbar = asyncio.run(pruefen(a.url, a.erwartet, a.nur_laden))
     if ergebnis is None:
         print(f"HINWEIS: {a.url} ist von hier nicht erreichbar ({nicht_erreichbar}).")
         print("Das Netz ist vermutlich gesperrt oder die Seite ist gerade offline. Rauchtest NICHT ausgeführt (kein Befund über die Seite). Exit 2.")

@@ -209,7 +209,8 @@ export function gleichesGericht(x, y) {
   const anders = wa.map((w, i) => [w, wb[i]]).filter(([u, v]) => u !== v); if (anders.length !== 1) return false;
   const [u, v] = anders[0];
   // gleicher Anfangsbuchstabe: „Fanta“ / „Santa“, „Rinder“ / „Kinder“, „Mango“ / „Tango“ sind andere Wörter, kein Lesefehler
-  return Math.min(u.length, v.length) >= 5 && u[0] === v[0] && !/\d/.test(u + v) && ABSTAND_HOECHSTENS_1(u, v);
+  // Mindestens 7 Buchstaben (Gegenprüfung 01.01.2027): bei kurzen Wörtern sind es oft zwei echte Gerichte – „Pollo“ / „Polpo“, „Pesto“ / „Pasto“, „Verona“ / „Venona“
+  return Math.min(u.length, v.length) >= 7 && u[0] === v[0] && !/\d/.test(u + v) && ABSTAND_HOECHSTENS_1(u, v);
 }
 
 // Passt ein Kartenname zu einer Rezeptvorlage? Wert 0..1 (≥ 0,5 = Vorschlag, ≥ 0,75 = sicher)

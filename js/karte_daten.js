@@ -27,7 +27,10 @@ const KLEIN_RE = /\b(pommes|fries|wedges|chips|dip|soße|sosse|sauce|nuggets|oni
 const GETRAENK_RE = /\b(cola|fanta|sprite|wasser|water|limo|saft|juice|eistee|ice tea|bier|beer|kaffee|coffee|tee|tea|çay|energy)\b/i;
 // 01.01.2027 (Bild-Bestandsaufnahme): „Orangensaft“, „Apfelschorle“, „Uludağ“ galten als Hauptgericht, weil \b nur ganze Wörter trifft
 // (und bei „ğ“ am Wortende gar nicht). Diese Wortteile sind eindeutig Getränke – „tee“ und „bier“ bleiben oben als ganze Wörter („Teller“!).
-const GETRAENK_TEIL_RE = /saft|schorle|limonade|gazoz|uluda[gğ]|mineralwasser|cappuccino|espresso|macchiato/i;
+// Gegenprüfung 01.01.2027: nur am Wortende bzw. als ganzes Wort, und nie zusammen mit einem Speisewort – sonst wurden „Saftiges Steak“, „Saftschinken“,
+// „Espresso-Kuchen“, „Tiramisu mit Espresso“, „Uludağ Kebab“ zu Getränken (kein Rezept, keine Müll-Kachel).
+const GETRAENK_TEIL_RE = /(?:saft|schorle|limonade)(?![a-zäöüß])|(?<![a-zäöüß])(?:gazoz|uluda[gğ]|mineralwasser|cappuccino|espresso|macchiato)(?![a-zäöüßıİ])/i;
+const SPEISE_WORT_RE = /kuchen|torte|tiramisu|panna|creme|kebab|kebap|teller|iskender|pizza|tavuk|huhn|h[äa]hnchen|burger|steak|braten|schinken|d[öo]ner|pide|salat|suppe|sauce|so(?:ß|ss)e|eis(?![a-zäöüß])/i;
 export function nameUndPreis(text) {
   // Nachtest: nur eindeutige Preise – mit zwei Nachkommastellen („9.90“) oder mit €-Zeichen („12 €“); „Menü 1“, „Pizza 32“, „Cola 0,5“ bleiben Namen
   const roh = String(text || "").trim();
@@ -37,7 +40,7 @@ export function nameUndPreis(text) {
 }
 export function gerichtEigenAnlegen(stand, eingabe) {
   const { name, preis } = nameUndPreis(eingabe);
-  const klasse = GETRAENK_RE.test(name) || GETRAENK_TEIL_RE.test(name) ? "getraenk" : KLEIN_RE.test(name) ? "kleinigkeit" : "haupt";
+  const klasse = GETRAENK_RE.test(name) || (GETRAENK_TEIL_RE.test(name) && !SPEISE_WORT_RE.test(name)) ? "getraenk" : KLEIN_RE.test(name) ? "kleinigkeit" : "haupt";
   const g = { id: uid(), name, bereich: null, klasse, zeit: klasse === "haupt" ? 5 : 2, vorlage: false, zutaten: [], preis, mengeTag: null, steuer: mwstHeute("ermaessigt") };
   stand.gerichte.push(g); startRezept(stand, g); return g;
 }
