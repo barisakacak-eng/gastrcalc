@@ -101,7 +101,7 @@ export const HM_HINWEISE = [
     ausloeser: (s, d) => zweiMonateMinus(s, d) },
   { id: "hm_arbeitszeit", katalog: "H2-05", nutzen: 4, frist: true, euro: "Bußgeld bis {bussgeld_arbeitszeit} €",
     titel: "Arbeitszeit aufschreiben",
-    satz: "Beginn, Ende und Dauer jeder Schicht müssen spätestens am {arbeitszeit_frist_tage}. Tag notiert sein. In der App fehlen Zeiten. Mit deinem Steuerberater klären.",
+    satz: "Beginn, Ende und Dauer jeder Schicht müssen spätestens am {arbeitszeit_frist_tage}. Tag notiert sein. Zeiten fehlen oder kamen zu spät. Mit deinem Steuerberater klären.",
     genau: "Gilt auch für Minijobber. Die Liste {arbeitszeit_aufheben_jahre} Jahre aufheben. Im Büro unter Geld & Finanzamt siehst du, welche Tage fehlen.",
     quelle: "§ 17 Abs. 1, § 21 Abs. 1 Nr. 8 und Abs. 3 MiLoG", abruf: "2026-11-12",
     url: "https://www.gesetze-im-internet.de/milog/__21.html",
@@ -121,7 +121,7 @@ export const HM_HINWEISE = [
     url: "https://www.gesetze-im-internet.de/schwarzarbg_2004/__2a.html",
     ausloeser: (s) => nichtQuittiert(s, "hm_ausweis").length > 0 },
   { id: "hm_midijob", katalog: "H2-07", nutzen: 7, frist: true,
-    titel: "Minijob-Grenze erreicht",
+    titel: "Nah an der Minijob-Grenze", // 01.01.2027: die Karte erscheint schon ab 90 % der Grenze – „erreicht“ stimmte dann nicht (tr/en sagten schon „nah“)
     satz: "Ein Minijob-Lohn liegt nahe an der Grenze von {grenze} € im Monat. Darüber wird es ein Midijob mit Beiträgen. Mit deinem Steuerberater klären.",
     genau: "Übergangsbereich (Midijob) bis {midijob_obergrenze} € im Monat. Grenze heute: {grenze} €{naechste}.",
     quelle: "Deutsche Rentenversicherung, Pressemeldung 23.02.2026; Grenze 2027 laut Haufe Gesetzesradar", abruf: "2026-10-28",

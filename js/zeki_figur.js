@@ -363,6 +363,11 @@ export function zekiAbgang(vornEl, opt = {}) {
   w.innerHTML = vornHtml({ miene: opt.miene || "hilfe" }); doc.body.appendChild(w);
   const lauf = zekiSpielen(w.querySelector("[data-zeki-vorn]"), "abgehen", opt);
   if (!lauf) { w.remove(); return null; }
-  lauf.fertig.then(() => w.remove());
+  // 01.01.2027 (Bedien-Prüfung 24.12., „halber Zeki“): Der Abgang dauert 2,4 s und steht fest auf dem Bildschirm – wer in der Zeit weitertippt, nahm ihn
+  // halb abgeschnitten auf den nächsten Bildschirm mit. Wie beim Auftritt beendet jetzt jeder Tipp und jede Taste den Abgang sofort.
+  let weg = false;
+  const ende = () => { if (weg) return; weg = true; doc.removeEventListener?.("pointerdown", ende, true); doc.removeEventListener?.("keydown", ende, true); w.remove(); lauf.abbrechen(); };
+  doc.addEventListener?.("pointerdown", ende, true); doc.addEventListener?.("keydown", ende, true);
+  lauf.fertig.then(ende);
   return lauf;
 }

@@ -77,7 +77,7 @@ test("Register 0.5: Sachbezug nach Datum und Abgaben auf Personalessen", async (
   assert.equal(E.sachbezugWert(1, "mittag", "2026-12-31"), 4.57);
   assert.equal(E.sachbezugWert(1, "mittag", "2027-01-01"), 4.70);
   assert.equal(E.sachbezugWert(2, "fruehstueck", "2027-03-01"), 4.86);
-  assert.equal(E.svevAm("2027-01-01").geplant, true);
+  assert.equal(E.svevAm("2027-01-01").geplant, undefined); // 01.01.2027: Verordnung verkündet und Werte bestätigt, kein ≈ mehr
   const s = leererBetrieb();
   s.schwund = Array.from({ length: 30 }, (_, i) => ({ art: "personal", menge: 1, mahlzeit: "mittag", datum: new Date(Date.UTC(2026, 9, 28 - i)).toISOString().slice(0, 10) }));
   // 30 × 4,57 € = 137,10 € Sachbezug × 24,88 % = 34,11 € im Monat

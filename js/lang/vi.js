@@ -963,7 +963,7 @@ export default {
   // Etappe 6a – ảnh, tải lên, bắt đầu nhanh
   foto: {
     preisHochKurz: "Giá cao quá?",
-    zeki: { titel: (n) => `Em đã đọc ${n} món.`, pruefen: (k) => (k === 1 ? "Sếp xem nhanh một món giúp em nhé." : `Sếp xem nhanh ${k} món giúp em nhé.`), alle: "Trông ổn rồi. Đúng hết chưa sếp?", erkannt: (n) => `Ổn (${n})` },
+    zeki: { titel: (n) => `Em đã đọc ${n} món.`, pruefen: (k) => (k === 1 ? "Gần như ổn hết rồi. Sếp xem nhanh một món giúp em nhé." : `Gần như ổn hết rồi. Sếp xem nhanh ${k} món giúp em nhé.`), alle: "Trông ổn rồi. Đúng hết chưa sếp?", erkannt: (n) => `Ổn (${n})` },
     zweiPreise: (p) => `Thấy hai giá (${p} €) – khuyến mãi? Đã ghi giá cao hơn.`, zweiPreiseKurz: "Hai giá",
     fehlerLaden: "Phần đọc chữ cần tải một lần khi có internet. Hãy bật mạng một chút rồi thử lại.",
     fehlerZeit: "Đọc lâu quá. Hãy thử ảnh nhỏ hơn hoặc rõ hơn.",
@@ -1261,7 +1261,7 @@ export default {
     luecken: { nichtGezaehlt: "không được đếm khi kiểm kho", gebinde: "thiếu dung lượng gói", einkaufUnklar: "hóa đơn không rõ", rezept: "không tính được công thức", inventurAlt: (a) => `kiểm kho cách đây ${a} ngày`, verkaufFehlt: (a) => `${a} ngày không có bán hàng`, negativ: "có lẽ thiếu hóa đơn mua hoặc kiểm kho đã cũ", verbrauchUnbekannt: "không rõ lượng dùng" },
     wasBestellen: "Tồn kho = kiểm kho gần nhất cộng mua hàng, trừ phần đã bán theo công thức, trừ hàng bỏ và bữa ăn nhân viên. Đặt đủ cho số ngày cộng dự phòng, làm tròn lên gói nguyên.",
     wasLager: "Chắc chắn nghĩa là: kiểm kho không quá 14 ngày và có số bán cho mỗi ngày. Nếu thiếu gì, sẽ ghi bên cạnh. Số tiền có ≈ là ước tính.",
-    wochentage: "Thứ sáu và thứ bảy tính nhiều hơn: ứng dụng biết 4 tuần bán hàng.",
+    wochentage: "Mỗi ngày trong tuần được tính riêng: ứng dụng biết doanh số 4 tuần.",
     ohneRezept: (a) => `Không có công thức, không tính vào lượng dùng: ${a}`,
     ohneGericht: (a) => `${a} món bán ra không có món ăn – không tính.`,
     einstellungenTitel: "Cài đặt",

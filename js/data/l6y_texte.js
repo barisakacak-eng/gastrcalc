@@ -62,21 +62,21 @@ const F = {
   },
   // Beschädigter Teil gerettet (ladeFehler grund "gerettet")
   gerettet: {
-    de: (n) => `Ein beschädigter Teil wurde gerettet: ${n} Einträge.`,
+    de: (n) => `Ein beschädigter Teil wurde gerettet: ${n} ${n === 1 ? "Eintrag" : "Einträge"}.`,
     tr: (n) => `Hasarlı bir bölüm kurtarıldı: ${n} kayıt.`,
     ar: (n) => `تم إنقاذ جزء تالف: ${n} إدخال.`,
     en: (n) => `A damaged part was rescued: ${n} entries.`,
   },
   // Einträge übersprungen (bericht.ungueltig)
   ungueltig: {
-    de: (n) => `${n} ungültige Einträge wurden übersprungen.`,
+    de: (n) => (n === 1 ? "1 ungültiger Eintrag wurde übersprungen." : `${n} ungültige Einträge wurden übersprungen.`),
     tr: (n) => `${n} geçersiz kayıt atlandı.`,
     ar: (n) => `تم تخطي ${n} إدخالات غير صالحة.`,
     en: (n) => `${n} invalid entries were skipped.`,
   },
   // Einträge mit Datum in der Zukunft übernommen und markiert (bericht.zukunft, datumPruefen)
   zukunftPruefen: {
-    de: (n) => `${n} Einträge haben ein Datum in der Zukunft. Bitte das Datum prüfen.`,
+    de: (n) => (n === 1 ? "1 Eintrag hat ein Datum in der Zukunft. Bitte das Datum prüfen." : `${n} Einträge haben ein Datum in der Zukunft. Bitte das Datum prüfen.`),
     tr: (n) => `${n} kaydın tarihi gelecekte. Lütfen tarihi kontrol edin.`,
     ar: (n) => `${n} إدخالات بتاريخ في المستقبل. يرجى التحقق من التاريخ.`,
     en: (n) => `${n} entries have a date in the future. Please check the date.`,

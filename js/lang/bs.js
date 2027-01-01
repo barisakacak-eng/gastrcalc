@@ -970,7 +970,7 @@ export default {
   // Etapa 6a – slika, upload, brzi start
   foto: {
     preisHochKurz: "Cijena previsoka?",
-    zeki: { titel: (n) => `Pročitao sam ${n} ${pl(n, "jelo", "jela", "jela")}.`, pruefen: (k) => (k === 1 ? "Jedno pogledaj na brzinu, molim te." : `Molim te, pogledaj na brzinu ${k} ${pl(k, "stavku", "stavke", "stavki")}.`), alle: "Izgleda dobro. Je li sve tačno?", erkannt: (n) => `U redu (${n})` },
+    zeki: { titel: (n) => `Pročitao sam ${n} ${pl(n, "jelo", "jela", "jela")}.`, pruefen: (k) => (k === 1 ? "Skoro sve je jasno. Jedno pogledaj na brzinu, molim te." : `Skoro sve je jasno. Molim te, pogledaj na brzinu ${k} ${pl(k, "stavku", "stavke", "stavki")}.`), alle: "Izgleda dobro. Je li sve tačno?", erkannt: (n) => `U redu (${n})` },
     zweiPreise: (p) => `Nađene dvije cijene (${p} €) – akcija? Upisana je viša.`, zweiPreiseKurz: "Dvije cijene",
     fehlerLaden: "Prepoznavanje teksta mora se jednom učitati s internetom. Molim te kratko se spoji na internet i pokušaj ponovo.",
     fehlerZeit: "Čitanje traje predugo. Probaj manju ili oštriju sliku.",
@@ -1268,7 +1268,7 @@ export default {
     luecken: { nichtGezaehlt: "nije brojano na inventuri", gebinde: "nedostaje sadržaj pakovanja", einkaufUnklar: "račun nejasan", rezept: "recept se ne može izračunati", inventurAlt: (a) => `inventura stara ${a} dana`, verkaufFehlt: (a) => `${a} dana bez prodaje`, negativ: "vjerovatno nedostaje kupovina ili je inventura prestara", verbrauchUnbekannt: "potrošnja nepoznata" },
     wasBestellen: "Zaliha = zadnja inventura plus kupovina, minus ono što je prodano po receptu, minus otpad i obroci osoblja. Naručuje se toliko da bude dovoljno za dane plus rezervu, zaokruženo na cijela pakovanja.",
     wasLager: "Sigurno znači: inventura najviše 14 dana stara i prodaja za svaki dan. Ako nešto nedostaje, piše pored. Iznosi sa ≈ su procjena.",
-    wochentage: "Petak i subota se računaju jače: aplikacija zna 4 sedmice prodaje.",
+    wochentage: "Svaki dan u sedmici računa se posebno: aplikacija zna prodaju za 4 sedmice.",
     ohneRezept: (a) => `Bez recepta, ne računa se u potrošnju: ${a}`,
     ohneGericht: (a) => `${a} prodanih komada bez jela – ne računaju se.`,
     einstellungenTitel: "Postavke",

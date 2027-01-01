@@ -963,7 +963,7 @@ export default {
   // Tappa 6a – foto, caricamento, avvio rapido
   foto: {
     preisHochKurz: "Prezzo molto alto?",
-    zeki: { titel: (n) => `Ho letto ${n} piatti.`, pruefen: (k) => (k === 1 ? "Dai un'occhiata veloce a uno, per favore." : `Dai un'occhiata veloce a ${k}, per favore.`), alle: "Sembra tutto a posto. È tutto giusto?", erkannt: (n) => `Ok (${n})` },
+    zeki: { titel: (n) => `Ho letto ${n} piatti.`, pruefen: (k) => (k === 1 ? "Quasi tutto chiaro. Dai un'occhiata veloce a uno, per favore." : `Quasi tutto chiaro. Dai un'occhiata veloce a ${k}, per favore.`), alle: "Sembra tutto a posto. È tutto giusto?", erkannt: (n) => `Ok (${n})` },
     zweiPreise: (p) => `Trovati due prezzi (${p} €) – offerta? È inserito il più alto.`, zweiPreiseKurz: "Due prezzi",
     fehlerLaden: "Il riconoscimento del testo va caricato una volta con internet. Vai un attimo online e riprova.",
     fehlerZeit: "La lettura ci mette troppo. Prova una foto più piccola o più nitida.",
@@ -1261,7 +1261,7 @@ export default {
     luecken: { nichtGezaehlt: "non contato nell'inventario", gebinde: "manca il contenuto della confezione", einkaufUnklar: "scontrino poco chiaro", rezept: "la ricetta non si può calcolare", inventurAlt: (a) => `inventario di ${a} giorni fa`, verkaufFehlt: (a) => `${a} giorni senza vendite`, negativ: "probabilmente manca un acquisto o l'inventario è vecchio", verbrauchUnbekannt: "consumo sconosciuto" },
     wasBestellen: "Scorta = ultimo inventario più acquisti, meno quanto venduto secondo la ricetta, meno scarti e pasti del personale. Si ordina quanto basta per i giorni più la riserva, arrotondato a confezioni intere.",
     wasLager: "Sicuro vuol dire: inventario di al massimo 14 giorni e vendite per ogni giorno. Se manca qualcosa, è scritto accanto. Gli importi con ≈ sono stime.",
-    wochentage: "Venerdì e sabato contano di più: l'app conosce 4 settimane di vendite.",
+    wochentage: "Ogni giorno della settimana conta a sé: l'app conosce 4 settimane di vendite.",
     ohneRezept: (a) => `Senza ricetta, non conta nel consumo: ${a}`,
     ohneGericht: (a) => `${a} pezzi venduti senza piatto – non contano.`,
     einstellungenTitel: "Impostazioni",

@@ -969,7 +969,7 @@ export default {
   // Etapa 6a – poză, încărcare, start rapid
   foto: {
     preisHochKurz: "Preț foarte mare?",
-    zeki: { titel: (n) => `Am citit ${nr(n, "preparat", "preparate")}.`, pruefen: (k) => (k === 1 ? "Uită-te repede la unul, te rog." : `Uită-te repede la ${k} dintre ele, te rog.`), alle: "Arată bine. E totul corect?", erkannt: (n) => `Corect (${n})` },
+    zeki: { titel: (n) => `Am citit ${nr(n, "preparat", "preparate")}.`, pruefen: (k) => (k === 1 ? "Aproape totul e clar. Uită-te repede la unul, te rog." : `Aproape totul e clar. Uită-te repede la ${k} dintre ele, te rog.`), alle: "Arată bine. E totul corect?", erkannt: (n) => `Corect (${n})` },
     zweiPreise: (p) => `Am găsit două prețuri (${p} €) – ofertă? E trecut cel mai mare.`, zweiPreiseKurz: "Două prețuri",
     fehlerLaden: "Recunoașterea textului trebuie descărcată o dată cu internet. Intră puțin online și încearcă din nou.",
     fehlerZeit: "Citirea durează prea mult. Încearcă o poză mai mică sau mai clară.",
@@ -1267,7 +1267,7 @@ export default {
     luecken: { nichtGezaehlt: "nenumărat la inventar", gebinde: "lipsește conținutul ambalajului", einkaufUnklar: "bon neclar", rezept: "rețeta nu se poate calcula", inventurAlt: (a) => `inventar vechi de ${a} zile`, verkaufFehlt: (a) => `${a} zile fără vânzări`, negativ: "probabil lipsește o cumpărare sau inventarul e prea vechi", verbrauchUnbekannt: "consum necunoscut" },
     wasBestellen: "Stoc = ultimul inventar plus cumpărături, minus ce s-a vândut după rețetă, minus deșeuri și mesele personalului. Se comandă cât să ajungă pentru zile plus rezervă, rotunjit la ambalaje întregi.",
     wasLager: "Sigur înseamnă: inventar de cel mult 14 zile și vânzări pentru fiecare zi. Dacă lipsește ceva, scrie lângă. Sumele cu ≈ sunt estimate.",
-    wochentage: "Vinerea și sâmbăta contează mai mult: aplicația cunoaște 4 săptămâni de vânzări.",
+    wochentage: "Fiecare zi a săptămânii se calculează separat: aplicația știe vânzările din 4 săptămâni.",
     ohneRezept: (a) => `Fără rețetă, nu contează la consum: ${a}`,
     ohneGericht: (a) => `${a} bucăți vândute fără preparat – nu contează.`,
     einstellungenTitel: "Setări",

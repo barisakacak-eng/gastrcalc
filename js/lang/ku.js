@@ -962,7 +962,7 @@ export default {
   // Etappe 6a – Foto, Upload, Schnellstart
   foto: {
     preisHochKurz: "Biha pir bilind e?",
-    zeki: { titel: (n) => `Min ${n} xwarin xwendin.`, pruefen: (k) => (k === 1 ? "Ji kerema xwe zû li yekê binêre." : `Ji kerema xwe zû li ${k} xwarinan binêre.`), alle: "Baş xuya dike. Her tişt rast e?", erkannt: (n) => `Baş e (${n})` },
+    zeki: { titel: (n) => `Min ${n} xwarin xwendin.`, pruefen: (k) => (k === 1 ? "Hema hema her tişt zelal e. Ji kerema xwe zû li yekê binêre." : `Hema hema her tişt zelal e. Ji kerema xwe zû li ${k} xwarinan binêre.`), alle: "Baş xuya dike. Her tişt rast e?", erkannt: (n) => `Baş e (${n})` },
     zweiPreise: (p) => `Du biha hatin dîtin (${p} €) – kampanya? Ya bilindtir hate nivîsandin.`, zweiPreiseKurz: "Du biha",
     fehlerLaden: "Xwendina nivîsê divê carekê bi înternetê were barkirin. Ji kerema xwe hinekî bikeve înternetê û dîsa biceribîne.",
     fehlerZeit: "Xwendin pir dirêj dikişîne. Ji kerema xwe wêneyekî biçûktir an zelaltir biceribîne.",
@@ -1260,7 +1260,7 @@ export default {
     luecken: { nichtGezaehlt: "di jimartinê de nehat jimartin", gebinde: "naveroka pakêtê tune", einkaufUnklar: "fatûre ne zelal e", rezept: "reçete nayê hesabkirin", inventurAlt: (a) => `jimartin ${a} rojî ye`, verkaufFehlt: (a) => `${a} roj bê firotin`, negativ: "dibe ku kirîn kêm be an jimartin kevn be", verbrauchUnbekannt: "bikaranîn nayê zanîn" },
     wasBestellen: "Stok = jimartina dawî û kirîn, kêmî ya li gorî reçeteyê hatiye firotin, kêmî zibil û xwarina karmendan. Ji bo rojan û yedekê têra dike tê siparîşkirin, heta pakêta tevahî.",
     wasLager: "Ewle tê wateya: jimartin herî zêde 14 rojî ye û ji bo her rojê firotin heye. Heke tiştek kêm be, li tenişt tê nivîsîn. Mîqdarên bi ≈ texmîn in.",
-    wochentage: "În û şemî zêdetir tên hesabkirin: app 4 hefte firotinê dizane.",
+    wochentage: "Her rojeke hefteyê cuda tê hesabkirin: sepan firotina 4 hefteyan dizane.",
     ohneRezept: (a) => `Bê reçete, di bikaranînê de nayê hesabkirin: ${a}`,
     ohneGericht: (a) => `${a} perçeyên firotî bê xwarin – nayên hesabkirin.`,
     einstellungenTitel: "Mîheng",

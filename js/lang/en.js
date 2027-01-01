@@ -962,7 +962,7 @@ export default {
   // Stage 6a – photo, upload, quick start
   foto: {
     preisHochKurz: "Price very high?",
-    zeki: { titel: (n) => `I read ${n} dishes.`, pruefen: (k) => (k === 1 ? "Please take a quick look at one." : `Please take a quick look at ${k}.`), alle: "Looks good. All correct?", erkannt: (n) => `OK (${n})` },
+    zeki: { titel: (n) => `I read ${n} dishes.`, pruefen: (k) => (k === 1 ? "Almost all clear. Please take a quick look at one." : `Almost all clear. Please take a quick look at ${k}.`), alle: "Looks good. All correct?", erkannt: (n) => `OK (${n})` },
     zweiPreise: (p) => `Two prices found (${p} €) – a deal? The higher one is entered.`, zweiPreiseKurz: "Two prices", 
     fehlerLaden: "The text recognition has to be loaded once with internet. Please go online briefly and try again.",
     fehlerZeit: "Reading takes too long. Please try a smaller or sharper photo.",
@@ -1256,7 +1256,7 @@ export default {
       inventurAlt: (n) => `stock count ${n} days old`, verkaufFehlt: (n) => `${n} ${n === 1 ? "day" : "days"} without sales`, negativ: "purchase probably missing or stock count too old", verbrauchUnbekannt: "use unknown" },
     wasBestellen: "Stock = last stock count plus purchases, minus what was sold according to the recipes, minus waste and staff meals. The order covers the days plus buffer, rounded up to whole packs.",
     wasLager: "Reliable means: stock count at most 14 days old and sales for every day. If something is missing, it says so. Amounts with ≈ are estimates.",
-    wochentage: "Friday and Saturday count more: the app knows 4 weeks of sales.",
+    wochentage: "Each weekday counts on its own: the app knows 4 weeks of sales.",
     ohneRezept: (namen) => `No recipe, not counted in use: ${namen}`, ohneGericht: (n) => `${n} sold items without a dish – not counted in use.`,
     einstellungenTitel: "Settings", tage: "Order for how many days?", puffer: "Buffer in days", mindest: "Minimum in stock", mindestHinweis: "Number of packs that should always be there. Leave empty if it doesn't matter.",
     speichern: "Save", zu: "Close", gespeichert: "Saved", ungueltig: "A number isn't right – please check.", nichtsGeaendert: "Nothing changed",

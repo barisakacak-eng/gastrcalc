@@ -186,9 +186,30 @@ function positionenEinerLesart(text) {
     });
     vorher = null;
   }
-  // gleiche Gerichte (OCR doppelt) nur einmal
-  const gesehen = new Set();
-  return out.filter((p) => { const k = normName(p.name) + "|" + p.preis; if (gesehen.has(k)) return false; gesehen.add(k); return true; });
+  // gleiche Gerichte (OCR doppelt) nur einmal – auch wenn dieselbe Zeile einmal mit einem Lesefehler kam („Lahmacun“ / „Lahmacum“, gleicher Preis)
+  const behalten = [];
+  for (const p of out) if (!behalten.some((x) => gleichesGericht(x, p))) behalten.push(p);
+  return behalten;
+}
+
+// Ist das dieselbe Karten-Zeile, nur zweimal gelesen? (01.01.2027, Pilot-Messung: 2 Duplikate bei 45 Zeilen.) Bewusst vorsichtig:
+// gleicher Preis UND (gleicher Name nach Glättung ODER gleich ohne Leerzeichen ODER genau ein Wort weicht um einen Buchstaben ab).
+// Das abweichende Wort muss mindestens 5 Buchstaben haben und darf keine Ziffer enthalten – „Menü A“ / „Menü B“, „Nr. 12“ / „Nr. 13“
+// und „Cola 0,33“ / „Cola 0,5“ bleiben getrennt. Ohne Preis (null) gilt nur der gleiche Name.
+const ABSTAND_HOECHSTENS_1 = (a, b) => { if (a === b) return true; const la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false;
+  let i = 0; while (i < la && i < lb && a[i] === b[i]) i++;
+  if (la === lb) return a.slice(i + 1) === b.slice(i + 1); // ein Buchstabe vertauscht
+  return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1); }; // ein Buchstabe fehlt
+export function gleichesGericht(x, y) {
+  const a = normName(x?.name), b = normName(y?.name); if (!a || !b) return false;
+  const px = x?.preis ?? null, py = y?.preis ?? null; if (px !== py) return false;
+  if (a === b) return true; if (px === null) return false;
+  if (a.replace(/ /g, "") === b.replace(/ /g, "")) return true;
+  const wa = a.split(" "), wb = b.split(" "); if (wa.length !== wb.length) return false;
+  const anders = wa.map((w, i) => [w, wb[i]]).filter(([u, v]) => u !== v); if (anders.length !== 1) return false;
+  const [u, v] = anders[0];
+  // gleicher Anfangsbuchstabe: „Fanta“ / „Santa“, „Rinder“ / „Kinder“, „Mango“ / „Tango“ sind andere Wörter, kein Lesefehler
+  return Math.min(u.length, v.length) >= 5 && u[0] === v[0] && !/\d/.test(u + v) && ABSTAND_HOECHSTENS_1(u, v);
 }
 
 // Passt ein Kartenname zu einer Rezeptvorlage? Wert 0..1 (≥ 0,5 = Vorschlag, ≥ 0,75 = sicher)

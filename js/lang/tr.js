@@ -963,7 +963,7 @@ export default {
   // Aşama 6a – fotoğraf, yükleme, hızlı başlangıç
   foto: {
     preisHochKurz: "Fiyat çok mu yüksek?",
-    zeki: { titel: (n) => `${n} yemek okudum.`, pruefen: (k) => (k === 1 ? "Birine kısaca bir bak lütfen." : `${k} tanesine kısaca bir bak lütfen.`), alle: "İyi görünüyor. Hepsi doğru mu?", erkannt: (n) => `Tamam (${n})` },
+    zeki: { titel: (n) => `${n} yemek okudum.`, pruefen: (k) => (k === 1 ? "Neredeyse her şey tamam. Birine kısaca bir bak lütfen." : `Neredeyse her şey tamam. ${k} tanesine kısaca bir bak lütfen.`), alle: "İyi görünüyor. Hepsi doğru mu?", erkannt: (n) => `Tamam (${n})` },
     zweiPreise: (p) => `İki fiyat bulundu (${p} €) – kampanya mı? Yüksek olan girildi.`, zweiPreiseKurz: "İki fiyat", 
     fehlerLaden: "Yazı tanımanın bir kez internetle yüklenmesi gerekiyor. Lütfen kısa süre internete bağlan ve tekrar dene.",
     fehlerZeit: "Okuma çok uzun sürüyor. Lütfen daha küçük veya daha net bir fotoğraf dene.",
@@ -1257,7 +1257,7 @@ export default {
       inventurAlt: (n) => `sayım ${n} günlük`, verkaufFehlt: (n) => `${n} gün satış yok`, negativ: "alış eksik ya da sayım çok eski", verbrauchUnbekannt: "kullanım bilinmiyor" },
     wasBestellen: "Stok = son sayım artı alış, eksi tarife göre satılan, eksi çöp ve personel yemeği. Günler artı yedek için yetecek kadar sipariş edilir, tam pakete yuvarlanır.",
     wasLager: "Kesin demek: sayım en fazla 14 günlük ve her gün için satış var. Bir şey eksikse yanında yazar. ≈ olan tutarlar tahmindir.",
-    wochentage: "Cuma ve cumartesi daha çok sayılır: uygulama 4 haftalık satışı biliyor.",
+    wochentage: "Her gün ayrı hesaplanır: uygulama 4 haftalık satışı biliyor.",
     ohneRezept: (namen) => `Tarifsiz, kullanıma sayılmaz: ${namen}`, ohneGericht: (n) => `Yemeği olmayan ${n} satılan adet – kullanıma sayılmaz.`,
     einstellungenTitel: "Ayarlar", tage: "Kaç gün için sipariş?", puffer: "Yedek gün", mindest: "Depoda en az", mindestHinweis: "Her zaman olması gereken paket sayısı. Önemli değilse boş bırak.",
     speichern: "Kaydet", zu: "Kapat", gespeichert: "Kaydedildi", ungueltig: "Bir sayı doğru değil – lütfen kontrol et.", nichtsGeaendert: "Değişiklik yok",

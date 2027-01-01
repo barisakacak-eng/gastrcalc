@@ -5,7 +5,7 @@ import { t, artikelText } from "../i18n.js"; // Paket 6: Zutaten in der aktiven 
 import { esc, parseZahl, uid, fmtEuro } from "../util.js";
 import { ablegen, bildFuerAblage, ablageFluechtig, istPdf, istBild } from "../ablage.js";
 import { auswerten, vorwaermen } from "../auswertung.js";
-import { vorschlaegeAusText, vorschlaegeUebernehmen, inventurVorschau, kartePruefZahlen, baukastenZutatenOhneVerpackung, preisAuffaellig } from "../karte_lesen.js";
+import { vorschlaegeAusText, gleichesGericht, vorschlaegeUebernehmen, inventurVorschau, kartePruefZahlen, baukastenZutatenOhneVerpackung, preisAuffaellig } from "../karte_lesen.js";
 import { gerichtBildQuelle } from "../bilder.js";
 import { artikelAbgleichen } from "../karte_daten.js"; // Trennung
 import { uploadAnlegen, uploadAendern } from "../stamm.js"; // Trennung: Uploads schreibt das Rechenwerk
@@ -93,7 +93,7 @@ export async function fotoVerarbeiten(stand, datei, zweck, neuZeichnen, { geraet
   try {
     mein.schritt = "lesen"; neuZeichnen();
     // P4: erste Lesart → Gerichte sofort zeigen (vorläufig), die zweite Lesart ergänzt danach
-    const zwischen = zweck !== "speisekarte" ? null : (text) => { if (verworfen()) return; const neu = vorschlaegeAusText(text, stand).filter((v) => !vorschlaege.some((x) => x.name.toLowerCase() === v.name.toLowerCase()));
+    const zwischen = zweck !== "speisekarte" ? null : (text) => { if (verworfen()) return; const neu = vorschlaegeAusText(text, stand).filter((v) => !vorschlaege.some((x) => x.name.toLowerCase() === v.name.toLowerCase() || gleichesGericht(x, v)));
       for (const v of neu) if (v.gruppe === undefined) v.gruppe = grund(v) && grund(v) !== "rezept" ? "pruefen" : "erkannt";
       mein.schritt = "mehr"; // P6 (4): zweite Lesart läuft
       // Durchsicht (Fund 2): vorläufige Zeilen sind markiert; die zweite Lesart ersetzt sie, sofern der Chef sie nicht angefasst hat
@@ -108,7 +108,7 @@ export async function fotoVerarbeiten(stand, datei, zweck, neuZeichnen, { geraet
     if (zweck === "speisekarte") {
       // Fund 2: unangetastete vorläufige Zeilen raus – die saubere zweite Lesart liefert sie neu (sonst „Döner (kein) mit Sala“ neben „Döner (klein) mit Salat“)
       const vorab = vorschlaege.filter((v) => v.vorab); for (const v of vorab) { const i = vorschlaege.indexOf(v); if (i >= 0) vorschlaege.splice(i, 1); if (aufgeklappt === v.id) aufgeklappt = null; }
-      const neu = vorschlaegeAusText(r.text, stand).filter((v) => !vorschlaege.some((x) => x.name.toLowerCase() === v.name.toLowerCase()));
+      const neu = vorschlaegeAusText(r.text, stand).filter((v) => !vorschlaege.some((x) => x.name.toLowerCase() === v.name.toLowerCase() || gleichesGericht(x, v))); // 01.01.2027: auch fast gleiche Zeilen aus einem zweiten Foto (Überlappung)
       mein.neuVorab = 0;
       // Trennung: Gruppe einmal beim Hinzufügen festlegen (vorher beim Zeichnen), damit ein Gericht beim Korrigieren nicht wegspringt.
       // „Bitte prüfen" nur für Lesefehler (Name, Preis); eine Rezept-Rückfrage steht als Hinweis in der Zeile unter „Erkannt"

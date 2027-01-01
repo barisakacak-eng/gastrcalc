@@ -53,7 +53,7 @@ test("Stichtag 31.12.2026 / 01.01.2027: Mindestlohn, Minijob, Sachbezug, veralte
   assert.equal(wert("mindestlohn", "2026-12-31"), 13.90); assert.equal(wert("mindestlohn", "2027-01-01"), 14.60);
   assert.equal(wert("minijob_grenze", "2026-12-31"), 603); assert.equal(wert("minijob_grenze", "2027-01-01"), 633);
   assert.equal(wert("sachbezug_mittag", "2026-12-31"), 4.57); assert.equal(wert("sachbezug_mittag", "2027-01-01"), 4.70);
-  assert.equal(regel("sachbezug_mittag", "2026-12-31").status, "beschlossen"); assert.equal(regel("sachbezug_mittag", "2027-01-01").status, "geplant");
+  assert.equal(regel("sachbezug_mittag", "2026-12-31").status, "beschlossen"); assert.equal(regel("sachbezug_mittag", "2027-01-01").status, "beschlossen"); // 01.01.2027: Verordnung verkündet, Werte bestätigt (vdek, DATEV)
   assert.equal(regel("abgaben_minijob", "2026-12-31").veraltet, undefined);
   assert.equal(regel("abgaben_minijob", "2027-01-01").veraltet, true, "ohne Eintrag für 2027: letzter Wert mit veraltet");
   assert.equal(regel("abgaben_minijob", "2027-01-01").wert, 0.3117);
@@ -61,7 +61,7 @@ test("Stichtag 31.12.2026 / 01.01.2027: Mindestlohn, Minijob, Sachbezug, veralte
   assert.deepEqual([mindestlohnAm("2026-12-31").satz, mindestlohnAm("2026-12-31").minijob], [13.90, 603]);
   assert.deepEqual([mindestlohnAm("2027-01-01").satz, mindestlohnAm("2027-01-01").minijob], [14.60, 633]);
   assert.equal(svevAm("2026-12-31").mittag, 4.57); assert.equal(svevAm("2026-12-31").geplant, undefined);
-  assert.equal(svevAm("2027-01-01").mittag, 4.70); assert.equal(svevAm("2027-01-01").geplant, true);
+  assert.equal(svevAm("2027-01-01").mittag, 4.70); assert.equal(svevAm("2027-01-01").geplant, undefined); assert.equal(svevAm("2027-01-01").fruehstueck, 2.43); assert.equal(svevAm("2027-01-01").monat, 355);
   assert.equal(svevAm("2027-01-01").tag, 11.83); assert.equal(svevAm("2026-12-31").tag, 11.5);
   assert.equal(sachbezugWert(1, "mittag", "2026-12-31"), 4.57); assert.equal(sachbezugWert(1, "mittag", "2027-01-01"), 4.70);
   assert.equal(lohnAufschlag("minijob", "2027-01-01").satz, lohnAufschlag("minijob", "2026-12-31").satz, "veraltet: derselbe Wert");

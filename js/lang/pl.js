@@ -968,7 +968,7 @@ export default {
   // Etap 6a – zdjęcie, wgrywanie, szybki start
   foto: {
     preisHochKurz: "Cena bardzo wysoka?",
-    zeki: { titel: (n) => `Odczytałem ${n} ${lm(n, "danie", "dania", "dań")}.`, pruefen: (k) => (k === 1 ? "Rzuć okiem na jedno, proszę." : `Rzuć okiem na ${k} ${lm(k, "pozycję", "pozycje", "pozycji")}, proszę.`), alle: "Wygląda dobrze. Wszystko się zgadza?", erkannt: (n) => `OK (${n})` },
+    zeki: { titel: (n) => `Odczytałem ${n} ${lm(n, "danie", "dania", "dań")}.`, pruefen: (k) => (k === 1 ? "Prawie wszystko jasne. Rzuć okiem na jedno, proszę." : `Prawie wszystko jasne. Rzuć okiem na ${k} ${lm(k, "pozycję", "pozycje", "pozycji")}, proszę.`), alle: "Wygląda dobrze. Wszystko się zgadza?", erkannt: (n) => `OK (${n})` },
     zweiPreise: (p) => `Znaleziono dwie ceny (${p} €) – promocja? Wpisana jest wyższa.`, zweiPreiseKurz: "Dwie ceny",
     fehlerLaden: "Rozpoznawanie tekstu trzeba raz pobrać z internetem. Połącz się na chwilę i spróbuj jeszcze raz.",
     fehlerZeit: "Czytanie trwa za długo. Spróbuj z mniejszym albo ostrzejszym zdjęciem.",
@@ -1266,7 +1266,7 @@ export default {
     luecken: { nichtGezaehlt: "nie policzono w inwentaryzacji", gebinde: "brak zawartości opakowania", einkaufUnklar: "paragon niejasny", rezept: "przepisu nie da się policzyć", inventurAlt: (a) => `inwentaryzacja sprzed ${a} dni`, verkaufFehlt: (a) => `${a} dni bez sprzedaży`, negativ: "prawdopodobnie brak zakupu albo inwentaryzacja za stara", verbrauchUnbekannt: "zużycie nieznane" },
     wasBestellen: "Stan = ostatnia inwentaryzacja plus zakupy, minus to, co sprzedano według przepisu, minus odpady i posiłki personelu. Zamawia się tyle, żeby starczyło na dni plus zapas, zaokrąglone w górę do pełnych opakowań.",
     wasLager: "Pewne znaczy: inwentaryzacja najwyżej sprzed 14 dni i sprzedaż za każdy dzień. Jeśli czegoś brakuje, jest to napisane obok. Kwoty z ≈ są szacunkowe.",
-    wochentage: "Piątek i sobota liczą się mocniej: aplikacja zna 4 tygodnie sprzedaży.",
+    wochentage: "Każdy dzień tygodnia liczy się osobno: aplikacja zna sprzedaż z 4 tygodni.",
     ohneRezept: (a) => `Bez przepisu, nie liczy się do zużycia: ${a}`,
     ohneGericht: (a) => `${a} sprzedanych sztuk bez dania – nie liczą się.`,
     einstellungenTitel: "Ustawienia",

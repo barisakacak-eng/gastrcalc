@@ -968,7 +968,7 @@ export default {
   // Etapa 6a – foto, ngarkim, nisje e shpejtë (Etappe 6a – Foto, Upload, Schnellstart)
   foto: {
     preisHochKurz: "Çmim shumë i lartë?",
-    zeki: { titel: (n) => `Lexova ${sn(n, "gatim", "gatime")}.`, pruefen: (k) => (k === 1 ? "Hidhi një sy të shpejtë njërit, të lutem." : `Hidhu një sy të shpejtë ${k} prej tyre, të lutem.`), alle: "Duket mirë. A është gjithçka në rregull?", erkannt: (n) => `Në rregull (${n})` },
+    zeki: { titel: (n) => `Lexova ${sn(n, "gatim", "gatime")}.`, pruefen: (k) => (k === 1 ? "Pothuajse gjithçka është e qartë. Hidhi një sy të shpejtë njërit, të lutem." : `Pothuajse gjithçka është e qartë. Hidhu një sy të shpejtë ${k} prej tyre, të lutem.`), alle: "Duket mirë. A është gjithçka në rregull?", erkannt: (n) => `Në rregull (${n})` },
     zweiPreise: (p) => `U gjetën dy çmime (${p} €) – ofertë? Është shënuar më i larti.`, zweiPreiseKurz: "Dy çmime",
     fehlerLaden: "Njohja e tekstit duhet ngarkuar një herë me internet. Lidhu shkurt me internetin dhe provo përsëri.",
     fehlerZeit: "Leximi po zgjat shumë. Provo një foto më të vogël ose më të qartë.",
@@ -1266,7 +1266,7 @@ export default {
     luecken: { nichtGezaehlt: "nuk u numërua në inventar", gebinde: "mungon përmbajtja e paketimit", einkaufUnklar: "fatura e paqartë", rezept: "receta nuk llogaritet", inventurAlt: (a) => `inventari ${a} ditë i vjetër`, verkaufFehlt: (a) => `${a} ditë pa shitje`, negativ: "ndoshta mungon një blerje ose inventari është i vjetër", verbrauchUnbekannt: "konsumi i panjohur" },
     wasBestellen: "Gjendja = inventari i fundit plus blerjet, minus ajo që u shit sipas recetës, minus mbeturinat dhe ushqimi i stafit. Porositet aq sa të mjaftojë për ditët plus rezervën, e rrumbullakosur në paketime të plota.",
     wasLager: "E sigurt do të thotë: inventari jo më i vjetër se 14 ditë dhe shitje për çdo ditë. Nëse mungon diçka, shkruhet pranë. Shumat me ≈ janë vlerësime.",
-    wochentage: "E premtja dhe e shtuna numërohen më shumë: aplikacioni njeh 4 javë shitje.",
+    wochentage: "Çdo ditë e javës llogaritet veçmas: aplikacioni njeh shitjet e 4 javëve.",
     ohneRezept: (a) => `Pa recetë, nuk numërohet në konsum: ${a}`,
     ohneGericht: (a) => `${a} copë të shitura pa pjatë – nuk numërohen.`,
     einstellungenTitel: "Cilësimet",

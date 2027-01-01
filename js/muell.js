@@ -174,7 +174,12 @@ function gemischt(stand, alle, { tage, max, datum }) {
   const rest = alle.filter((x) => !benutzt.has(muellSchluessel(x)) && x.gruppe !== "getraenk");
   const inRezepten = (name) => (stand.gerichte || []).filter((g) => (g.zutaten || []).some((z) => z.name === name)).length;
   const gerichte = rest.filter((x) => x.typ === "gericht");
-  const waren = rest.filter((x) => x.typ === "artikel").map((x, i) => ({ x, n: inRezepten(x.name), i })).sort((a, b) => b.n - a.n || a.i - b.i).map((y) => y.x);
+  // 01.01.2027 (Bedien-Prüfung 24.12.): Im frischen Döner-Laden ohne Karte stand „Pizzateig“ vorne (alle Waren mit 0 Rezepten, Reihenfolge des Katalogs).
+  // Bei Gleichstand gilt jetzt derselbe Döner-Vorrang wie in der Liste ohne Fotos (Spieß, Brot, Pommes …).
+  const doener = (stand.betrieb?.kuechen || []).includes("doener");
+  const DV = [...DOENER_VORNE, /^Dönerbrot|Fladen/i, /sauce|soße/i]; // im Laden ohne Karte gibt es nur Teige, Brot und Saucen – Brot und Sauce vor Pizzateig
+  const vr = (x) => { const v = doener ? DV.findIndex((r) => r.test(x.name)) : -1; return v < 0 ? DV.length : v; };
+  const waren = rest.filter((x) => x.typ === "artikel").map((x, i) => ({ x, n: inRezepten(x.name), i })).sort((a, b) => b.n - a.n || vr(a.x) - vr(b.x) || a.i - b.i).map((y) => y.x);
   const misch = []; for (let i = 0; misch.length < gerichte.length + waren.length; i++) { if (gerichte[i]) misch.push(gerichte[i]); if (waren[i]) misch.push(waren[i]); }
   return [...vorne, ...misch].slice(0, max);
 }

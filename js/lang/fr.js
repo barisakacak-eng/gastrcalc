@@ -963,7 +963,7 @@ export default {
   // Etappe 6a – photo, envoi, démarrage rapide
   foto: {
     preisHochKurz: "Prix très élevé ?",
-    zeki: { titel: (n) => `J'ai lu ${n} plats.`, pruefen: (k) => (k === 1 ? "Jette un œil rapide à un plat, s'il te plaît." : `Jette un œil rapide à ${k} plats, s'il te plaît.`), alle: "Ça a l'air bon. Tout est juste ?", erkannt: (n) => `OK (${n})` },
+    zeki: { titel: (n) => `J'ai lu ${n} plats.`, pruefen: (k) => (k === 1 ? "Presque tout est clair. Jette un œil rapide à un plat, s'il te plaît." : `Presque tout est clair. Jette un œil rapide à ${k} plats, s'il te plaît.`), alle: "Ça a l'air bon. Tout est juste ?", erkannt: (n) => `OK (${n})` },
     zweiPreise: (p) => `Deux prix trouvés (${p} €) – une promo ? C’est le plus élevé qui est noté.`, zweiPreiseKurz: "Deux prix",
     fehlerLaden: "La reconnaissance de texte doit être chargée une fois avec internet. Connecte-toi un instant et réessaie.",
     fehlerZeit: "La lecture prend trop de temps. Essaie avec une photo plus petite ou plus nette.",
@@ -1261,7 +1261,7 @@ export default {
     luecken: { nichtGezaehlt: "pas compté à l'inventaire", gebinde: "contenu du paquet manquant", einkaufUnklar: "facture peu claire", rezept: "la recette ne se calcule pas", inventurAlt: (a) => `inventaire d'il y a ${a} jours`, verkaufFehlt: (a) => `${a} jours sans ventes`, negativ: "il manque sans doute un achat ou l'inventaire est trop ancien", verbrauchUnbekannt: "consommation inconnue" },
     wasBestellen: "Stock = dernier inventaire plus achats, moins ce qui a été vendu selon la recette, moins déchets et repas du personnel. On commande de quoi tenir les jours plus la réserve, arrondi à des paquets entiers.",
     wasLager: "Sûr veut dire : inventaire de 14 jours au plus et ventes pour chaque jour. S'il manque quelque chose, c'est indiqué à côté. Les montants avec ≈ sont estimés.",
-    wochentage: "Vendredi et samedi comptent plus : l'appli connaît 4 semaines de ventes.",
+    wochentage: "Chaque jour de la semaine compte à part : l’appli connaît 4 semaines de ventes.",
     ohneRezept: (a) => `Sans recette, ne compte pas dans la consommation : ${a}`,
     ohneGericht: (a) => `${a} pièces vendues sans plat – ne comptent pas.`,
     einstellungenTitel: "Réglages",

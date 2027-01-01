@@ -963,7 +963,7 @@ export default {
   // Etappe 6a – foto, subida, inicio rápido
   foto: {
     preisHochKurz: "¿Precio muy alto?",
-    zeki: { titel: (n) => `He leído ${n} platos.`, pruefen: (k) => (k === 1 ? "Échale un vistazo rápido a uno, por favor." : `Échales un vistazo rápido a ${k}, por favor.`), alle: "Tiene buena pinta. ¿Está todo bien?", erkannt: (n) => `Bien (${n})` },
+    zeki: { titel: (n) => `He leído ${n} platos.`, pruefen: (k) => (k === 1 ? "Casi todo claro. Échale un vistazo rápido a uno, por favor." : `Casi todo claro. Échales un vistazo rápido a ${k}, por favor.`), alle: "Tiene buena pinta. ¿Está todo bien?", erkannt: (n) => `Bien (${n})` },
     zweiPreise: (p) => `Hay dos precios (${p} €). ¿Oferta? Se ha anotado el más alto.`, zweiPreiseKurz: "Dos precios",
     fehlerLaden: "El reconocimiento de texto tiene que cargarse una vez con internet. Conéctate un momento y vuelve a intentarlo.",
     fehlerZeit: "La lectura tarda demasiado. Prueba con una foto más pequeña o más nítida.",
@@ -1261,7 +1261,7 @@ export default {
     luecken: { nichtGezaehlt: "no contado en el inventario", gebinde: "falta el contenido del envase", einkaufUnklar: "factura poco clara", rezept: "la receta no se puede calcular", inventurAlt: (a) => `inventario de hace ${a} días`, verkaufFehlt: (a) => `${a} días sin ventas`, negativ: "probablemente falta una compra o el inventario es antiguo", verbrauchUnbekannt: "consumo desconocido" },
     wasBestellen: "Stock = último inventario más compras, menos lo vendido según la receta, menos desperdicio y comidas del personal. Se pide lo necesario para los días más la reserva, redondeado a envases enteros.",
     wasLager: "Seguro significa: inventario de 14 días como máximo y ventas para cada día. Si falta algo, se indica al lado. Los importes con ≈ son estimaciones.",
-    wochentage: "Viernes y sábado cuentan más: la app conoce 4 semanas de ventas.",
+    wochentage: "Cada día de la semana cuenta por separado: la app conoce 4 semanas de ventas.",
     ohneRezept: (a) => `Sin receta, no cuenta en el consumo: ${a}`,
     ohneGericht: (a) => `${a} unidades vendidas sin plato – no cuentan.`,
     einstellungenTitel: "Ajustes",

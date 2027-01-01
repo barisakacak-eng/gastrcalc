@@ -224,3 +224,24 @@ jobs:
           path: /tmp/seite
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # 01.01.2027: Rauchtest der Live-Seite nach jedem Hochladen (vorher nur von Hand): lädt die Seite im Handy-Format, prüft Fassung, Konsole und „Heute“.
+  # Die Auslieferung braucht manchmal eine Minute, bis die neue Fassung ankommt – darum bis zu fünf Versuche. Rot heißt: live nachsehen.
+  rauchtest:
+    needs: [deploy]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Live-Seite prüfen (Fassung, Konsole, Heute)
+        run: |
+          for versuch in 1 2 3 4 5; do
+            sleep 45
+            if python tools/rauchtest_live.py --erwartet js/fassung.js > rauchtest.txt 2>&1; then cat rauchtest.txt; exit 0; fi
+            tail -5 rauchtest.txt | while read -r l; do echo "::warning::Rauchtest Versuch $versuch: $l"; done
+          done
+          cat rauchtest.txt; exit 1

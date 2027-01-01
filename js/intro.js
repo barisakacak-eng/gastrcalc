@@ -30,6 +30,9 @@ export function introStarten(doc = document, { speicher, an = INTRO_AN } = {}) {
   let sp = speicher; if (sp === undefined) { try { sp = win.sessionStorage; } catch { sp = null; } }
   const reduziert = !!win.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if (gestartet || !introErlaubt({ an, reduziert, gesehen: introGesehen(sp) })) return false;
+  // 01.01.2027 (Bedien-Prüfung 24.12.): Direkt nach der Führung geht Zeki gerade ab (div.rg-abgang). Startete hier sofort der Auftritt, standen 2,4 s lang
+  // zwei Zekis auf „Heute“. Wer ihn eben erst kennengelernt hat, braucht kein „Hallo“ – der Auftritt kommt beim nächsten App-Start wie immer.
+  if (doc.querySelector?.(".rg-abgang")) { gestartet = true; introMerken(sp); return false; }
   const knopf = doc.querySelector(".appleiste.ebene-kopf.laden .zeki-knopf, .appleiste.ebene-kopf .zeki-knopf");
   const leiste = knopf?.closest(".appleiste");
   if (!knopf || !leiste || leiste.classList.contains("spricht")) return false; // spricht Zeki schon einen Satz, kein Auftritt

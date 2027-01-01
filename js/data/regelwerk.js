@@ -41,15 +41,15 @@ export const REGELN = {
   // Sachbezug Verpflegung je Mahlzeit und Tag (§ 2 Abs. 1 SvEV; Tageswert = Monatswert ÷ 30)
   sachbezug_fruehstueck: [
     e(2.37, "2026-01-01", "2026-12-31", "§ 2 Abs. 1 SvEV 2026: Frühstück 71 € im Monat", G + "svev/__2.html", "2026-11-12"),
-    e(2.43, "2027-01-01", null, "17. Verordnung zur Änderung der SvEV vom 26.10.2026, BGBl. 2026 I Nr. 324 (verkündet; Zahl aus dem Entwurf BR-Drs. 503/26, Verordnungstext nicht selbst gelesen)", "https://www.recht.bund.de/bgbl/1/2026/324/VO.html", "2026-11-12", "geplant"),
+    e(2.43, "2027-01-01", null, "17. Verordnung zur Änderung der SvEV vom 26.10.2026, BGBl. 2026 I Nr. 324 (verkündet 29.10.2026; Wert bestätigt durch die vdek-Tabelle „Sachbezugswerte 2027“, Stand 04.12.2026, und die DATEV-Meldung zur Verordnung – das PDF des Verordnungstexts selbst nicht geöffnet)", "https://www.recht.bund.de/bgbl/1/2026/324/VO.html", "2027-01-01", "beschlossen"),
   ],
   sachbezug_mittag: [
     e(4.57, "2026-01-01", "2026-12-31", "§ 2 Abs. 1 SvEV 2026: Mittag- oder Abendessen 137 € im Monat", G + "svev/__2.html", "2026-11-12"),
-    e(4.70, "2027-01-01", null, "17. Verordnung zur Änderung der SvEV vom 26.10.2026, BGBl. 2026 I Nr. 324 (verkündet; Zahl aus dem Entwurf BR-Drs. 503/26, Verordnungstext nicht selbst gelesen)", "https://www.recht.bund.de/bgbl/1/2026/324/VO.html", "2026-11-12", "geplant"),
+    e(4.70, "2027-01-01", null, "17. Verordnung zur Änderung der SvEV vom 26.10.2026, BGBl. 2026 I Nr. 324 (verkündet 29.10.2026; Wert bestätigt durch die vdek-Tabelle „Sachbezugswerte 2027“, Stand 04.12.2026, und die DATEV-Meldung zur Verordnung – das PDF des Verordnungstexts selbst nicht geöffnet)", "https://www.recht.bund.de/bgbl/1/2026/324/VO.html", "2027-01-01", "beschlossen"),
   ],
   sachbezug_monat: [
     e(345, "2026-01-01", "2026-12-31", "§ 2 Abs. 1 SvEV 2026: Verpflegung 345 € im Monat", G + "svev/__2.html", "2026-11-12"),
-    e(355, "2027-01-01", null, "17. Verordnung zur Änderung der SvEV vom 26.10.2026, BGBl. 2026 I Nr. 324 (verkündet; Zahl aus dem Entwurf BR-Drs. 503/26, Verordnungstext nicht selbst gelesen)", "https://www.recht.bund.de/bgbl/1/2026/324/VO.html", "2026-11-12", "geplant"),
+    e(355, "2027-01-01", null, "17. Verordnung zur Änderung der SvEV vom 26.10.2026, BGBl. 2026 I Nr. 324 (verkündet 29.10.2026; Wert bestätigt durch die vdek-Tabelle „Sachbezugswerte 2027“, Stand 04.12.2026, und die DATEV-Meldung zur Verordnung – das PDF des Verordnungstexts selbst nicht geöffnet)", "https://www.recht.bund.de/bgbl/1/2026/324/VO.html", "2027-01-01", "beschlossen"),
   ],
   // Steuerfreie Zuschläge (§ 3b EStG), als Anteil vom Grundlohn; Nacht = 20 bis 6 Uhr
   zuschlag_nacht: [e(0.25, "2025-01-01", null, "§ 3b Abs. 1 Nr. 1 EStG", G + "estg/__3b.html", "2026-11-12")],
