@@ -951,7 +951,7 @@ nichtsGefunden: "Nichts gefunden. Anders schreiben oder „Eimer gewogen“ nehm
     loeschenAlles: "Alles löschen",
     loeschenFrage: "Wirklich alles löschen? Das lässt sich nicht rückgängig machen.",
     ereignisse: (n) => n === 1 ? "1 Eintrag im Verlauf" : `${n} Einträge im Verlauf`,
-    fassung: "Testfassung, Oktober 2026",
+    fassung: "Testfassung",
     letzteSicherung: (d) => `letzte Sicherung ${d}`,
     ohnePruefsumme: "ohne Prüfsumme (unsichere Verbindung)",
     importOhnePruefsumme: "Eingelesen – diese Datei hatte keine Prüfsumme.",

@@ -948,7 +948,7 @@ export default {
     loeschenAlles: "Fshi gjithçka",
     loeschenFrage: "Vërtet ta fshij gjithçka? Kjo nuk kthehet më mbrapa.",
     ereignisse: (n) => `${sn(n, "regjistrim", "regjistrime")} në histori`,
-    fassung: "Version prove, tetor 2026",
+    fassung: "Version prove",
     letzteSicherung: (d) => `kopja e fundit ${d}`,
     ohnePruefsumme: "pa shumë kontrolli (lidhje e pasigurt)",
     importOhnePruefsumme: "U lexua – ky skedar nuk kishte shumë kontrolli.",

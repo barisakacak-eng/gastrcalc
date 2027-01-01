@@ -943,7 +943,7 @@ export default {
     loeschenAlles: "Cancella tutto",
     loeschenFrage: "Cancellare davvero tutto? Non si può annullare.",
     ereignisse: (n) => n === 1 ? "1 voce nello storico" : `${n} voci nello storico`,
-    fassung: "Versione di prova, ottobre 2026",
+    fassung: "Versione di prova",
     letzteSicherung: (d) => `ultimo backup ${d}`,
     ohnePruefsumme: "senza checksum (connessione non sicura)",
     importOhnePruefsumme: "Caricato – questo file non aveva checksum.",

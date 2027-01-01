@@ -943,7 +943,7 @@ export default {
     loeschenAlles: "Tout supprimer",
     loeschenFrage: "Vraiment tout supprimer ? Impossible de revenir en arrière.",
     ereignisse: (n) => `${n} entrées dans l’historique`,
-    fassung: "Version de test, octobre 2026",
+    fassung: "Version de test",
     letzteSicherung: (d) => `dernière sauvegarde ${d}`,
     ohnePruefsumme: "sans somme de contrôle (connexion non sécurisée)",
     importOhnePruefsumme: "Chargé – ce fichier n’avait pas de somme de contrôle.",

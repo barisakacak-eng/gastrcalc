@@ -948,7 +948,7 @@ export default {
     loeschenAlles: "Usuń wszystko",
     loeschenFrage: "Na pewno usunąć wszystko? Tego nie da się cofnąć.",
     ereignisse: (n) => `${n} ${lm(n, "wpis", "wpisy", "wpisów")} w historii`,
-    fassung: "Wersja testowa, październik 2026",
+    fassung: "Wersja testowa",
     letzteSicherung: (d) => `ostatnia kopia ${d}`,
     ohnePruefsumme: "bez sumy kontrolnej (niebezpieczne połączenie)",
     importOhnePruefsumme: "Wczytano – ten plik nie miał sumy kontrolnej.",

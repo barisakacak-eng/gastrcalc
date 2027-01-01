@@ -7,7 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 const i18n = await import("../js/i18n.js"); i18n.setzeSprache("de");
 const S = await import("../js/store.js"); const { zaehler } = await import("../js/zaehler.js");
-const { teamTagSetzen } = await import("../js/stamm.js"); const { heute } = await import("../js/util.js");
+const { teamTagSetzen } = await import("../js/stamm.js"); const { heuteGeschaeft: heute } = await import("../js/util.js"); // 01.01.2027: Geschäftstag wie der Abschluss selbst – mit dem Kalendertag wurde der Test in der Nacht zum Monatsersten (0–4 Uhr) rot
 const { kostenJeStunde } = await import("../js/data/lohnkosten.js");
 const A = await import("../js/screens/abschluss.js");
 const r2 = (x) => Math.round(x * 100) / 100;

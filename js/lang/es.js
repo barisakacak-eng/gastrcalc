@@ -943,7 +943,7 @@ export default {
     loeschenAlles: "Borrar todo",
     loeschenFrage: "¿Seguro que quieres borrarlo todo? No se puede deshacer.",
     ereignisse: (n) => `${n} registros en el historial`,
-    fassung: "Versión de prueba, octubre 2026",
+    fassung: "Versión de prueba",
     letzteSicherung: (d) => `última copia ${d}`,
     ohnePruefsumme: "sin suma de control (conexión no segura)",
     importOhnePruefsumme: "Cargado. Este archivo no tenía suma de control.",

@@ -948,7 +948,7 @@ export default {
     loeschenAlles: "Изтрий всичко",
     loeschenFrage: "Наистина ли да изтрия всичко? Това не може да се върне.",
     ereignisse: (n) => `${br(n, "запис", "записа")} в историята`,
-    fassung: "Тестова версия, октомври 2026",
+    fassung: "Тестова версия",
     letzteSicherung: (d) => `последно копие ${d}`,
     ohnePruefsumme: "без контролна сума (несигурна връзка)",
     importOhnePruefsumme: "Заредено – този файл нямаше контролна сума.",

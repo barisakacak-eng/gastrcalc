@@ -943,7 +943,7 @@ export default {
     loeschenAlles: "Xóa hết",
     loeschenFrage: "Thật sự xóa hết? Không hoàn tác được.",
     ereignisse: (n) => `${n} mục trong lịch sử`,
-    fassung: "Bản dùng thử, tháng 10/2026",
+    fassung: "Bản dùng thử",
     letzteSicherung: (d) => `sao lưu lần cuối ${d}`,
     ohnePruefsumme: "không có mã kiểm tra (kết nối không an toàn)",
     importOhnePruefsumme: "Đã nạp – file này không có mã kiểm tra.",

@@ -949,7 +949,7 @@ export default {
     loeschenAlles: "Șterge tot",
     loeschenFrage: "Sigur ștergi tot? Asta nu se mai poate anula.",
     ereignisse: (n) => `${nr(n, "înregistrare", "înregistrări")} în istoric`,
-    fassung: "Versiune de test, octombrie 2026",
+    fassung: "Versiune de test",
     letzteSicherung: (d) => `ultima copie ${d}`,
     ohnePruefsumme: "fără sumă de control (conexiune nesigură)",
     importOhnePruefsumme: "Încărcat – fișierul ăsta n-avea sumă de control.",

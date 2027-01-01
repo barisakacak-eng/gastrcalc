@@ -942,7 +942,7 @@ export default {
     loeschenAlles: "پاک کردن همه",
     loeschenFrage: "واقعاً همه پاک شود؟ این برگشت ندارد.",
     ereignisse: (n) => `${n} ثبت در تاریخچه`,
-    fassung: "نسخه‌ی آزمایشی، اکتبر 2026",
+    fassung: "نسخه‌ی آزمایشی",
     letzteSicherung: (d) => `آخرین پشتیبان ${d}`,
     ohnePruefsumme: "بدون کد کنترل (اتصال ناامن)",
     importOhnePruefsumme: "خوانده شد – این فایل کد کنترل نداشت.",

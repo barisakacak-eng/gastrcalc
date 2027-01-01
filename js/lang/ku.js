@@ -942,7 +942,7 @@ export default {
     loeschenAlles: "Her tiştî jê bibe",
     loeschenFrage: "Bi rastî her tiştî jê bibe? Ev nayê paşvekirin.",
     ereignisse: (n) => `${n} tomar di dîrokê de`,
-    fassung: "Guhertoya ceribandinê, Cotmeh 2026",
+    fassung: "Guhertoya ceribandinê",
     letzteSicherung: (d) => `kopiya dawî ${d}`,
     ohnePruefsumme: "bê koda kontrolê (girêdana ne ewle)",
     importOhnePruefsumme: "Hate xwendin – vê dosyayê koda kontrolê tune bû.",

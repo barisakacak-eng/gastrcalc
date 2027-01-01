@@ -21,10 +21,11 @@ test("A: Sperre – dieselbe Aktion startet nicht noch einmal, solange sie läuf
   assert.equal(sp.belegen(H.aktionsSchluessel("hm-status", "erledigt", "a")), true); assert.equal(sp.belegen(H.aktionsSchluessel("hm-status", "erledigt", "b")), true, "andere Kennung");
   sp.freigeben(k); assert.equal(sp.belegen(k), true, "nach dem Ende wieder möglich");
   // wie in app.js: Aktion mit await, fünf Tipps im Abstand von 1 ms
-  const sp2 = H.aktionsSperre(); let ausgefuehrt = 0;
-  const tipp = async () => { const key = H.aktionsSchluessel("abschluss-fertig"); if (!sp2.belegen(key)) return; try { await new Promise((r) => setTimeout(r, 20)); ausgefuehrt += 1; } finally { sp2.freigeben(key); } };
+  // 01.01.2027: Die Aktion endet erst, wenn alle fünf Tipps da sind (vorher feste 20 ms – unter Last war die Aktion manchmal schon fertig, der Test dann rot)
+  const sp2 = H.aktionsSperre(); let ausgefuehrt = 0; let fertig; const ende = new Promise((r) => { fertig = r; });
+  const tipp = async () => { const key = H.aktionsSchluessel("abschluss-fertig"); if (!sp2.belegen(key)) return; try { await ende; ausgefuehrt += 1; } finally { sp2.freigeben(key); } };
   const alle = []; for (let i = 0; i < 5; i++) { alle.push(tipp()); await new Promise((r) => setTimeout(r, 1)); }
-  await Promise.all(alle); assert.equal(ausgefuehrt, 1); assert.equal(sp2.anzahl, 0);
+  fertig(); await Promise.all(alle); assert.equal(ausgefuehrt, 1); assert.equal(sp2.anzahl, 0);
 });
 test("A: abschlussAktion – für einen Geschäftstag mit aktivem Abschluss gibt es keinen zweiten", async () => {
   const { abschlussAktion, tagSchonAbgeschlossen, abschlussZuruecksetzen } = await import("../js/screens/abschluss.js");

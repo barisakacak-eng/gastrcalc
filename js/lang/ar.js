@@ -946,7 +946,7 @@ export default {
     loeschenAlles: "حذف كل شيء",
     loeschenFrage: "فعلًا حذف كل شيء؟ لا يمكن التراجع عن هذا.",
     ereignisse: (n) => `${n} من الإدخالات في السجل`,
-    fassung: "نسخة تجريبية، أكتوبر 2026",
+    fassung: "نسخة تجريبية",
     letzteSicherung: (d) => `آخر نسخة احتياطية ${d}`,
     ohnePruefsumme: "بدون رمز تحقّق (اتصال غير آمن)",
     importOhnePruefsumme: "تمت القراءة – هذا الملف لم يكن فيه رمز تحقّق.",

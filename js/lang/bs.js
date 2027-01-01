@@ -950,7 +950,7 @@ export default {
     loeschenAlles: "Obriši sve",
     loeschenFrage: "Stvarno sve obrisati? To se ne može vratiti.",
     ereignisse: (n) => `${n} ${pl(n, "unos", "unosa", "unosa")} u historiji`,
-    fassung: "Test verzija, oktobar 2026",
+    fassung: "Test verzija",
     letzteSicherung: (d) => `zadnja kopija ${d}`,
     ohnePruefsumme: "bez kontrolnog zbira (nesigurna veza)",
     importOhnePruefsumme: "Učitano – ovaj fajl nije imao kontrolni zbir.",

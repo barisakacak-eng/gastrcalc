@@ -943,7 +943,7 @@ export default {
     loeschenAlles: "Her şeyi sil",
     loeschenFrage: "Gerçekten her şey silinsin mi? Geri alınamaz.",
     ereignisse: (n) => `Kayıtta ${n} giriş`,
-    fassung: "Deneme sürümü, Ekim 2026",
+    fassung: "Deneme sürümü",
     letzteSicherung: (d) => `son yedek ${d}`,
     ohnePruefsumme: "sağlama toplamı yok (güvensiz bağlantı)",
     importOhnePruefsumme: "Okundu – bu dosyada sağlama toplamı yoktu.",
